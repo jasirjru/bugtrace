@@ -1,0 +1,24 @@
+{
+  "run_id": "P1-noforce",
+  "model": "gemma-4-e4b",
+  "arm": "P1",
+  "options": {
+    "mask": true,
+    "dedup": true,
+    "force_submit": false,
+    "schema": true
+  },
+  "n_cases": 50,
+  "finished_at": "2026-11-27T16:30:29",
+  "label_guard_violations": [],
+  "memory": {
+    "peak_vram_mb": 3649,
+    "peak_server_rss_mb": 4751,
+    "peak_system_used_mb": 15247
+  },
+  "totals": {
+    "duplicates": 61,
+    "forced_steps": 0,
+    "truncations": 12
+  }
+}

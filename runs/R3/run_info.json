@@ -1,0 +1,13 @@
+{
+  "run_id": "R3",
+  "model": "gemma-4-e4b",
+  "arm": "C",
+  "n_cases": 50,
+  "finished_at": "2026-11-26T23:12:39",
+  "label_guard_violations": [],
+  "memory": {
+    "peak_vram_mb": 3647,
+    "peak_server_rss_mb": 3730,
+    "peak_system_used_mb": 15519
+  }
+}

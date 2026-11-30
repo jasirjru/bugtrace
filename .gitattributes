@@ -1,0 +1,2 @@
+# Store every file byte-for-byte: the pre-registration hashes in data/preregistration.sha256 depend on exact bytes
+* -text

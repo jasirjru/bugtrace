@@ -1,0 +1,112 @@
+[
+  {
+    "case": "boutique/admission/3",
+    "opaque_id": "37cc4e24f3f2",
+    "prompt_identical": true,
+    "prompt_len": [
+      17648,
+      17648
+    ],
+    "tool_calls": 14,
+    "observation_mismatches": []
+  },
+  {
+    "case": "trainticket/runtime/33",
+    "opaque_id": "ad7788efb0ae",
+    "prompt_identical": true,
+    "prompt_len": [
+      21184,
+      21184
+    ],
+    "tool_calls": 4,
+    "observation_mismatches": []
+  },
+  {
+    "case": "boutique/scheduling/33",
+    "opaque_id": "548873959ce7",
+    "prompt_identical": true,
+    "prompt_len": [
+      17647,
+      17647
+    ],
+    "tool_calls": 2,
+    "observation_mismatches": []
+  },
+  {
+    "case": "boutique/scheduling/104",
+    "opaque_id": "67fab2e6cb6b",
+    "prompt_identical": true,
+    "prompt_len": [
+      17648,
+      17648
+    ],
+    "tool_calls": 4,
+    "observation_mismatches": []
+  },
+  {
+    "case": "trainticket/performance/23",
+    "opaque_id": "9295cf3ccd3f",
+    "prompt_identical": true,
+    "prompt_len": [
+      21181,
+      21181
+    ],
+    "tool_calls": 12,
+    "observation_mismatches": []
+  },
+  {
+    "case": "boutique/runtime/41",
+    "opaque_id": "aa64b1ffeb00",
+    "prompt_identical": true,
+    "prompt_len": [
+      17641,
+      17641
+    ],
+    "tool_calls": 14,
+    "observation_mismatches": []
+  },
+  {
+    "case": "boutique/runtime/19",
+    "opaque_id": "c8db24593a1d",
+    "prompt_identical": true,
+    "prompt_len": [
+      17641,
+      17641
+    ],
+    "tool_calls": 4,
+    "observation_mismatches": []
+  },
+  {
+    "case": "boutique/scheduling/146",
+    "opaque_id": "6843264a24f8",
+    "prompt_identical": true,
+    "prompt_len": [
+      17647,
+      17647
+    ],
+    "tool_calls": 3,
+    "observation_mismatches": []
+  },
+  {
+    "case": "boutique/service/54",
+    "opaque_id": "3eeb8a2cff99",
+    "prompt_identical": true,
+    "prompt_len": [
+      17647,
+      17647
+    ],
+    "tool_calls": 14,
+    "observation_mismatches": []
+  },
+  {
+    "case": "boutique/scheduling/140",
+    "opaque_id": "fc6089e3a622",
+    "prompt_identical": true,
+    "prompt_len": [
+      17647,
+      17647
+    ],
+    "tool_calls": 5,
+    "observation_mismatches": []
+  }
+]

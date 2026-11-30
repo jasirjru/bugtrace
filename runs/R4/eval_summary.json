@@ -1,0 +1,64 @@
+{
+  "run_id": "R4",
+  "model": "nemotron-3-nano-4b",
+  "arm": "C",
+  "n_cases": 50,
+  "metrics": {
+    "CA": 0.0,
+    "FA": 0.0,
+    "JRA": 0.0,
+    "MC": 0.076,
+    "EOC": 0.067,
+    "ECR": 0.0,
+    "EE": 0.208,
+    "steps": 18.62,
+    "RAR": 0.828
+  },
+  "valid_action_rate": 0.931,
+  "submit_rate": 0.0,
+  "context_overflow_case_rate": 0.24,
+  "truncation_case_rate": 0.24,
+  "latency_s": {
+    "p50": 32,
+    "p95": 41
+  },
+  "ci95": {
+    "JRA": [
+      0.0,
+      0.0
+    ],
+    "CA": [
+      0.0,
+      0.0
+    ],
+    "ECR": [
+      0.0,
+      0.0
+    ],
+    "valid_action_rate": [
+      0.883,
+      0.972
+    ]
+  },
+  "by_system": {
+    "boutique": {
+      "CA": 0.0,
+      "JRA": 0.0,
+      "ECR": 0.0
+    },
+    "trainticket": {
+      "CA": 0.0,
+      "JRA": 0.0,
+      "ECR": 0.0
+    }
+  },
+  "memory": {
+    "peak_vram_mb": 3295,
+    "peak_server_rss_mb": 4316,
+    "peak_system_used_mb": 15540
+  },
+  "label_guard_violations": 0,
+  "eval_errors": {
+    "unparsed_final_answer": 50
+  }
+}

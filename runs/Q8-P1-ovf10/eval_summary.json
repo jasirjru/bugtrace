@@ -1,0 +1,62 @@
+{
+  "run_id": "Q8-P1-ovf10",
+  "model": "qwen3-8b",
+  "arm": "P1",
+  "n_cases": 10,
+  "metrics": {
+    "CA": 0.7,
+    "FA": 0.3,
+    "JRA": 0.3,
+    "MC": 0.658,
+    "EOC": 0.55,
+    "ECR": 0.4,
+    "EE": 0.545,
+    "steps": 14.8,
+    "RAR": 0.26
+  },
+  "valid_action_rate": 1.0,
+  "submit_rate": 1.0,
+  "context_overflow_case_rate": 0.0,
+  "truncation_case_rate": 0.7,
+  "latency_s": {
+    "p50": 46,
+    "p95": 58
+  },
+  "ci95": {
+    "JRA": [
+      0.0,
+      0.6
+    ],
+    "CA": [
+      0.4,
+      1.0
+    ],
+    "ECR": [
+      0.1,
+      0.7
+    ],
+    "valid_action_rate": [
+      1.0,
+      1.0
+    ]
+  },
+  "by_system": {
+    "boutique": {
+      "CA": 0.333,
+      "JRA": 0.333,
+      "ECR": 0.333
+    },
+    "trainticket": {
+      "CA": 0.857,
+      "JRA": 0.286,
+      "ECR": 0.429
+    }
+  },
+  "memory": {
+    "peak_vram_mb": 6165,
+    "peak_server_rss_mb": 9007,
+    "peak_system_used_mb": 15142
+  },
+  "label_guard_violations": 0,
+  "eval_errors": {}
+}

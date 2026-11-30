@@ -1,0 +1,13 @@
+{
+  "run_id": "R2",
+  "model": "qwen3.5-4b",
+  "arm": "U",
+  "n_cases": 50,
+  "finished_at": "2026-11-26T22:52:38",
+  "label_guard_violations": [],
+  "memory": {
+    "peak_vram_mb": 3887,
+    "peak_server_rss_mb": 4268,
+    "peak_system_used_mb": 15542
+  }
+}

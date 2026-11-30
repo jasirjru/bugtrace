@@ -1,0 +1,1 @@
+2026-11-27T16:49:32+05:30 P1-nodedup: laptop lost power at case 34/50 (~16:45 IST). Resumed per-case with the same server flags and model; cases 1-34 kept, the half-written case 9295cf3ccd3f re-run from scratch. run_info memory peaks cover only the resumed cases.

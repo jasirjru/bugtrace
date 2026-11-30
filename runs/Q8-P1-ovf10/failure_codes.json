@@ -1,0 +1,50 @@
+{
+  "n": 10,
+  "counts": {
+    "loop_repeated_identical_call": 7,
+    "right_component_wrong_fault": 4,
+    "wrong_component_and_fault": 3,
+    "correct": 3,
+    "correct_without_evidence_closure": 1
+  },
+  "per_case": {
+    "boutique/admission/3": [
+      "wrong_component_and_fault"
+    ],
+    "boutique/performance/8": [
+      "loop_repeated_identical_call",
+      "correct"
+    ],
+    "boutique/service/5": [
+      "loop_repeated_identical_call",
+      "wrong_component_and_fault"
+    ],
+    "trainticket/performance/23": [
+      "loop_repeated_identical_call",
+      "wrong_component_and_fault"
+    ],
+    "trainticket/runtime/33": [
+      "loop_repeated_identical_call",
+      "right_component_wrong_fault"
+    ],
+    "trainticket/runtime/47": [
+      "loop_repeated_identical_call",
+      "right_component_wrong_fault"
+    ],
+    "trainticket/runtime/34": [
+      "right_component_wrong_fault"
+    ],
+    "trainticket/runtime/54": [
+      "loop_repeated_identical_call",
+      "correct"
+    ],
+    "trainticket/service/30": [
+      "loop_repeated_identical_call",
+      "correct",
+      "correct_without_evidence_closure"
+    ],
+    "trainticket/startup/6": [
+      "right_component_wrong_fault"
+    ]
+  }
+}

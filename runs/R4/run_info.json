@@ -1,0 +1,13 @@
+{
+  "run_id": "R4",
+  "model": "nemotron-3-nano-4b",
+  "arm": "C",
+  "n_cases": 50,
+  "finished_at": "2026-11-27T11:36:19",
+  "label_guard_violations": [],
+  "memory": {
+    "peak_vram_mb": 3295,
+    "peak_server_rss_mb": 4316,
+    "peak_system_used_mb": 15540
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "n": 50,
+  "counts": {
+    "format_unparseable": 50,
+    "never_submitted": 50
+  },
+  "per_case": {
+    "boutique/admission/31": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/admission/29": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/admission/3": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/admission/40": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/infrastructure/6": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/infrastructure/19": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/infrastructure/21": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/performance/21": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/performance/8": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/runtime/41": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/runtime/19": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/runtime/7": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/scheduling/105": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/scheduling/89": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/scheduling/64": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/scheduling/140": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/scheduling/33": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/scheduling/138": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/scheduling/146": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/scheduling/104": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/scheduling/101": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/scheduling/95": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/scheduling/96": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/scheduling/53": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/service/32": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/service/54": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/service/5": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/service/37": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/startup/47": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/startup/16": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/startup/46": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/startup/50": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "boutique/startup/51": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "trainticket/performance/7": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "trainticket/performance/23": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "trainticket/performance/39": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "trainticket/performance/26": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "trainticket/runtime/33": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "trainticket/runtime/68": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "trainticket/runtime/47": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "trainticket/runtime/34": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "trainticket/runtime/5": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "trainticket/runtime/54": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "trainticket/runtime/38": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "trainticket/service/2": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "trainticket/service/12": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "trainticket/service/30": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "trainticket/startup/11": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "trainticket/startup/6": [
+      "format_unparseable",
+      "never_submitted"
+    ],
+    "trainticket/startup/5": [
+      "format_unparseable",
+      "never_submitted"
+    ]
+  }
+}

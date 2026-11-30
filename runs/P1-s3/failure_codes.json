@@ -1,0 +1,191 @@
+{
+  "n": 50,
+  "counts": {
+    "correct": 20,
+    "correct_without_evidence_closure": 16,
+    "wrong_component_and_fault": 15,
+    "right_component_wrong_fault": 12,
+    "loop_repeated_identical_call": 4,
+    "format_unparseable": 3,
+    "context_exhausted": 3,
+    "never_submitted": 3
+  },
+  "per_case": {
+    "boutique/admission/31": [
+      "wrong_component_and_fault"
+    ],
+    "boutique/admission/29": [
+      "wrong_component_and_fault"
+    ],
+    "boutique/admission/3": [
+      "correct",
+      "correct_without_evidence_closure"
+    ],
+    "boutique/admission/40": [
+      "wrong_component_and_fault"
+    ],
+    "boutique/infrastructure/6": [
+      "correct",
+      "correct_without_evidence_closure"
+    ],
+    "boutique/infrastructure/19": [
+      "loop_repeated_identical_call",
+      "wrong_component_and_fault"
+    ],
+    "boutique/infrastructure/21": [
+      "loop_repeated_identical_call",
+      "wrong_component_and_fault"
+    ],
+    "boutique/performance/21": [
+      "right_component_wrong_fault"
+    ],
+    "boutique/performance/8": [
+      "right_component_wrong_fault"
+    ],
+    "boutique/runtime/41": [
+      "loop_repeated_identical_call",
+      "right_component_wrong_fault"
+    ],
+    "boutique/runtime/19": [
+      "right_component_wrong_fault"
+    ],
+    "boutique/runtime/7": [
+      "loop_repeated_identical_call",
+      "right_component_wrong_fault"
+    ],
+    "boutique/scheduling/105": [
+      "correct"
+    ],
+    "boutique/scheduling/89": [
+      "correct"
+    ],
+    "boutique/scheduling/64": [
+      "wrong_component_and_fault"
+    ],
+    "boutique/scheduling/140": [
+      "right_component_wrong_fault"
+    ],
+    "boutique/scheduling/33": [
+      "correct",
+      "correct_without_evidence_closure"
+    ],
+    "boutique/scheduling/138": [
+      "right_component_wrong_fault"
+    ],
+    "boutique/scheduling/146": [
+      "correct",
+      "correct_without_evidence_closure"
+    ],
+    "boutique/scheduling/104": [
+      "correct",
+      "correct_without_evidence_closure"
+    ],
+    "boutique/scheduling/101": [
+      "correct",
+      "correct_without_evidence_closure"
+    ],
+    "boutique/scheduling/95": [
+      "correct",
+      "correct_without_evidence_closure"
+    ],
+    "boutique/scheduling/96": [
+      "correct"
+    ],
+    "boutique/scheduling/53": [
+      "right_component_wrong_fault"
+    ],
+    "boutique/service/32": [
+      "wrong_component_and_fault"
+    ],
+    "boutique/service/54": [
+      "wrong_component_and_fault"
+    ],
+    "boutique/service/5": [
+      "wrong_component_and_fault"
+    ],
+    "boutique/service/37": [
+      "wrong_component_and_fault"
+    ],
+    "boutique/startup/47": [
+      "correct",
+      "correct_without_evidence_closure"
+    ],
+    "boutique/startup/16": [
+      "right_component_wrong_fault"
+    ],
+    "boutique/startup/46": [
+      "correct",
+      "correct_without_evidence_closure"
+    ],
+    "boutique/startup/50": [
+      "right_component_wrong_fault"
+    ],
+    "boutique/startup/51": [
+      "correct",
+      "correct_without_evidence_closure"
+    ],
+    "trainticket/performance/7": [
+      "format_unparseable",
+      "context_exhausted",
+      "never_submitted"
+    ],
+    "trainticket/performance/23": [
+      "wrong_component_and_fault"
+    ],
+    "trainticket/performance/39": [
+      "wrong_component_and_fault"
+    ],
+    "trainticket/performance/26": [
+      "wrong_component_and_fault"
+    ],
+    "trainticket/runtime/33": [
+      "right_component_wrong_fault"
+    ],
+    "trainticket/runtime/68": [
+      "right_component_wrong_fault"
+    ],
+    "trainticket/runtime/47": [
+      "correct",
+      "correct_without_evidence_closure"
+    ],
+    "trainticket/runtime/34": [
+      "correct",
+      "correct_without_evidence_closure"
+    ],
+    "trainticket/runtime/5": [
+      "wrong_component_and_fault"
+    ],
+    "trainticket/runtime/54": [
+      "wrong_component_and_fault"
+    ],
+    "trainticket/runtime/38": [
+      "correct",
+      "correct_without_evidence_closure"
+    ],
+    "trainticket/service/2": [
+      "format_unparseable",
+      "context_exhausted",
+      "never_submitted"
+    ],
+    "trainticket/service/12": [
+      "format_unparseable",
+      "context_exhausted",
+      "never_submitted"
+    ],
+    "trainticket/service/30": [
+      "correct",
+      "correct_without_evidence_closure"
+    ],
+    "trainticket/startup/11": [
+      "correct"
+    ],
+    "trainticket/startup/6": [
+      "correct",
+      "correct_without_evidence_closure"
+    ],
+    "trainticket/startup/5": [
+      "correct",
+      "correct_without_evidence_closure"
+    ]
+  }
+}

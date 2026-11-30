@@ -1,0 +1,40 @@
+{
+  "seed": 20261126,
+  "eligible": 656,
+  "sizes": {
+    "dev50": 50,
+    "test150": 150,
+    "train_pool": 456
+  },
+  "dev_strata": {
+    "boutique/admission": 4,
+    "boutique/infrastructure": 3,
+    "boutique/performance": 2,
+    "boutique/runtime": 3,
+    "boutique/scheduling": 12,
+    "boutique/service": 4,
+    "boutique/startup": 5,
+    "trainticket/performance": 4,
+    "trainticket/runtime": 7,
+    "trainticket/service": 3,
+    "trainticket/startup": 3
+  },
+  "dev_difficulty": {
+    "medium": 14,
+    "hard": 6,
+    "easy": 30
+  },
+  "majority_baseline": {
+    "prediction_by_system": {
+      "boutique": [
+        "namespace/boutique",
+        "namespace_cpu_quota_exceeded"
+      ],
+      "trainticket": [
+        "app/ts-gateway-service",
+        "gateway_misrouted"
+      ]
+    },
+    "dev_JRA": 0.04
+  }
+}

@@ -1,0 +1,17 @@
+# Large or re-creatable: models, tools, benchmark checkout (pinned at ec1d4f38), downloads
+models/
+tools/
+external/
+downloads/
+.venv/
+# Generated data (rebuild with scripts/build_public_cases.py and scripts/build_sft_data.py)
+data/public_cases/
+data/sft/
+# Raw run artefacts; summaries (eval_summary, run_info, failure_codes, audit JSON) are kept
+runs/**/traces/
+runs/**/eval_stage/
+runs/logs/*
+!runs/logs/deviations.log
+__pycache__/
+.pytest_cache/
+*.pyc

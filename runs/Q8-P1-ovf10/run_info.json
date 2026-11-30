@@ -1,0 +1,26 @@
+{
+  "run_id": "Q8-P1-ovf10",
+  "model": "qwen3-8b",
+  "arm": "P1",
+  "options": {
+    "mask": true,
+    "dedup": true,
+    "force_submit": true,
+    "schema": true,
+    "temperature": 0.0,
+    "seed": null
+  },
+  "n_cases": 10,
+  "finished_at": "2026-11-27T18:57:43",
+  "label_guard_violations": [],
+  "memory": {
+    "peak_vram_mb": 6165,
+    "peak_server_rss_mb": 9007,
+    "peak_system_used_mb": 15142
+  },
+  "totals": {
+    "duplicates": 36,
+    "forced_steps": 9,
+    "truncations": 7
+  }
+}

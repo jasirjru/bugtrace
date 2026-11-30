@@ -1,0 +1,25 @@
+{
+  "run_id": "P1smoke_noschema",
+  "model": "gemma-4-e4b",
+  "arm": "P1",
+  "options": {
+    "mask": true,
+    "dedup": true,
+    "force_submit": true,
+    "schema": false
+  },
+  "n_cases": 3,
+  "finished_at": "2026-11-27T14:54:51",
+  "label_guard_violations": [],
+  "memory": {
+    "peak_vram_mb": 3647,
+    "peak_server_rss_mb": 3951,
+    "peak_system_used_mb": 15287
+  },
+  "totals": {
+    "duplicates": 1,
+    "forced_steps": 3,
+    "schema_failures": 0,
+    "truncations": 0
+  }
+}

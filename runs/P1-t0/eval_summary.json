@@ -1,0 +1,64 @@
+{
+  "run_id": "P1-t0",
+  "model": "gemma-4-e4b",
+  "arm": "P1",
+  "n_cases": 50,
+  "metrics": {
+    "CA": 0.66,
+    "FA": 0.48,
+    "JRA": 0.48,
+    "MC": 0.674,
+    "EOC": 0.617,
+    "ECR": 0.3,
+    "EE": 0.553,
+    "steps": 7.9,
+    "RAR": 0.07
+  },
+  "valid_action_rate": 0.977,
+  "submit_rate": 0.96,
+  "context_overflow_case_rate": 0.04,
+  "truncation_case_rate": 0.2,
+  "latency_s": {
+    "p50": 19,
+    "p95": 42
+  },
+  "ci95": {
+    "JRA": [
+      0.34,
+      0.62
+    ],
+    "CA": [
+      0.52,
+      0.78
+    ],
+    "ECR": [
+      0.18,
+      0.44
+    ],
+    "valid_action_rate": [
+      0.941,
+      1.0
+    ]
+  },
+  "by_system": {
+    "boutique": {
+      "CA": 0.667,
+      "JRA": 0.455,
+      "ECR": 0.333
+    },
+    "trainticket": {
+      "CA": 0.647,
+      "JRA": 0.529,
+      "ECR": 0.235
+    }
+  },
+  "memory": {
+    "peak_vram_mb": 3650,
+    "peak_server_rss_mb": 7447,
+    "peak_system_used_mb": 15398
+  },
+  "label_guard_violations": 0,
+  "eval_errors": {
+    "unparsed_final_answer": 2
+  }
+}

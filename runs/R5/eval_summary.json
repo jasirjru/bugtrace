@@ -1,0 +1,64 @@
+{
+  "run_id": "R5",
+  "model": "qwen3-8b",
+  "arm": "U",
+  "n_cases": 50,
+  "metrics": {
+    "CA": 0.0,
+    "FA": 0.0,
+    "JRA": 0.0,
+    "MC": 0.0,
+    "EOC": 0.0,
+    "ECR": 0.0,
+    "EE": 0.0,
+    "steps": 0.0,
+    "RAR": 0.0
+  },
+  "valid_action_rate": 0.0,
+  "submit_rate": 0.0,
+  "context_overflow_case_rate": 0.0,
+  "truncation_case_rate": 0.0,
+  "latency_s": {
+    "p50": 36,
+    "p95": 40
+  },
+  "ci95": {
+    "JRA": [
+      0.0,
+      0.0
+    ],
+    "CA": [
+      0.0,
+      0.0
+    ],
+    "ECR": [
+      0.0,
+      0.0
+    ],
+    "valid_action_rate": [
+      0.0,
+      0.0
+    ]
+  },
+  "by_system": {
+    "boutique": {
+      "CA": 0.0,
+      "JRA": 0.0,
+      "ECR": 0.0
+    },
+    "trainticket": {
+      "CA": 0.0,
+      "JRA": 0.0,
+      "ECR": 0.0
+    }
+  },
+  "memory": {
+    "peak_vram_mb": 6155,
+    "peak_server_rss_mb": 4310,
+    "peak_system_used_mb": 15486
+  },
+  "label_guard_violations": 0,
+  "eval_errors": {
+    "unparsed_final_answer": 50
+  }
+}

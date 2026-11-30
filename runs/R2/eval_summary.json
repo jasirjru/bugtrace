@@ -1,0 +1,64 @@
+{
+  "run_id": "R2",
+  "model": "qwen3.5-4b",
+  "arm": "U",
+  "n_cases": 50,
+  "metrics": {
+    "CA": 0.44,
+    "FA": 0.36,
+    "JRA": 0.36,
+    "MC": 0.586,
+    "EOC": 0.5,
+    "ECR": 0.16,
+    "EE": 0.532,
+    "steps": 7.2,
+    "RAR": 0.202
+  },
+  "valid_action_rate": 0.69,
+  "submit_rate": 0.54,
+  "context_overflow_case_rate": 0.1,
+  "truncation_case_rate": 0.18,
+  "latency_s": {
+    "p50": 43,
+    "p95": 217
+  },
+  "ci95": {
+    "JRA": [
+      0.24,
+      0.5
+    ],
+    "CA": [
+      0.3,
+      0.58
+    ],
+    "ECR": [
+      0.06,
+      0.26
+    ],
+    "valid_action_rate": [
+      0.612,
+      0.766
+    ]
+  },
+  "by_system": {
+    "boutique": {
+      "CA": 0.485,
+      "JRA": 0.364,
+      "ECR": 0.242
+    },
+    "trainticket": {
+      "CA": 0.353,
+      "JRA": 0.353,
+      "ECR": 0.0
+    }
+  },
+  "memory": {
+    "peak_vram_mb": 3887,
+    "peak_server_rss_mb": 4268,
+    "peak_system_used_mb": 15542
+  },
+  "label_guard_violations": 0,
+  "eval_errors": {
+    "unparsed_final_answer": 23
+  }
+}

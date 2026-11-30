@@ -1,0 +1,58 @@
+{
+  "run_id": "GOLD",
+  "model": "golden",
+  "arm": "replay",
+  "n_cases": 50,
+  "metrics": {
+    "CA": 1.0,
+    "FA": 1.0,
+    "JRA": 1.0,
+    "MC": 0.921,
+    "EOC": 0.897,
+    "ECR": 0.72,
+    "EE": 0.874,
+    "steps": 5.34,
+    "RAR": 0.01
+  },
+  "valid_action_rate": 1.0,
+  "submit_rate": 1.0,
+  "context_overflow_case_rate": 0.0,
+  "truncation_case_rate": 0.0,
+  "latency_s": {
+    "p50": 0,
+    "p95": 0
+  },
+  "ci95": {
+    "JRA": [
+      1.0,
+      1.0
+    ],
+    "CA": [
+      1.0,
+      1.0
+    ],
+    "ECR": [
+      0.6,
+      0.84
+    ],
+    "valid_action_rate": [
+      1.0,
+      1.0
+    ]
+  },
+  "by_system": {
+    "boutique": {
+      "CA": 1.0,
+      "JRA": 1.0,
+      "ECR": 0.909
+    },
+    "trainticket": {
+      "CA": 1.0,
+      "JRA": 1.0,
+      "ECR": 0.353
+    }
+  },
+  "memory": {},
+  "label_guard_violations": 0,
+  "eval_errors": {}
+}

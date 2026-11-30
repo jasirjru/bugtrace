@@ -1,0 +1,166 @@
+{
+  "runs": {
+    "R1": {
+      "JRA": 0.36,
+      "ci95_JRA": [
+        0.24,
+        0.5
+      ],
+      "valid_action_rate": 0.811,
+      "submit_rate": 0.6,
+      "ECR": 0.16,
+      "RAR": 0.262,
+      "memory": {
+        "peak_vram_mb": 3887,
+        "peak_server_rss_mb": 3490,
+        "peak_system_used_mb": 15509
+      },
+      "latency_s": {
+        "p50": 24,
+        "p95": 69
+      }
+    },
+    "R2": {
+      "JRA": 0.36,
+      "ci95_JRA": [
+        0.24,
+        0.5
+      ],
+      "valid_action_rate": 0.69,
+      "submit_rate": 0.54,
+      "ECR": 0.16,
+      "RAR": 0.202,
+      "memory": {
+        "peak_vram_mb": 3887,
+        "peak_server_rss_mb": 4268,
+        "peak_system_used_mb": 15542
+      },
+      "latency_s": {
+        "p50": 43,
+        "p95": 217
+      }
+    },
+    "R3": {
+      "JRA": 0.4,
+      "ci95_JRA": [
+        0.26,
+        0.54
+      ],
+      "valid_action_rate": 0.89,
+      "submit_rate": 0.8,
+      "ECR": 0.38,
+      "RAR": 0.015,
+      "memory": {
+        "peak_vram_mb": 3647,
+        "peak_server_rss_mb": 3730,
+        "peak_system_used_mb": 15519
+      },
+      "latency_s": {
+        "p50": 19,
+        "p95": 46
+      }
+    },
+    "R4": {
+      "JRA": 0.0,
+      "ci95_JRA": [
+        0.0,
+        0.0
+      ],
+      "valid_action_rate": 0.931,
+      "submit_rate": 0.0,
+      "ECR": 0.0,
+      "RAR": 0.828,
+      "memory": {
+        "peak_vram_mb": 3295,
+        "peak_server_rss_mb": 4316,
+        "peak_system_used_mb": 15540
+      },
+      "latency_s": {
+        "p50": 32,
+        "p95": 41
+      }
+    },
+    "R5": {
+      "JRA": 0.0,
+      "ci95_JRA": [
+        0.0,
+        0.0
+      ],
+      "valid_action_rate": 0.0,
+      "submit_rate": 0.0,
+      "ECR": 0.0,
+      "RAR": 0.0,
+      "memory": {
+        "peak_vram_mb": 6155,
+        "peak_server_rss_mb": 4310,
+        "peak_system_used_mb": 15486
+      },
+      "latency_s": {
+        "p50": 36,
+        "p95": 40
+      }
+    }
+  },
+  "mcnemar_JRA": {
+    "R1_vs_R2": {
+      "only_a": 3,
+      "only_b": 3,
+      "p": 1.0
+    },
+    "R1_vs_R3": {
+      "only_a": 5,
+      "only_b": 7,
+      "p": 0.7744
+    },
+    "R1_vs_R4": {
+      "only_a": 18,
+      "only_b": 0,
+      "p": 0.0
+    },
+    "R3_vs_R4": {
+      "only_a": 20,
+      "only_b": 0,
+      "p": 0.0
+    }
+  },
+  "best_constrained": "R3",
+  "checks": {
+    "valid_action_rate": true,
+    "submit_rate": true,
+    "JRA": true,
+    "JRA_ci_above_floor": true,
+    "peak_vram": true,
+    "p95_latency": true
+  },
+  "verdict": "PROCEED",
+  "candidates_scored": [
+    "R1",
+    "R3",
+    "R4"
+  ],
+  "harness_sanity_R5": {
+    "JRA": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "expected_range": [
+      0.05,
+      0.35
+    ],
+    "ok": false
+  },
+  "harness_sanity_R5C": {
+    "JRA": 0.14,
+    "ci95": [
+      0.06,
+      0.24
+    ],
+    "expected_range": [
+      0.05,
+      0.35
+    ],
+    "ok": true
+  },
+  "verdict_status": "confirmed"
+}

@@ -1,0 +1,151 @@
+{
+  "jra": {
+    "P1": 0.5,
+    "P1-t0": 0.48,
+    "P1-s1": 0.48,
+    "P1-s2": 0.38,
+    "P1-s3": 0.4,
+    "P1-noschema": 0.42,
+    "P1-nomask": 0.52,
+    "P1-noforce": 0.46,
+    "P1-nodedup": 0.5
+  },
+  "pairs": {
+    "P1 vs P1-t0": {
+      "only_first": 4,
+      "only_second": 3,
+      "discordant": 7,
+      "net": -1,
+      "p": 1.0
+    },
+    "P1 vs P1-s1": {
+      "only_first": 6,
+      "only_second": 5,
+      "discordant": 11,
+      "net": -1,
+      "p": 1.0
+    },
+    "P1 vs P1-s2": {
+      "only_first": 10,
+      "only_second": 4,
+      "discordant": 14,
+      "net": -6,
+      "p": 0.18
+    },
+    "P1 vs P1-s3": {
+      "only_first": 8,
+      "only_second": 3,
+      "discordant": 11,
+      "net": -5,
+      "p": 0.227
+    },
+    "P1-t0 vs P1-s1": {
+      "only_first": 4,
+      "only_second": 4,
+      "discordant": 8,
+      "net": 0,
+      "p": 1.0
+    },
+    "P1-t0 vs P1-s2": {
+      "only_first": 8,
+      "only_second": 3,
+      "discordant": 11,
+      "net": -5,
+      "p": 0.227
+    },
+    "P1-t0 vs P1-s3": {
+      "only_first": 5,
+      "only_second": 1,
+      "discordant": 6,
+      "net": -4,
+      "p": 0.219
+    },
+    "P1-s1 vs P1-s2": {
+      "only_first": 8,
+      "only_second": 3,
+      "discordant": 11,
+      "net": -5,
+      "p": 0.227
+    },
+    "P1-s1 vs P1-s3": {
+      "only_first": 7,
+      "only_second": 3,
+      "discordant": 10,
+      "net": -4,
+      "p": 0.344
+    },
+    "P1-s2 vs P1-s3": {
+      "only_first": 5,
+      "only_second": 6,
+      "discordant": 11,
+      "net": 1,
+      "p": 1.0
+    }
+  },
+  "sampled_stability": {
+    "correct in 0/3": 22,
+    "correct in 1/3": 5,
+    "correct in 2/3": 11,
+    "correct in 3/3": 12
+  },
+  "ablations_vs_P1": {
+    "P1-noschema": {
+      "only_first": 6,
+      "only_second": 2,
+      "discordant": 8,
+      "net": -4,
+      "p": 0.289
+    },
+    "P1-nomask": {
+      "only_first": 1,
+      "only_second": 2,
+      "discordant": 3,
+      "net": 1,
+      "p": 1.0
+    },
+    "P1-noforce": {
+      "only_first": 3,
+      "only_second": 1,
+      "discordant": 4,
+      "net": -2,
+      "p": 0.625
+    },
+    "P1-nodedup": {
+      "only_first": 0,
+      "only_second": 0,
+      "discordant": 0,
+      "net": 0,
+      "p": 1.0
+    }
+  },
+  "ablations_vs_P1-t0": {
+    "P1-noschema": {
+      "only_first": 6,
+      "only_second": 3,
+      "discordant": 9,
+      "net": -3,
+      "p": 0.508
+    },
+    "P1-nomask": {
+      "only_first": 2,
+      "only_second": 4,
+      "discordant": 6,
+      "net": 2,
+      "p": 0.688
+    },
+    "P1-noforce": {
+      "only_first": 4,
+      "only_second": 3,
+      "discordant": 7,
+      "net": -1,
+      "p": 1.0
+    },
+    "P1-nodedup": {
+      "only_first": 3,
+      "only_second": 4,
+      "discordant": 7,
+      "net": 1,
+      "p": 1.0
+    }
+  }
+}
