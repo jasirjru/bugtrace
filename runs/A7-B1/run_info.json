@@ -1,0 +1,27 @@
+{
+  "run_id": "A7-B1",
+  "model": "gemma-4-e4b",
+  "arm": "P1",
+  "options": {
+    "mask": true,
+    "dedup": true,
+    "force_submit": true,
+    "schema": true,
+    "temperature": 0.0,
+    "seed": null,
+    "compact": true
+  },
+  "n_cases": 150,
+  "finished_at": "2026-12-01T03:33:10",
+  "label_guard_violations": [],
+  "memory": {
+    "peak_vram_mb": 3705,
+    "peak_server_rss_mb": 7693,
+    "peak_system_used_mb": 15506
+  },
+  "totals": {
+    "duplicates": 173,
+    "forced_steps": 31,
+    "truncations": 33
+  }
+}

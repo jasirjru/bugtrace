@@ -1,0 +1,37 @@
+{
+  "n": 150,
+  "jra_pair": {
+    "only_first": 0,
+    "only_second": 0,
+    "discordant": 0,
+    "net": 0,
+    "p": 1.0
+  },
+  "identical_trajectories": 150,
+  "identical_predictions": 150,
+  "metrics": {
+    "A7-B1": {
+      "JRA": 0.373,
+      "CA": 0.6,
+      "FA": 0.427,
+      "ECR": 0.347
+    },
+    "A7-B2": {
+      "JRA": 0.373,
+      "CA": 0.6,
+      "FA": 0.427,
+      "ECR": 0.347
+    }
+  },
+  "unseen_pair": {
+    "n": 79,
+    "A7-B1": 0.468,
+    "A7-B2": 0.468
+  },
+  "seen_pair": {
+    "n": 71,
+    "A7-B1": 0.268,
+    "A7-B2": 0.268
+  },
+  "a7_single_run_valid": true
+}

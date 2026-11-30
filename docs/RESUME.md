@@ -26,11 +26,18 @@ P1 (all four fixes): JRA 0.50 (0.36–0.64), submits 96%, ECR 0.32. All four fix
 
 dev50 can't detect Gate 2's +0.04. Greedy runs aren't repeatable (prompt cache). Forced Submit has a bug. The Qwen3-8B gap is explained by the 16K context.
 
-## Next step: decide on amendment A7 (proposed in the audit, section 6), then
+## A7 adopted and baseline done (1 Dec 2026, 04:55 IST): read `docs/08_a7_baseline.md`
 
-1. `cache_prompt: false` and the forced-Submit fix (with tests), plus the overflow-label fix in `code_failures.py`
-2. Build dev150 and re-baseline P1 twice; the two runs must match exactly
-3. Only then Phase 2, the evidence verifier (2.1–2.2), under the revised Gate 2
+- Runs are now fully deterministic: A7-B1 and A7-B2 are identical in all 150 dev150 cases, so one run per configuration is enough.
+- **The real baseline is JRA 0.37 on dev150** (0.29–0.45), not 0.50. Submits 100%, 0 overflows.
+- Admission (13 cases) and performance (17) score 0. They are the main lever for Gate 2 (+0.08, i.e. 12 cases).
+- Work is on git branch `a7-deterministic-eval` (local only, not pushed).
+
+## Next step
+
+1. Phase 1 keep/drop on dev150: 5 ablation runs, about 7 hours, overnight-friendly
+2. SFT pilot on Kaggle (shorten the 21% of examples over 8K tokens first)
+3. Phase 2 evidence verifier under the A7 Gate 2
 
 ## Commands
 
