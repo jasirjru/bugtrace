@@ -42,13 +42,35 @@ def stub_observation(observation: str) -> str:
     return f"[older output hidden to save context; {len(observation)} chars; key line: {signal[:STUB_LINE_CHARS]}]"
 
 
-def make_masking_context_builder(base_cls, keep_full: int = KEEP_FULL_OBSERVATIONS):
+def make_masking_context_builder(base_cls, keep_full: int | None = KEEP_FULL_OBSERVATIONS,
+                                 token_counter=None, budget: int | None = None):
+    """Masking builder. keep_full=None keeps every observation (masking off).
+
+    Amendment A7 compaction: with a token_counter and budget, a prompt over budget is rebuilt
+    with every observation stubbed, so a single huge tool output can no longer overflow it.
+    """
     class MaskingContextBuilder(base_cls):
+        compactions = 0
+        _keep_override: int | None = None
+
+        def build(self, state):  # type: ignore[override]
+            self._keep_override = None
+            prompt = super().build(state)
+            if token_counter is None or budget is None or token_counter(prompt) <= budget:
+                return prompt
+            self._keep_override = 0
+            self.compactions += 1
+            try:
+                return super().build(state)
+            finally:
+                self._keep_override = None
+
         def _history(self, state):  # type: ignore[override]
             if not state.history:
                 return "## Previous Steps\nNone yet."
             tool_ids = [s.step_id for s in state.history if s.observation is not None]
-            keep = set(tool_ids[-keep_full:])
+            limit = keep_full if self._keep_override is None else self._keep_override
+            keep = set(tool_ids) if limit is None else set(tool_ids[-limit:] if limit else [])
             parts = []
             for step in state.history:
                 if step.observation is not None and step.step_id not in keep:
@@ -228,7 +250,8 @@ class SchemaModelRunner:
         if forced:
             self.stats.forced_steps += 1
             prompt = prompt + FORCE_NOTE
-        extra: dict[str, Any] = {"chat_template_kwargs": {"enable_thinking": False}}
+        # A7: the prompt cache made greedy decoding depend on the previous request
+        extra: dict[str, Any] = {"chat_template_kwargs": {"enable_thinking": False}, "cache_prompt": False}
         if self.seed is not None:
             extra["seed"] = self.seed
         if self.use_schema:
@@ -258,6 +281,7 @@ class Phase1Options:
     schema: bool = True
     temperature: float = 0.0  # 0 = greedy, as in every gate run; >0 only for noise-floor reruns
     seed: int | None = None
+    compact: bool = True  # amendment A7: stub every observation when the prompt would overflow
 
 
 TOOL_SYSTEM = {"boutique": "boutique", "trainticket": "train-ticket"}
@@ -268,13 +292,17 @@ def run_case_phase1(ref: dict, case_dir: Path, entry: dict, base_url: str, model
     tool_system = TOOL_SYSTEM[entry["system"]]
     registry = ref["build_tool_registry"](ref["create_k8s_tools"](str(case_dir), system=tool_system,
                                                                    fault_category=None))
-    ctx_cls = make_masking_context_builder(ref["ContextBuilder"]) if opts.mask else ref["ContextBuilder"]
     exec_cls = make_truncating_executor(ref["ToolExecutor"])
     if opts.dedup:
         exec_cls = make_dedup_executor(exec_cls)
     executor = exec_cls(registry)
     model_runner = SchemaModelRunner(base_url, model, registry, opts.schema, opts.force_submit,
                                      temperature=opts.temperature, seed=opts.seed)
+    budget = int(FORCE_SUBMIT_CONTEXT_FRACTION * CONTEXT_SIZE)
+    ctx_cls = make_masking_context_builder(
+        ref["ContextBuilder"], keep_full=KEEP_FULL_OBSERVATIONS if opts.mask else None,
+        token_counter=model_runner._prompt_tokens if opts.compact else None,
+        budget=budget if opts.compact else None)
     context = ctx_cls(tools_description=ref["render_tools_description"](registry),
                       expected_output=ref["build_expected_output"](tool_system))
     namespace = entry["namespace"]
@@ -293,5 +321,5 @@ def run_case_phase1(ref: dict, case_dir: Path, entry: dict, base_url: str, model
             "wall_seconds": time.perf_counter() - start, "finished": final.finished,
             "stop_reason": final.stop_reason, "steps": final.current_step,
             "truncations": executor.truncations, "duplicates": getattr(executor, "duplicates", 0),
-            "forced_steps": model_runner.stats.forced_steps,
+            "forced_steps": model_runner.stats.forced_steps, "compactions": context.compactions,
             "options": opts.__dict__}

@@ -18,7 +18,7 @@ from typing import Any
 from . import phase1
 from .runner import make_truncating_executor
 
-HELD_OUT_SPLITS = ("dev50", "test150")
+HELD_OUT_SPLITS = ("dev50", "dev150", "test150")  # dev150 added by amendment A7
 TOOL_SYSTEM = {"boutique": "boutique", "trainticket": "train-ticket"}
 TOOL_PURPOSE = {
     "GetResources": "list the {resource_type} resources in {namespace} and check their status",

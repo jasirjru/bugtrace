@@ -30,7 +30,9 @@ def code_case(trace: dict, detail: dict) -> list[str]:
         codes.append("tool_args_invalid")
     if any("Unknown tool" in str(s.get("error") or "") for s in steps):
         codes.append("unknown_tool")
-    if any(s.get("action_type") == "invalid" for s in steps):
+    # A7: a step that failed because the prompt overflowed the context is not a format failure
+    if any(s.get("action_type") == "invalid" and "context_overflow" not in str(s.get("error") or "")
+           for s in steps):
         codes.append("format_unparseable")
     if any(s.get("action_type") == "submit" and s.get("error") for s in steps):
         codes.append("submit_schema_error")

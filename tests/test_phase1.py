@@ -128,3 +128,60 @@ def test_grammar_lists_every_tool_and_submit_only_variant(boutique_registry):
     assert '"GetAlerts"' not in forced and '"Submit"' in forced
     assert '\\"kubelet\\"' in full  # enum value rendered as a JSON string literal
     assert full.startswith('root ::= "Thought: " thought')
+
+
+def test_runner_disables_prompt_cache(boutique_registry):
+    # Arrange (amendment A7: the prompt cache made greedy runs non-repeatable)
+    model_runner, fake = _runner_with_fake_client(boutique_registry)
+    # Act
+    model_runner.generate("Step 1")
+    # Assert
+    assert fake.kwargs["extra_body"]["cache_prompt"] is False
+
+
+def _state_with_observations(ref, n: int):
+    from runtime.core import StepRecord
+    state = ref["init_case_state"](case_id="x", system_name="boutique", question="q", max_steps=20)
+    for i in range(1, n + 1):
+        state.history.append(StepRecord(step_id=i, prompt="", raw_model_output="", action_type="tool",
+                                        action_name="GetAlerts", action_input={},
+                                        observation=f"summary line {i}\nDETAIL-BODY-{i} " + "x" * 2000))
+    return state
+
+
+def test_compaction_stubs_every_observation_when_over_budget(ref):
+    # Arrange: the char-count stands in for a tokenizer; full prompt is over budget, stubbed is under
+    builder_cls = phase1.make_masking_context_builder(ref["ContextBuilder"], token_counter=len, budget=4500)
+    builder = builder_cls(tools_description="t", expected_output="e")
+    state = _state_with_observations(ref, 4)
+    # Act
+    prompt = builder.build(state)
+    # Assert
+    assert "DETAIL-BODY" not in prompt and prompt.count("older output hidden") == 4
+    assert builder.compactions == 1
+
+
+def test_no_compaction_under_budget(ref):
+    # Arrange
+    builder_cls = phase1.make_masking_context_builder(ref["ContextBuilder"], token_counter=len, budget=10**6)
+    builder = builder_cls(tools_description="t", expected_output="e")
+    # Act
+    prompt = builder.build(_state_with_observations(ref, 4))
+    # Assert
+    assert "DETAIL-BODY-3" in prompt and "DETAIL-BODY-4" in prompt and "DETAIL-BODY-2" not in prompt
+    assert builder.compactions == 0
+
+
+def test_unmasked_builder_keeps_all_until_over_budget(ref):
+    # Arrange: masking off (keep_full=None) still compacts when the prompt would overflow
+    lenient = phase1.make_masking_context_builder(ref["ContextBuilder"], keep_full=None,
+                                                  token_counter=len, budget=10**6)
+    strict = phase1.make_masking_context_builder(ref["ContextBuilder"], keep_full=None,
+                                                 token_counter=len, budget=4500)
+    state = _state_with_observations(ref, 4)
+    # Act
+    full = lenient(tools_description="t", expected_output="e").build(state)
+    compact = strict(tools_description="t", expected_output="e").build(state)
+    # Assert
+    assert all(f"DETAIL-BODY-{i}" in full for i in range(1, 5))
+    assert "DETAIL-BODY" not in compact

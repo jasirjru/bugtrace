@@ -28,12 +28,12 @@ def held_out():
 
 @pytest.fixture(scope="module")
 def train_record():
-    return json.loads((SPLITS / "train_pool.json").read_text(encoding="utf-8"))[0]
+    return json.loads((SPLITS / "train_pool_a7.json").read_text(encoding="utf-8"))[0]
 
 
 def test_train_pool_is_disjoint_from_dev_and_test(held_out):
     # Arrange
-    train = json.loads((SPLITS / "train_pool.json").read_text(encoding="utf-8"))
+    train = json.loads((SPLITS / "train_pool_a7.json").read_text(encoding="utf-8"))
     # Act
     leaked = [r for r in train if r["source"] in held_out or r["opaque_id"] in held_out]
     # Assert
