@@ -61,7 +61,34 @@ The agent answers only the cases its verifier flags least; accuracy is JRA on th
 
 test150 is run once, at the end, with frozen code (amendment A9). No reruns except crash resume.
 
-**Status: pending.** No test150 run has been scored yet (T150-F2, T150-R3 are pre-registered).
+| Run | Configuration | Cases | JRA (95% CI) | Submit rate | ECR | p95 latency | Peak VRAM |
+|---|---|---|---|---|---|---|---|
+| T150-F2 | After: deployed configuration A7-F2 (deterministic) | test150 (n = 150) | 0.473 (0.393–0.553) | 1.000 | 0.287 | 65 s | 3,639 MB |
+| T150-R3 | Before: spike configuration R3 (prompt cache on, single run) | test150 (n = 150) | 0.407 (0.327–0.487) | 0.847 | 0.213 | 44 s | 3,649 MB |
+
+### Paired: T150-F2 vs T150-R3
+
+| Cases | T150-R3-only | T150-F2-only | JRA change | McNemar p | ECR change (95% CI) |
+|---|---|---|---|---|---|
+| 150 | 9 | 19 | +0.067 | 0.0872 | +0.073 (+0.013 to +0.140) |
+
+### Per category (correct cases)
+
+| Category | Cases | T150-R3 | T150-F2 | Net |
+|---|---|---|---|---|
+| admission | 13 | 0 | 0 | +0 |
+| infrastructure | 9 | 5 | 2 | -3 |
+| performance | 18 | 1 | 2 | +1 |
+| runtime | 32 | 12 | 17 | +5 |
+| scheduling | 38 | 23 | 26 | +3 |
+| service | 21 | 4 | 7 | +3 |
+| startup | 19 | 16 | 17 | +1 |
+
+### Frozen abstention score (out of sample)
+
+| Run | Cases | Answer 100% | Answer 80% | Answer 60% | AURC (lower is better) |
+|---|---|---|---|---|---|
+| T150-F2 | test150 (n = 150) | 0.473 (150 answered) | 0.575 (120 answered) | 0.711 (90 answered) | 0.257 (random 0.527) |
 
 ## (e) Published reference (Cloud-OpsBench README)
 
@@ -81,3 +108,4 @@ test150 is run once, at the end, with frozen code (amendment A9). No reruns exce
 | Qwen3-8B | 0.19 | 0.22 | 0.35 | 0.38 | 0.16 | 0.06 |
 | **CausaOps A7-B1** (ours, Gemma 4 E4B Q4_0, dev150) | 0.38 | 0.37 | 0.61 | 0.57 | 0.43 | 0.18 |
 | **CausaOps A7-F2** (ours, Gemma 4 E4B Q4_0, dev150) | 0.47 | 0.35 | 0.67 | 0.55 | 0.42 | 0.10 |
+| **CausaOps T150-F2** (ours, Gemma 4 E4B Q4_0, test150) | 0.49 | 0.43 | 0.61 | 0.55 | 0.40 | 0.04 |

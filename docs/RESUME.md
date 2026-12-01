@@ -59,3 +59,11 @@ dev50 can't detect Gate 2's +0.04. Greedy runs aren't repeatable (prompt cache).
 - **Kaggle:** private dataset `jasirjru/causaops-sft` (masked set) and private notebook `causaops-sft-smoke` exist. The smoke version (v2, GPU T4 x2) has been **queued since 16:18, with no GPU used**. A test interactive session showed queue **position 979**, so it's a capacity problem, not the account. That session was stopped, and v2 is left in the queue.
 - **Pending owner decisions:** (1) approve A8; (2) switch A8 to the no-mask set and the A7-nomask baseline (0.427); (3) upload the no-mask zip.
 - **20:50 owner decision: keep the schema.** Deployed config = **A7-F2** (no mask, no loop guard, schema + forced Submit on). Its dev150 score is the new Gate 2 baseline. Two side sessions share this folder: `phase-2-evidence-verifie` (offline verifier, `src/causaops_spike/verifier.py`) and `phase-6-product-shell-ap` (`src/causaops_api/`).
+
+## v1 final exam done (2 Dec 2026, 00:40 IST): read `docs/RESULTS.md`
+
+- **test150, run once (A9):** deployed config T150-F2 **JRA 0.473 (0.393–0.553)**, submit 1.00, valid actions 1.00, ECR 0.287. "Before" (spike config R3): 0.407 (0.327–0.487), submit 0.847, valid 0.914, ECR 0.213.
+- **Paired:** 19 vs 9 cases, net +10, exact McNemar **p = 0.087**; ECR +0.073 (95% CI 0.013–0.14). TrainTicket JRA 0.298 → 0.426.
+- **Abstention, out of sample, with the score frozen before the exam:** 0.711 accuracy at 60% coverage and 0.787 at 50%. Risk ≥ 1 cases: 2 right, 44 wrong.
+- **Still weak:** admission 0/13 (v2 target), infrastructure −3 vs R3.
+- **Next for release:** owner records a demo video; owner OK to create the GitHub repo and push; v2 = Kaggle SFT plus the admission fix.

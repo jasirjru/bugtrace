@@ -7,7 +7,12 @@ CausaOps is a local AI agent for Kubernetes incident root-cause analysis. It run
 ## Results
 
 <!-- RESULTS:START -->
-**Final exam (test150, run once): pending.** The numbers below are development numbers.
+**Final exam (test150, run once):**
+
+| Run | Configuration | JRA (95% CI) | Submit rate |
+|---|---|---|---|
+| T150-F2 | After: deployed configuration A7-F2 (deterministic) | 0.473 (0.393–0.553) | 1.000 |
+| T150-R3 | Before: spike configuration R3 (prompt cache on, single run) | 0.407 (0.327–0.487) | 0.847 |
 
 **Development runs:**
 
@@ -21,7 +26,7 @@ CausaOps is a local AI agent for Kubernetes incident root-cause analysis. It run
 
 dev50 and dev150 numbers are not comparable. On the 50 dev50 cases inside dev150, A7-B1 scores 0.420; on the 100 new cases it scores 0.350. dev50 was an easier-than-average draw, so the drop from P1 is mostly the harder split, not a worse agent.
 
-**Abstention (A7-F2, dev150; the verifier and risk score were built on A7-nomask/A7-B1 and frozen (hashed) before this run was scored):** answering only the 90 of 150 cases the verifier trusts most gives accuracy 0.700, against 0.433 when it answers every case.
+**Abstention (T150-F2, out of sample, test150):** answering only the 90 of 150 cases the verifier trusts most gives accuracy 0.711, against 0.473 when it answers every case.
 
 Full tables, ablations and the published reference: [docs/RESULTS.md](docs/RESULTS.md).
 <!-- RESULTS:END -->
