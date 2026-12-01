@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from causaops_spike import runner, sft_data  # noqa: E402
+from causaops_spike import phase1, runner, sft_data  # noqa: E402
 
 BENCH = ROOT / "external" / "Cloud-OpsBench"
 SPLITS = ROOT / "data" / "splits"
@@ -55,10 +55,14 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-tokens", type=int, default=None)
-    max_tokens = parser.parse_args().max_tokens
+    parser.add_argument("--no-mask", action="store_true",
+                        help="render histories without observation masking (A4 keep/drop dropped masking)")
+    args = parser.parse_args()
+    max_tokens = args.max_tokens
+    keep_full = None if args.no_mask else phase1.KEEP_FULL_OBSERVATIONS
     counter = count_tokens if max_tokens else None
     budget = max_tokens - TARGET_RESERVE if max_tokens else None
-    suffix = f"_{max_tokens}" if max_tokens else ""
+    suffix = (f"_{max_tokens}" if max_tokens else "") + ("_nomask" if args.no_mask else "")
     ref = runner.import_reference_agent(BENCH)
     held_out = sft_data.load_held_out(SPLITS)
     train = load("train_pool_a7")  # amendment A7: dev150 cases removed
@@ -68,7 +72,7 @@ def main() -> None:
     with (OUT_DIR / f"train_pool_golden{suffix}.jsonl").open("w", encoding="utf-8") as fh:
         for rec in train:
             examples, report = sft_data.build_case_examples(ref, BENCH, rec, held_out, alternatives,
-                                                              counter, budget)
+                                                              counter, budget, keep_full)
             for ex in examples:
                 fh.write(json.dumps(ex, ensure_ascii=False) + "\n")
                 prompt_chars.append(len(ex["messages"][0]["content"]) + len(ex["messages"][1]["content"]))

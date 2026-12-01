@@ -105,8 +105,9 @@ def _parse_calling(bench: Path, calling: str, fallback: str):
 
 def build_path_examples(ref: dict, bench: Path, rec: dict, golden: dict, label: dict,
                         alternatives: dict, token_counter=None,
-                        budget: int | None = None) -> tuple[list[dict], dict]:
-    """One example per golden step plus a final Submit.
+                        budget: int | None = None,
+                        keep_full: int | None = phase1.KEEP_FULL_OBSERVATIONS) -> tuple[list[dict], dict]:
+    """One example per golden step plus a final Submit. keep_full=None renders without masking.
 
     With token_counter and budget, an over-budget prompt has every observation stubbed: the same
     compaction the harness applies at inference (amendment A7), at a training-length budget.
@@ -116,8 +117,8 @@ def build_path_examples(ref: dict, bench: Path, rec: dict, golden: dict, label: 
     tool_system = TOOL_SYSTEM[rec["system"]]
     registry = ref["build_tool_registry"](ref["create_k8s_tools"](str(case_dir), system=tool_system,
                                                                    fault_category=None))
-    builder = phase1.make_masking_context_builder(ref["ContextBuilder"], token_counter=token_counter,
-                                                  budget=budget)(
+    builder = phase1.make_masking_context_builder(ref["ContextBuilder"], keep_full=keep_full,
+                                                  token_counter=token_counter, budget=budget)(
         tools_description=ref["render_tools_description"](registry),
         expected_output=ref["build_expected_output"](tool_system))
     executor = make_truncating_executor(ref["ToolExecutor"])(registry)
@@ -153,7 +154,8 @@ def build_path_examples(ref: dict, bench: Path, rec: dict, golden: dict, label: 
 
 def build_case_examples(ref: dict, bench: Path, rec: dict, held_out: set[str],
                         alternatives: dict, token_counter=None,
-                        budget: int | None = None) -> tuple[list[dict], dict[str, Any]]:
+                        budget: int | None = None,
+                        keep_full: int | None = phase1.KEEP_FULL_OBSERVATIONS) -> tuple[list[dict], dict[str, Any]]:
     if rec["source"] in held_out or rec["opaque_id"] in held_out:
         raise HeldOutLeakError(f"refusing held-out case {rec['opaque_id']}")
     label = _label(bench, rec)
@@ -161,7 +163,7 @@ def build_case_examples(ref: dict, bench: Path, rec: dict, held_out: set[str],
     for path in sorted((bench / "golden-trajectory" / rec["source"]).glob("path*.json")):
         golden = json.loads(path.read_text(encoding="utf-8"))
         path_examples, stats = build_path_examples(ref, bench, rec, golden, label, alternatives,
-                                                   token_counter, budget)
+                                                   token_counter, budget, keep_full)
         for ex in path_examples:
             ex["meta"] = {"opaque_id": rec["opaque_id"], "system": rec["system"], "path": path.stem}
         examples += path_examples

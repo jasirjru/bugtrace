@@ -25,7 +25,13 @@ import random
 
 SMOKE = True
 MODEL = "unsloth/gemma-4-E4B-it"  # Unsloth mirror of google/gemma-4-E4B-it
-DATA_DIR = "/kaggle/input/causaops-sft"
+import glob
+import os
+
+_found = glob.glob("/kaggle/input/**/train_pool_golden_8192.jsonl", recursive=True)
+assert _found, "dataset causaops-sft is not attached: Add Input -> Your Datasets -> causaops-sft"
+DATA_DIR = os.path.dirname(_found[0])  # Kaggle's mount path has changed over time; locate it instead
+print("data:", DATA_DIR)
 OUT = "/kaggle/working/causaops-lora"
 MAX_LEN = 8192          # builder guarantees prompt + target <= 7,899 tokens
 SEED = 20261201
@@ -87,9 +93,9 @@ trainer = SFTTrainer(
     args=SFTConfig(
         dataset_text_field="text", max_seq_length=MAX_LEN, packing=False,
         per_device_train_batch_size=1, gradient_accumulation_steps=16,
-        warmup_steps=5 if SMOKE else 10, max_steps=20 if SMOKE else -1, num_train_epochs=1,
+        warmup_steps=2 if SMOKE else 10, max_steps=6 if SMOKE else -1, num_train_epochs=1,
         learning_rate=1e-4, lr_scheduler_type="cosine", optim="adamw_8bit", weight_decay=0.001,
-        logging_steps=1 if SMOKE else 5, eval_strategy="steps", eval_steps=10 if SMOKE else 50,
+        logging_steps=1 if SMOKE else 5, eval_strategy="steps", eval_steps=3 if SMOKE else 50,
         save_steps=50, save_total_limit=2, seed=SEED, output_dir="/kaggle/working/ckpt", report_to="none"))
 trainer = train_on_responses_only(trainer, instruction_part="<|turn>user\n", response_part="<|turn>model\n")
 
