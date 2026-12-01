@@ -12,7 +12,10 @@ Delegated: static HTML/CSS/JS with no build step, served by GitHub Pages from th
 
 ## Users
 
-Primary: **AI/ML engineers** (including technical hiring managers) evaluating the author's engineering judgment. They want methods, evaluation rigour, ablations and failure analysis up front, and they will check claims against code and data.
+Updated 2 Dec 2026 after owner feedback that the first site had too much text:
+
+- **Everyone who lands on it:** recruiters, non-technical visitors, and engineers from other fields. They must understand **what CausaOps does within about 5 seconds**, without knowing Kubernetes.
+- **AI/ML engineers** (including technical hiring managers) still need the depth: methods, evaluation rigour, ablations, failures and source files. That depth is one click or scroll away, not on the first screen.
 
 ## Product Purpose
 
@@ -37,7 +40,8 @@ Visitors arrive from GitHub, a CV, a portfolio site or LinkedIn, on desktop or p
 
 ## Brand Commitments
 
-- Visual reference made binding by the owner: the **Jruva** project's colour and type system (`Projects/chatbot/frontend/src/app/globals.css`): warm paper canvas `#FAF5F0` with a warm dark mode `#1A1715`, terracotta accent `#B46C55`, Newsreader serif for display, Plus Jakarta Sans for text, JetBrains Mono for code and data.
+- 2 Dec 2026: the owner released the visual direction ("you can switch to another design"). The Jruva system below is no longer binding. 3D and animation are explicitly welcome.
+- Former visual reference: the **Jruva** project's colour and type system (`Projects/chatbot/frontend/src/app/globals.css`): warm paper canvas `#FAF5F0` with a warm dark mode `#1A1715`, terracotta accent `#B46C55`, Newsreader serif for display, Plus Jakarta Sans for text, JetBrains Mono for code and data.
 - Links: GitHub repo `https://github.com/jasirjru/causaops` and the owner's portfolio `https://jasirjru-portfolio.vercel.app` (being redesigned).
 
 ## Evidence on Hand

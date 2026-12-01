@@ -40,6 +40,7 @@ def slim_step(step: dict) -> dict:
     thought, _ = clip(step.get("thought"), THOUGHT_CLIP)
     return {"i": step.get("step_id"), "kind": step.get("action_type"), "tool": step.get("action_name"),
             "args": step.get("action_input"), "thought": thought, "obs": obs, "obs_len": obs_len,
+            "secs": round((step.get("model_latency") or 0) + (step.get("tool_latency") or 0), 2),
             "error": (step.get("error") or "")[:300] or None}
 
 
@@ -66,8 +67,8 @@ def export_cases(store: RunStore, before: dict[str, bool]) -> list[dict]:
                "pred": case.get("prediction"), "truth": {k: (case.get("ground_truth") or {}).get(k)
                                                          for k in ("fault_object", "root_cause")},
                "confidence": conf.get("label"), "risk": conf.get("risk"), "before_correct": before.get(oid)}
-        index.append(row)
         trace = full.get("trace") or {}
+        index.append({**row, "steps": len(trace.get("steps", []))})
         detail = {**row, "question": trace.get("question"), "stop": trace.get("stop_reason"),
                   "reasons": conf.get("reasons", []), "steps": [slim_step(s) for s in trace.get("steps", [])]}
         (OUT / "cases" / f"{oid}.json").write_text(json.dumps(detail, ensure_ascii=False), encoding="utf-8")
@@ -77,7 +78,7 @@ def export_cases(store: RunStore, before: dict[str, bool]) -> list[dict]:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     store = RunStore(RUNS.resolve(), ConfidenceScorer(ROOT / "external" / "Cloud-OpsBench"))
-    before = {d["opaque_id"]: d["eval"].get("JRA") == 1.0 for d in load(RUNS / BEFORE / "eval_details.json")}
+    before = {d["opaque_id"]: d["eval"].get("JRA") == 1.0 for d in (load(RUNS / BEFORE / "eval_details.json") or [])}
     index = export_cases(store, before)
     site = {
         "featured": FEATURED,
