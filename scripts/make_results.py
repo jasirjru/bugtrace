@@ -41,6 +41,7 @@ REFERENCE_SYSTEMS = {"OnlineBoutique": "boutique", "TrainTicket": "trainticket"}
 REFERENCE_METRICS = ("JRA", "CA", "ECR")
 ABSTENTION_POINTS = ("100%", "80%", "60%")
 HEADLINE_ABSTENTION_RUNS = ("T150-F2", "A7-F2", "A7-nomask")
+FRESH_ABSTENTION_RUNS = ("A7-F2",)  # score frozen 1 Dec 20:55, before A7-F2 was scored
 SPLIT_BY_SIZE = {50: "dev50", 150: "dev150"}
 MARK_START = "<!-- RESULTS:START -->"
 MARK_END = "<!-- RESULTS:END -->"
@@ -339,7 +340,13 @@ def headline_abstention(root: Path) -> list[str]:
         return []
     r = abst[run]
     full, low = r["selective_accuracy"]["100%"], r["selective_accuracy"][ABSTENTION_POINTS[-1]]
-    scope = "out of sample, test150" if run.startswith(FINAL_PREFIX) else "in-sample on dev150, so optimistic"
+    if run.startswith(FINAL_PREFIX):
+        scope = "out of sample, test150"
+    elif run in FRESH_ABSTENTION_RUNS:
+        scope = ("dev150; the verifier and risk score were built on A7-nomask/A7-B1 and frozen (hashed) "
+                 "before this run was scored")
+    else:
+        scope = "in-sample on dev150, so optimistic"
     return [f"**Abstention ({run}, {scope}):** answering only the {low['answered']} of {r['n']} cases the verifier "
             f"trusts most gives accuracy {num(low['accuracy'])}, against {num(full['accuracy'])} when it answers "
             "every case.", ""]

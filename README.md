@@ -17,11 +17,11 @@ CausaOps is a local AI agent for Kubernetes incident root-cause analysis. It run
 | P1 | + four Phase 1 fixes (masking, loop guard, tool schema, forced Submit) | dev50 (n = 50) | 0.500 (0.360–0.640) | 0.960 |
 | A7-B1 | P1, made deterministic (prompt cache off) + overflow compaction | dev150 (n = 150) | 0.373 (0.293–0.453) | 1.000 |
 | A7-nomask | A7-B1 without observation masking | dev150 (n = 150) | 0.427 (0.347–0.507) | 1.000 |
-| A7-F2 | Deployed: no masking, no loop guard, schema + forced Submit on | pending | pending | pending |
+| A7-F2 | Deployed: no masking, no loop guard, schema + forced Submit on | dev150 (n = 150) | 0.433 (0.353–0.513) | 1.000 |
 
 dev50 and dev150 numbers are not comparable. On the 50 dev50 cases inside dev150, A7-B1 scores 0.420; on the 100 new cases it scores 0.350. dev50 was an easier-than-average draw, so the drop from P1 is mostly the harder split, not a worse agent.
 
-**Abstention (A7-nomask, in-sample on dev150, so optimistic):** answering only the 90 of 150 cases the verifier trusts most gives accuracy 0.700, against 0.427 when it answers every case.
+**Abstention (A7-F2, dev150; the verifier and risk score were built on A7-nomask/A7-B1 and frozen (hashed) before this run was scored):** answering only the 90 of 150 cases the verifier trusts most gives accuracy 0.700, against 0.433 when it answers every case.
 
 Full tables, ablations and the published reference: [docs/RESULTS.md](docs/RESULTS.md).
 <!-- RESULTS:END -->

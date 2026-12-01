@@ -13,7 +13,7 @@ Runs before A7 (R3, P1) are on dev50 and were not repeatable: an identical greed
 | P1 | + four Phase 1 fixes (masking, loop guard, tool schema, forced Submit) | dev50 (n = 50) | 0.500 (0.360–0.640) | 0.960 | 0.320 | 49 s | 3,649 MB |
 | A7-B1 | P1, made deterministic (prompt cache off) + overflow compaction | dev150 (n = 150) | 0.373 (0.293–0.453) | 1.000 | 0.347 | 61 s | 3,705 MB |
 | A7-nomask | A7-B1 without observation masking | dev150 (n = 150) | 0.427 (0.347–0.507) | 1.000 | 0.313 | 67 s | 3,639 MB |
-| A7-F2 | Deployed: no masking, no loop guard, schema + forced Submit on | pending | pending | pending | pending | pending | pending |
+| A7-F2 | Deployed: no masking, no loop guard, schema + forced Submit on | dev150 (n = 150) | 0.433 (0.353–0.513) | 1.000 | 0.313 | 65 s | 3,639 MB |
 
 dev50 and dev150 numbers are not comparable. On the 50 dev50 cases inside dev150, A7-B1 scores 0.420; on the 100 new cases it scores 0.350. dev50 was an easier-than-average draw, so the drop from P1 is mostly the harder split, not a worse agent.
 
@@ -35,11 +35,13 @@ A4 rule (pre-registered): a fix is dropped only if removing it raises JRA by ≥
 
 | Run (fix removed) | Paired against | JRA (95% CI) | Submit rate | Valid actions | Base-only / run-only | Net cases | McNemar p | A4 decision |
 |---|---|---|---|---|---|---|---|---|
+| A7-F2 | A7-B1 | 0.433 (0.353–0.513) | 1.000 | 1.000 | 5 / 14 | +9 | 0.064 | — |
 | A7-nodedup | A7-B1 | 0.387 (0.307–0.467) | 1.000 | 1.000 | 2 / 4 | +2 | 0.688 | drop |
 | A7-noforce | A7-B1 | 0.367 (0.293–0.447) | 0.973 | 1.000 | 1 / 0 | -1 | 1.000 | keep |
 | A7-nomask | A7-B1 | 0.427 (0.347–0.507) | 1.000 | 1.000 | 6 / 14 | +8 | 0.115 | drop |
 | A7-nomaskforce | A7-B1 | 0.427 (0.347–0.507) | 0.980 | 1.000 | 6 / 14 | +8 | 0.115 | keep |
 | A7-noschema | A7-B1 | 0.400 (0.320–0.480) | 1.000 | 0.953 | 5 / 9 | +4 | 0.424 | drop |
+| A7-F2 | A7-nomask | 0.433 (0.353–0.513) | 1.000 | 1.000 | 1 / 2 | +1 | 1.000 | — |
 | A7-nodedup | A7-nomask | 0.387 (0.307–0.467) | 1.000 | 1.000 | 12 / 6 | -6 | 0.238 | — |
 
 The owner kept the tool schema despite its A4 "drop" because valid actions fall without it (docs/11_a7_ablations.md). Single-fix effects do not add up reliably; A7-F2 measures the combination.
@@ -53,6 +55,7 @@ The agent answers only the cases its verifier flags least; accuracy is JRA on th
 |---|---|---|---|---|---|
 | A7-nomask | dev150 (n = 150) | 0.427 (150 answered) | 0.533 (120 answered) | 0.700 (90 answered) | 0.259 (random 0.573) |
 | A7-B1 | dev150 (n = 150) | 0.373 (150 answered) | 0.467 (120 answered) | 0.600 (90 answered) | 0.315 (random 0.627) |
+| A7-F2 | dev150 (n = 150) | 0.433 (150 answered) | 0.542 (120 answered) | 0.700 (90 answered) | 0.255 (random 0.567) |
 
 ## (d) test150 final exam
 
@@ -77,3 +80,4 @@ test150 is run once, at the end, with frozen code (amendment A9). No reruns exce
 | Qwen3-14B | 0.41 | 0.24 | 0.61 | 0.41 | 0.45 | 0.20 |
 | Qwen3-8B | 0.19 | 0.22 | 0.35 | 0.38 | 0.16 | 0.06 |
 | **CausaOps A7-B1** (ours, Gemma 4 E4B Q4_0, dev150) | 0.38 | 0.37 | 0.61 | 0.57 | 0.43 | 0.18 |
+| **CausaOps A7-F2** (ours, Gemma 4 E4B Q4_0, dev150) | 0.47 | 0.35 | 0.67 | 0.55 | 0.42 | 0.10 |
