@@ -40,6 +40,7 @@ def test_train_pool_is_disjoint_from_dev_and_test(held_out):
     assert leaked == []
 
 
+@pytest.mark.benchmark
 def test_builder_refuses_a_held_out_case(ref, held_out):
     # Arrange
     dev_record = json.loads((SPLITS / "dev50.json").read_text(encoding="utf-8"))[0]
@@ -48,6 +49,7 @@ def test_builder_refuses_a_held_out_case(ref, held_out):
         sft_data.build_case_examples(ref, BENCH, dev_record, held_out, alternatives={})
 
 
+@pytest.mark.benchmark
 def test_one_example_per_golden_step_plus_submit(ref, held_out, train_record):
     # Act
     examples, report = sft_data.build_case_examples(ref, BENCH, train_record, held_out, alternatives={})
@@ -56,6 +58,7 @@ def test_one_example_per_golden_step_plus_submit(ref, held_out, train_record):
     assert len(examples) == golden_steps + len(report["golden_steps"])  # each path ends with one Submit
 
 
+@pytest.mark.benchmark
 def test_targets_parse_as_valid_tool_calls_and_submit(ref, held_out, train_record):
     # Arrange
     parser = ref["OutputParser"]()
@@ -69,6 +72,7 @@ def test_targets_parse_as_valid_tool_calls_and_submit(ref, held_out, train_recor
     assert parser.validate_submit_payload(submit["action_input"]) is None
 
 
+@pytest.mark.benchmark
 def test_prompts_never_contain_the_ground_truth_label(ref, held_out, train_record):
     # Arrange
     examples, _ = sft_data.build_case_examples(ref, BENCH, train_record, held_out, alternatives={})
@@ -81,6 +85,7 @@ def test_prompts_never_contain_the_ground_truth_label(ref, held_out, train_recor
     assert all(root_cause not in part for part in case_parts)
 
 
+@pytest.mark.benchmark
 def test_budget_compacts_long_prompts_like_inference(ref, held_out, train_record):
     # Arrange: char-count stands in for the tokenizer; budget below the longest unbudgeted prompt
     full, _ = sft_data.build_case_examples(ref, BENCH, train_record, held_out, alternatives={})

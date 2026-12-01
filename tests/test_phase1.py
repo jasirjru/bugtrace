@@ -35,6 +35,7 @@ def test_stub_prefers_informative_line():
     assert "Pending" in stub and str(len(obs)) in stub
 
 
+@pytest.mark.benchmark
 def test_masking_keeps_only_last_two_observations(ref):
     # Arrange
     builder_cls = phase1.make_masking_context_builder(ref["ContextBuilder"])
@@ -53,6 +54,8 @@ def test_masking_keeps_only_last_two_observations(ref):
     assert history.count("older output hidden") == 2
 
 
+@pytest.mark.benchmark
+@pytest.mark.public_cases
 def test_dedup_returns_note_without_rerunning(boutique_registry, ref):
     # Arrange
     exec_cls = phase1.make_dedup_executor(runner.make_truncating_executor(ref["ToolExecutor"]))
@@ -67,6 +70,8 @@ def test_dedup_returns_note_without_rerunning(boutique_registry, ref):
     assert executor.duplicates == 1
 
 
+@pytest.mark.benchmark
+@pytest.mark.public_cases
 def test_tool_schema_has_required_args_and_enums(boutique_registry):
     # Act
     conn = phase1.tool_input_schema(boutique_registry["CheckServiceConnectivity"])
@@ -98,6 +103,8 @@ def _runner_with_fake_client(registry, **sampling):
     return model_runner, fake
 
 
+@pytest.mark.benchmark
+@pytest.mark.public_cases
 def test_runner_defaults_to_greedy_without_seed(boutique_registry):
     # Arrange
     model_runner, fake = _runner_with_fake_client(boutique_registry)
@@ -108,6 +115,8 @@ def test_runner_defaults_to_greedy_without_seed(boutique_registry):
     assert "seed" not in fake.kwargs["extra_body"]
 
 
+@pytest.mark.benchmark
+@pytest.mark.public_cases
 def test_runner_passes_temperature_and_seed(boutique_registry):
     # Arrange
     model_runner, fake = _runner_with_fake_client(boutique_registry, temperature=0.7, seed=2)
@@ -118,6 +127,8 @@ def test_runner_passes_temperature_and_seed(boutique_registry):
     assert fake.kwargs["extra_body"]["seed"] == 2
 
 
+@pytest.mark.benchmark
+@pytest.mark.public_cases
 def test_grammar_lists_every_tool_and_submit_only_variant(boutique_registry):
     # Act
     full = phase1.build_react_grammar(boutique_registry)
@@ -130,6 +141,8 @@ def test_grammar_lists_every_tool_and_submit_only_variant(boutique_registry):
     assert full.startswith('root ::= "Thought: " thought')
 
 
+@pytest.mark.benchmark
+@pytest.mark.public_cases
 def test_runner_disables_prompt_cache(boutique_registry):
     # Arrange (amendment A7: the prompt cache made greedy runs non-repeatable)
     model_runner, fake = _runner_with_fake_client(boutique_registry)
@@ -149,6 +162,7 @@ def _state_with_observations(ref, n: int):
     return state
 
 
+@pytest.mark.benchmark
 def test_compaction_stubs_every_observation_when_over_budget(ref):
     # Arrange: the char-count stands in for a tokenizer; full prompt is over budget, stubbed is under
     builder_cls = phase1.make_masking_context_builder(ref["ContextBuilder"], token_counter=len, budget=4500)
@@ -161,6 +175,7 @@ def test_compaction_stubs_every_observation_when_over_budget(ref):
     assert builder.compactions == 1
 
 
+@pytest.mark.benchmark
 def test_no_compaction_under_budget(ref):
     # Arrange
     builder_cls = phase1.make_masking_context_builder(ref["ContextBuilder"], token_counter=len, budget=10**6)
@@ -172,6 +187,7 @@ def test_no_compaction_under_budget(ref):
     assert builder.compactions == 0
 
 
+@pytest.mark.benchmark
 def test_unmasked_builder_keeps_all_until_over_budget(ref):
     # Arrange: masking off (keep_full=None) still compacts when the prompt would overflow
     lenient = phase1.make_masking_context_builder(ref["ContextBuilder"], keep_full=None,

@@ -1,0 +1,29 @@
+# Unit tests on a clean clone: no benchmark checkout, no generated data, no GPU, no model server.
+#
+# Tests that need gitignored local data are marked in tests/ and skipped by tests/conftest.py
+# when the data is missing:
+#   @pytest.mark.benchmark     needs external/Cloud-OpsBench
+#   @pytest.mark.public_cases  needs data/public_cases (scripts/build_public_cases.py)
+# Run the full suite locally, where both exist:  .venv\Scripts\python.exe -m pytest tests -q
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install minimal dependencies
+        run: python -m pip install openai pydantic pyyaml pytest psutil nvidia-ml-py fastapi uvicorn httpx
+      - name: Run tests (benchmark- and data-dependent tests are skipped)
+        run: python -m pytest tests -q -rs

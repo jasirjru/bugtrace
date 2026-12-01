@@ -16,6 +16,8 @@ CATEGORIES = {"admission", "codedefect", "infrastructure", "performance",
               "runtime", "scheduling", "service", "startup"}
 LABEL_NAMES = {"metadata.json", "milestone.json"}
 
+pytestmark = [pytest.mark.benchmark, pytest.mark.public_cases]
+
 
 def run_isolated(code: str) -> subprocess.CompletedProcess:
     """Run code in a fresh interpreter (audit hooks cannot be removed once installed)."""
