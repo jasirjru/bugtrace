@@ -35,8 +35,8 @@ dev50 can't detect Gate 2's +0.04. Greedy runs aren't repeatable (prompt cache).
 
 ## Next step
 
-1. Phase 1 keep/drop on dev150: 5 ablation runs, about 7 hours, overnight-friendly
-2. SFT pilot on Kaggle (shorten the 21% of examples over 8K tokens first)
+1. Phase 1 keep/drop on dev150: 5 ablation runs (`scripts/run_a7_ablations.sh`, resumable, about 2 h each), started 1 Dec 06:53
+2. SFT pilot on Kaggle: `notebooks/kaggle_sft_pilot.py` (drafted, not run; smoke test first). Data: `data/sft/train_pool_golden_8192.jsonl` (`scripts/build_sft_data.py --max-tokens 8192`), with all 3,939 examples ≤ 7,899 tokens. Over-budget prompts are compacted as at inference, but at a 7,680-token budget instead of 13,926, so training sees more stubbed histories than inference does. Why it should help: `docs/09_zero_score_categories.md`
 3. Phase 2 evidence verifier under the A7 Gate 2
 
 ## Commands
