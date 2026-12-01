@@ -1,72 +1,119 @@
-"""SFT pilot for CausaOps on a free Kaggle T4 (16 GB): QLoRA on golden trajectories. NOT RUN YET.
+# %% [markdown]
+# # CausaOps SFT pilot: Gemma 4 E4B QLoRA on golden trajectories (Kaggle, 1x T4). NOT RUN YET.
+#
+# Inputs (one PRIVATE Kaggle dataset named `causaops-sft`):
+#   - `train_pool_golden_8192.jsonl`: 3,939 examples from train_pool_a7 only
+#   - `heldout_ids.json`: dev50/dev150/test150 ids; the notebook stops if any of them appears in the data
+# Output: `/kaggle/working/causaops-lora/` (PEFT adapter) and `causaops-lora.gguf` (llama.cpp LoRA).
+# The adapter is applied to the SAME base GGUF as the A7 baseline (`llama-server --lora`), so the
+# base weights, quantisation, harness and grammar are byte-identical to A7-B1; only the adapter differs.
+#
+# Run order: Settings -> Accelerator "GPU T4 x2" (only one GPU is used), Internet on.
+#   1. Run all with SMOKE = True (about 30-45 min). Check: loss finite, s/step, peak memory.
+#   2. Set SMOKE = False and run all again (full epoch; time = 3,939 / 16 steps x s/step).
+# Why Unsloth and not plain transformers: per Unsloth's Gemma 4 guide, upstream transformers gave garbage
+# logits for E2B/E4B with use_cache=False (forced by gradient checkpointing), and Unsloth patches this.
 
-Input: data/sft/train_pool_golden_8192.jsonl, uploaded as a PRIVATE Kaggle dataset (train_pool_a7 only;
-the builder refuses dev50/dev150/test150 cases). Output: a LoRA adapter in /kaggle/working/adapter.
+# %%
+# !pip install -q unsloth
+# !pip freeze | grep -i -E "unsloth|transformers|trl|peft|torch|bitsandbytes" > /kaggle/working/versions.txt
 
-Order of work on Kaggle (Settings: GPU T4, Internet on):
-  1. pip install -q "trl>=0.20" peft bitsandbytes accelerate datasets
-  2. SMOKE = True  -> 20 steps; check the loss is finite and falling, and note s/step and peak memory
-  3. SMOKE = False -> 1 epoch (~3,900 examples); about 6-10 h at 8K tokens [Guessing until the smoke run]
-
-Known risks, to check in the smoke run before spending GPU hours:
-  - MODEL_ID is unverified. Gemma 4 E4B may load only as an image-text model class; if
-    AutoModelForCausalLM fails, use the class the model card names.
-  - A T4 has no bf16. Gemma activations can overflow in fp16 (NaN loss). If they do, switch to
-    Unsloth's Gemma build, which patches this, or keep compute in fp32 (slower).
-  - Fair comparison: evaluate the merged model as GGUF Q4_0 (the baseline's quantisation) through the
-    unchanged harness on dev150, and score it with the A7 Gate 2 rule against A7-B1.
-"""
-from __future__ import annotations
-
+# %%
 import json
+import math
+import random
 
-import torch
+SMOKE = True
+MODEL = "unsloth/gemma-4-E4B-it"  # Unsloth mirror of google/gemma-4-E4B-it
+DATA_DIR = "/kaggle/input/causaops-sft"
+OUT = "/kaggle/working/causaops-lora"
+MAX_LEN = 8192          # builder guarantees prompt + target <= 7,899 tokens
+SEED = 20261201
+VAL_FRACTION = 0.10     # held out BY CASE (never by example), for eval loss only
+INFERENCE_TEMPLATE = "<|turn>user\n{prompt}<turn|>\n<|turn>model\n"  # llama-server /apply-template, 1 Dec 2026
+
+# %%
+rows = [json.loads(line) for line in open(f"{DATA_DIR}/train_pool_golden_8192.jsonl", encoding="utf-8")]
+held_out = set(json.load(open(f"{DATA_DIR}/heldout_ids.json", encoding="utf-8")))
+leaked = {r["meta"]["opaque_id"] for r in rows} & held_out
+assert not leaked, f"held-out cases in training data: {sorted(leaked)[:5]}"
+
+cases = sorted({r["meta"]["opaque_id"] for r in rows})
+random.Random(SEED).shuffle(cases)
+val_cases = set(cases[: math.ceil(len(cases) * VAL_FRACTION)])
+train_rows = [r for r in rows if r["meta"]["opaque_id"] not in val_cases]
+val_rows = [r for r in rows if r["meta"]["opaque_id"] in val_cases]
+print(f"{len(rows)} examples, {len(cases)} cases -> train {len(train_rows)}, val {len(val_rows)} ({len(val_cases)} cases)")
+
+# %%
+from unsloth import FastModel
+from unsloth.chat_templates import get_chat_template, train_on_responses_only
+
+model, tokenizer = FastModel.from_pretrained(model_name=MODEL, dtype=None, max_seq_length=MAX_LEN,
+                                             load_in_4bit=True, full_finetuning=False)
+tokenizer = get_chat_template(tokenizer, chat_template="gemma-4")  # non-thinking template (small models)
+
+# Train/inference format check: the prompt part must equal what llama-server sends, byte for byte.
+probe = [{"role": "user", "content": "PROMPT"}]
+rendered = tokenizer.apply_chat_template(probe, tokenize=False, add_generation_prompt=True).removeprefix("<bos>")
+assert rendered == INFERENCE_TEMPLATE.format(prompt="PROMPT"), repr(rendered)
+
+# %%
+model = FastModel.get_peft_model(model, finetune_vision_layers=False, finetune_language_layers=True,
+                                 finetune_attention_modules=True, finetune_mlp_modules=True,
+                                 r=16, lora_alpha=16, lora_dropout=0, bias="none", random_state=SEED)
+
+# %%
 from datasets import Dataset
-from peft import LoraConfig
-from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
+
+def to_text(batch: dict) -> dict:
+    texts = [tokenizer.apply_chat_template(m, tokenize=False, add_generation_prompt=False).removeprefix("<bos>")
+             for m in batch["messages"]]
+    return {"text": texts}
+
+
+train_ds = Dataset.from_list([{"messages": r["messages"]} for r in train_rows]).shuffle(seed=SEED).map(to_text, batched=True)
+val_ds = Dataset.from_list([{"messages": r["messages"]} for r in val_rows]).map(to_text, batched=True)
+if SMOKE:
+    val_ds = val_ds.select(range(min(40, len(val_ds))))
+
+# %%
+import torch
 from trl import SFTConfig, SFTTrainer
 
-MODEL_ID = "google/gemma-4-E4B-it"  # verify on the Hub before running
-DATA = "/kaggle/input/causaops-sft/train_pool_golden_8192.jsonl"
-OUT = "/kaggle/working/adapter"
-SMOKE = True
-MAX_LENGTH = 8192  # matches the builder's --max-tokens; nothing should be truncated
-SEED = 20261201
+trainer = SFTTrainer(
+    model=model, tokenizer=tokenizer, train_dataset=train_ds, eval_dataset=val_ds,
+    args=SFTConfig(
+        dataset_text_field="text", max_seq_length=MAX_LEN, packing=False,
+        per_device_train_batch_size=1, gradient_accumulation_steps=16,
+        warmup_steps=5 if SMOKE else 10, max_steps=20 if SMOKE else -1, num_train_epochs=1,
+        learning_rate=1e-4, lr_scheduler_type="cosine", optim="adamw_8bit", weight_decay=0.001,
+        logging_steps=1 if SMOKE else 5, eval_strategy="steps", eval_steps=10 if SMOKE else 50,
+        save_steps=50, save_total_limit=2, seed=SEED, output_dir="/kaggle/working/ckpt", report_to="none"))
+trainer = train_on_responses_only(trainer, instruction_part="<|turn>user\n", response_part="<|turn>model\n")
 
+# %%
+stats = trainer.train()  # after a session cut-off: trainer.train(resume_from_checkpoint=True)
+losses = [h["loss"] for h in trainer.state.log_history if "loss" in h]
+assert losses and all(math.isfinite(x) for x in losses), "non-finite loss: fp16 overflow? stop and report"
+print("first/last loss:", losses[0], losses[-1], "| s/step:", round(stats.metrics["train_runtime"] / max(1, stats.global_step), 1))
+print("peak GPU GB:", round(torch.cuda.max_memory_allocated() / 2**30, 2))
+json.dump(trainer.state.log_history, open("/kaggle/working/log_history.json", "w"))
 
-def load_examples(path: str) -> Dataset:
-    """Prompt-completion format, so the loss covers only the assistant target."""
-    rows = []
-    with open(path, encoding="utf-8") as fh:
-        for line in fh:
-            ex = json.loads(line)
-            user, assistant = ex["messages"]
-            rows.append({"prompt": [user], "completion": [assistant], "opaque_id": ex["meta"]["opaque_id"]})
-    return Dataset.from_list(rows).shuffle(seed=SEED)
+# %%
+model.save_pretrained(OUT)
+tokenizer.save_pretrained(OUT)
 
+# %% [markdown]
+# ## Adapter -> llama.cpp LoRA GGUF (full run only)
+# Uses llama.cpp's own converter, so the result loads with `llama-server --lora causaops-lora.gguf`
+# on top of the unchanged baseline GGUF. If Gemma 4 is not supported by the converter at this llama.cpp
+# version, fall back to `model.save_pretrained_gguf(..., quantization_method="q4_0")` and also export the
+# untrained base the same way, so the comparison still differs only by the training.
 
-def main() -> None:
-    data = load_examples(DATA)
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
-    model = AutoModelForCausalLM.from_pretrained(
-        MODEL_ID, device_map="auto",
-        quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
-                                               bnb_4bit_compute_dtype=torch.float16,
-                                               bnb_4bit_use_double_quant=True))
-    config = SFTConfig(
-        output_dir=OUT, seed=SEED, max_length=MAX_LENGTH, packing=False,
-        completion_only_loss=True, per_device_train_batch_size=1, gradient_accumulation_steps=16,
-        learning_rate=1e-4, lr_scheduler_type="cosine", warmup_ratio=0.03, num_train_epochs=1,
-        max_steps=20 if SMOKE else -1, fp16=True, gradient_checkpointing=True,
-        logging_steps=1 if SMOKE else 10, save_steps=50, save_total_limit=2, report_to="none")
-    lora = LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05, task_type="CAUSAL_LM",
-                      target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
-    trainer = SFTTrainer(model=model, args=config, train_dataset=data.remove_columns("opaque_id"),
-                         processing_class=tokenizer, peft_config=lora)
-    trainer.train()
-    trainer.save_model(OUT)
-    print("peak GPU memory (GB):", round(torch.cuda.max_memory_allocated() / 2**30, 2))
-
-
-if __name__ == "__main__":
-    main()
+# %%
+# !git clone --depth 1 https://github.com/ggml-org/llama.cpp /kaggle/working/llama.cpp
+# !pip install -q -r /kaggle/working/llama.cpp/requirements/requirements-convert_lora_to_gguf.txt
+# !python /kaggle/working/llama.cpp/convert_lora_to_gguf.py /kaggle/working/causaops-lora \
+#     --base-model-id google/gemma-4-E4B-it --outtype f16 --outfile /kaggle/working/causaops-lora.gguf
