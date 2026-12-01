@@ -79,3 +79,17 @@ def test_prompts_never_contain_the_ground_truth_label(ref, held_out, train_recor
     case_parts = [e["messages"][0]["content"].split("## Previous Steps", 1)[1] for e in examples]
     # Assert
     assert all(root_cause not in part for part in case_parts)
+
+
+def test_budget_compacts_long_prompts_like_inference(ref, held_out, train_record):
+    # Arrange: char-count stands in for the tokenizer; budget below the longest unbudgeted prompt
+    full, _ = sft_data.build_case_examples(ref, BENCH, train_record, held_out, alternatives={})
+    longest = max(len(e["messages"][0]["content"]) for e in full)
+    budget = longest - 1
+    # Act
+    compact, _ = sft_data.build_case_examples(ref, BENCH, train_record, held_out, alternatives={},
+                                              token_counter=len, budget=budget)
+    # Assert: same steps and targets, only the over-budget prompts change, and they now fit
+    assert [e["messages"][1] for e in compact] == [e["messages"][1] for e in full]
+    assert all(len(e["messages"][0]["content"]) <= budget for e in compact)
+    assert sum(a["messages"][0] != b["messages"][0] for a, b in zip(full, compact)) >= 1
