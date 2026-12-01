@@ -4,6 +4,8 @@ Run locally (from the repo root):
     uvicorn --app-dir src causaops_api.app:app --port 8000
 
 CAUSAOPS_RUNS_DIR overrides the runs folder (default: <repo>/runs).
+CAUSAOPS_BENCH_DIR overrides the Cloud-OpsBench checkout used for the verifier's answer
+taxonomy (default: <repo>/external/Cloud-OpsBench). Without it, case confidence is null.
 """
 from __future__ import annotations
 
@@ -11,13 +13,14 @@ import logging
 import os
 from collections.abc import Callable
 from pathlib import Path
-from typing import Annotated, Any, TypeVar
+from typing import Annotated, Any, Literal, TypeVar
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi import Path as PathParam
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
+from causaops_api.confidence import ConfidenceScorer
 from causaops_api.store import (
     SAFE_ID_PATTERN,
     CorruptFileError,
@@ -59,6 +62,21 @@ class RunSummary(BaseModel):
     latency_s: dict[str, float] | None
 
 
+class ConfidenceReason(BaseModel):
+    code: str
+    text: str
+
+
+class Confidence(BaseModel):
+    """Frozen abstention score: risk 0 = confident, risk >= 1 = not sure (see confidence.py)."""
+
+    label: Literal["confident", "not_sure", "no_answer"]
+    risk: int
+    forced_submit: bool
+    reasons: list[ConfidenceReason]
+    flags: dict[str, bool]
+
+
 class CaseSummary(BaseModel):
     opaque_id: str
     system: str | None
@@ -69,6 +87,7 @@ class CaseSummary(BaseModel):
     prediction: dict[str, Any] | None
     ground_truth: dict[str, Any] | None
     eval: dict[str, Any] | None
+    confidence: Confidence | None = None
 
 
 class CaseDetail(CaseSummary):
@@ -85,8 +104,13 @@ def default_runs_dir() -> Path:
     return Path(os.environ.get("CAUSAOPS_RUNS_DIR", REPO_ROOT / "runs"))
 
 
-def create_app(runs_dir: Path | None = None) -> FastAPI:
-    store = RunStore((runs_dir or default_runs_dir()).resolve())
+def default_bench_dir() -> Path:
+    return Path(os.environ.get("CAUSAOPS_BENCH_DIR", REPO_ROOT / "external" / "Cloud-OpsBench"))
+
+
+def create_app(runs_dir: Path | None = None, bench_dir: Path | None = None) -> FastAPI:
+    scorer = ConfidenceScorer((bench_dir or default_bench_dir()).resolve())
+    store = RunStore((runs_dir or default_runs_dir()).resolve(), scorer)
     app = FastAPI(
         title="CausaOps",
         description="Read-only browser for CausaOps root-cause-analysis runs.",

@@ -8,7 +8,7 @@
 :root {
   --bg: #f6f7f9; --panel: #ffffff; --ink: #16181d; --muted: #5d6470; --line: #e2e5ea;
   --accent: #2f5bd3; --ok: #127a43; --ok-bg: #e3f4ea; --bad: #b4232c; --bad-bg: #fbe6e7;
-  --warn-bg: #fff4d6; --code-bg: #f1f3f6; --submit-bg: #eef3ff;
+  --warn: #8a5300; --warn-bg: #fff4d6; --code-bg: #f1f3f6; --submit-bg: #eef3ff;
   --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -16,7 +16,7 @@
   :root {
     --bg: #111318; --panel: #181b21; --ink: #e7e9ee; --muted: #9aa1ad; --line: #2a2f38;
     --accent: #7ea2ff; --ok: #5fd394; --ok-bg: #16301f; --bad: #ff8a8f; --bad-bg: #3a1a1d;
-    --warn-bg: #3a3218; --code-bg: #20242c; --submit-bg: #1b2540;
+    --warn: #f2c35b; --warn-bg: #3a3218; --code-bg: #20242c; --submit-bg: #1b2540;
   }
 }
 * { box-sizing: border-box; }
@@ -56,6 +56,17 @@ aside { display: flex; flex-direction: column; max-height: calc(100vh - 140px); 
 .badge.ok { color: var(--ok); background: var(--ok-bg); }
 .badge.bad { color: var(--bad); background: var(--bad-bg); }
 .badge.na { color: var(--muted); background: var(--code-bg); }
+.badge.sure { color: var(--accent); background: var(--submit-bg); }
+.badge.unsure { color: var(--warn); background: var(--warn-bg); }
+.badges { display: flex; gap: 4px; align-self: center; justify-content: flex-end; flex-wrap: wrap; }
+.toggle { display: flex; gap: 6px; align-items: center; font-size: 13px; cursor: pointer; }
+.toggle input { margin: 0; accent-color: var(--accent); }
+.confidence { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 0 0 14px; }
+.confidence.unsure { background: var(--warn-bg); border-color: transparent; }
+.confidence p { margin: 0; }
+.confidence ul { margin: 6px 0 0; padding-left: 20px; }
+.confidence li { margin: 2px 0; overflow-wrap: anywhere; }
+.confidence .hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
 .count { color: var(--muted); font-size: 12px; padding: 6px 12px; }
 section.detail { padding: 16px; }
 .empty { color: var(--muted); padding: 32px 8px; text-align: center; }
@@ -117,6 +128,7 @@ details summary { cursor: pointer; color: var(--muted); font-size: 12px; margin-
         <button type="button" data-filter="correct" aria-pressed="false">Correct</button>
         <button type="button" data-filter="wrong" aria-pressed="false">Wrong</button>
       </div>
+      <label class="toggle"><input type="checkbox" id="unsureOnly"> Show only not-sure cases</label>
       <input type="search" id="caseSearch" placeholder="Filter by id, system, category" aria-label="Filter cases">
     </div>
     <div class="count" id="caseCount"></div>
@@ -128,7 +140,7 @@ details summary { cursor: pointer; color: var(--muted); font-size: 12px; margin-
 </main>
 <script>
 "use strict";
-const state = { runs: [], cases: [], runId: null, caseId: null, filter: "all", query: "" };
+const state = { runs: [], cases: [], runId: null, caseId: null, filter: "all", query: "", unsureOnly: false };
 const $ = (id) => document.getElementById(id);
 const HEADLINE = ["JRA", "CA", "FA", "ECR", "steps"];
 
@@ -162,6 +174,40 @@ function verdictBadge(correct) {
   if (correct === true) return el("span", { class: "badge ok", text: "correct" });
   if (correct === false) return el("span", { class: "badge bad", text: "wrong" });
   return el("span", { class: "badge na", text: "no eval" });
+}
+
+/* ---- confidence (verifier flags + frozen risk score, computed by the API) ---- */
+const CONFIDENCE = {
+  confident: { cls: "sure", text: "Confident" },
+  not_sure: { cls: "unsure", text: "Not sure" },
+  no_answer: { cls: "unsure", text: "No answer" },
+};
+const isUnsure = (c) => !!c.confidence && c.confidence.label !== "confident";
+
+function confidenceBadge(conf) {
+  const kind = conf && CONFIDENCE[conf.label];
+  if (!kind) return null;
+  const title = conf.reasons.length ? conf.reasons.map((r) => r.text).join("\n") : "No warning signs in the evidence checks";
+  return el("span", { class: `badge ${kind.cls}`, text: kind.text, title });
+}
+
+function confidenceBlock(c) {
+  const conf = c.confidence;
+  if (!conf) {
+    if (!c.trace) return null;
+    return el("div", { class: "confidence" }, el("p", { text: "Confidence unavailable: the benchmark checkout (answer taxonomy) is not on this machine." }));
+  }
+  const box = el("div", { class: `confidence ${conf.label === "confident" ? "" : "unsure"}` });
+  if (conf.label === "confident") {
+    box.append(el("p", { text: "Confident: the evidence checks found no warning signs." }));
+  } else if (conf.label === "no_answer") {
+    box.append(el("p", { text: "No answer: the agent never submitted a readable diagnosis." }));
+  } else {
+    box.append(el("p", { text: `Not sure: ${conf.reasons.length} warning sign${conf.reasons.length === 1 ? "" : "s"}.` }));
+  }
+  if (conf.reasons.length) box.append(el("ul", {}, ...conf.reasons.map((r) => el("li", { text: r.text }))));
+  box.append(el("p", { class: "hint", text: "On the A7 dev set, confident answers were right about 70% of the time; not-sure answers were almost always wrong." }));
+  return box;
 }
 
 /* ---- URL hash keeps run and case shareable: #run=A7-B1&case=abc ---- */
@@ -228,6 +274,7 @@ function visibleCases() {
   return state.cases.filter((c) => {
     if (state.filter === "correct" && c.correct !== true) return false;
     if (state.filter === "wrong" && c.correct !== false) return false;
+    if (state.unsureOnly && !isUnsure(c)) return false;
     if (!q) return true;
     return [c.opaque_id, c.system, c.category, c.source].some((v) => v && v.toLowerCase().includes(q));
   });
@@ -237,11 +284,16 @@ function renderCases() {
   const list = visibleCases();
   const right = state.cases.filter((c) => c.correct === true).length;
   const scored = state.cases.filter((c) => c.correct !== null).length;
-  $("caseCount").textContent = `${list.length} of ${state.cases.length} cases` + (scored ? ` · ${right}/${scored} correct` : "");
+  const unsure = state.cases.filter(isUnsure).length;
+  const rated = state.cases.filter((c) => c.confidence).length;
+  $("caseCount").textContent = `${list.length} of ${state.cases.length} cases`
+    + (scored ? ` · ${right}/${scored} correct` : "") + (rated ? ` · ${unsure} not sure` : "");
   $("caseList").replaceChildren(...list.map((c) => {
     const sub = [c.system, c.category, c.has_trace ? null : "no trace"].filter(Boolean).join(" · ");
     const btn = el("button", { type: "button", "aria-current": c.opaque_id === state.caseId ? "true" : "false" },
-      el("span", { class: "cid", text: c.opaque_id }), verdictBadge(c.correct), el("span", { class: "sub", text: sub }));
+      el("span", { class: "cid", text: c.opaque_id }),
+      el("span", { class: "badges" }, confidenceBadge(c.confidence), verdictBadge(c.correct)),
+      el("span", { class: "sub", text: sub }));
     btn.addEventListener("click", () => selectCase(c.opaque_id, { reveal: true }));
     return el("li", {}, btn);
   }));
@@ -324,10 +376,12 @@ function stepItem(step, index) {
 function renderDetail(c) {
   const nodes = [];
   nodes.push(el("div", { class: "case-head" },
-    el("h2", { text: c.opaque_id }), verdictBadge(c.correct),
+    el("h2", { text: c.opaque_id }), confidenceBadge(c.confidence), verdictBadge(c.correct),
     c.system ? el("span", { class: "chip", text: c.system }) : null,
     c.category ? el("span", { class: "chip", text: c.category }) : null));
 
+  const confBox = confidenceBlock(c);
+  if (confBox) nodes.push(confBox);
   if (c.eval) {
     nodes.push(el("div", { class: "metrics" }, ...HEADLINE.filter((k) => k in c.eval).map((k) =>
       el("span", { class: "chip" }, el("b", { text: k }), ` ${fmt(c.eval[k])}`))));
@@ -356,6 +410,7 @@ function renderDetail(c) {
 
 /* ---- wiring ---- */
 $("runSelect").addEventListener("change", (e) => selectRun(e.target.value, null));
+$("unsureOnly").addEventListener("change", (e) => { state.unsureOnly = e.target.checked; renderCases(); });
 $("caseSearch").addEventListener("input", (e) => { state.query = e.target.value; renderCases(); });
 for (const b of document.querySelectorAll(".seg button")) {
   b.addEventListener("click", () => {

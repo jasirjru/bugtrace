@@ -15,9 +15,11 @@ from __future__ import annotations
 import json
 import logging
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+
+from causaops_api.confidence import ConfidenceScorer
 
 logger = logging.getLogger(__name__)
 
@@ -38,6 +40,7 @@ class CorruptFileError(Exception):
 @dataclass(frozen=True)
 class RunStore:
     runs_dir: Path
+    scorer: ConfidenceScorer | None = field(default=None, compare=False)
 
     # ---- runs -------------------------------------------------------------
 
@@ -75,8 +78,10 @@ class RunStore:
         traces = self._trace_index(run_dir)
         details = self._read_optional(run_dir / "eval_details.json")
         if not isinstance(details, list):
-            return [self._case_from_trace(oid, system) for oid, system in sorted(traces.items())]
-        return [self._case_from_detail(d, traces) for d in details if _valid_detail(d)]
+            cases = [self._case_from_trace(oid, system) for oid, system in sorted(traces.items())]
+        else:
+            cases = [self._case_from_detail(d, traces) for d in details if _valid_detail(d)]
+        return [{**case, "confidence": self._confidence(run_dir, case["opaque_id"], traces)} for case in cases]
 
     def get_case(self, run_id: str, opaque_id: str, include_prompts: bool = False) -> dict[str, Any]:
         _require_safe(opaque_id)
@@ -97,7 +102,8 @@ class RunStore:
             case_dir = self._inside(run_dir / "traces" / traces[opaque_id] / opaque_id)
             trace = _clean_trace(_read_json(case_dir / f"{opaque_id}.json"), include_prompts)
             stats = self._read_optional(case_dir / "case_stats.json")
-        return {"run_id": run_id, **summary, "case_stats": stats, "trace": trace}
+        confidence = self._confidence(run_dir, opaque_id, traces)
+        return {"run_id": run_id, **summary, "confidence": confidence, "case_stats": stats, "trace": trace}
 
     # ---- helpers ----------------------------------------------------------
 
@@ -132,6 +138,14 @@ class RunStore:
             "ground_truth": None,
             "eval": None,
         }
+
+    def _confidence(self, run_dir: Path, opaque_id: str, traces: dict[str, str]) -> dict[str, Any] | None:
+        """Verifier-based confidence for a case with a saved trace; None when unavailable."""
+        system = traces.get(opaque_id)
+        if self.scorer is None or system is None:
+            return None
+        case_dir = self._inside(run_dir / "traces" / system / opaque_id)
+        return self.scorer.score(system, case_dir, opaque_id)
 
     def _run_dir(self, run_id: str) -> Path:
         _require_safe(run_id)

@@ -17,6 +17,13 @@ from fastapi.testclient import TestClient  # noqa: E402
 from causaops_api.app import create_app  # noqa: E402
 
 FIXTURE_RUNS = ROOT / "tests" / "fixtures" / "runs"
+FIXTURE_BENCH = ROOT / "tests" / "fixtures" / "bench"
+
+
+@pytest.fixture(autouse=True)
+def _fixture_benchmark(monkeypatch):
+    """Same answer taxonomy with or without a local benchmark checkout."""
+    monkeypatch.setenv("CAUSAOPS_BENCH_DIR", str(FIXTURE_BENCH))
 
 
 @pytest.fixture()
@@ -105,6 +112,7 @@ def test_list_cases_falls_back_to_traces_when_no_eval(tmp_path):
 
     cases = client.get("/runs/raw/cases").json()
 
+    assert cases[0].pop("confidence")["label"] == "no_answer"
     assert cases == [
         {
             "opaque_id": "dddd77778888",
