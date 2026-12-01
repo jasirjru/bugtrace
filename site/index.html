@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CausaOps — a 4B model that shows its work</title>
+  <meta name="description" content="A local Gemma 4 E4B agent that investigates Kubernetes incidents on an 8 GB laptop GPU, evaluated on Cloud-OpsBench with a pre-registered protocol. Every number links to its source.">
+  <meta name="theme-color" content="#FAF5F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1A1715" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23B46C55'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' stroke='%23FAF5F0' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try { var t = localStorage.getItem("causaops-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="#top" aria-label="CausaOps home"><span class="brand-mark" aria-hidden="true"></span>CausaOps</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#replay">Replay</a>
+      <a href="#claims">Claims</a>
+      <a href="#how">How it works</a>
+      <a href="#failed">What failed</a>
+      <a href="#cases">Cases</a>
+    </nav>
+    <div class="top-actions">
+      <a class="icon-link" href="https://github.com/jasirjru/causaops" aria-label="Source on GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+      </a>
+      <button class="icon-link" id="theme" type="button" aria-label="Switch colour theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <h1 id="hero-title">A 4-billion-parameter model that shows its work.</h1>
+      <p class="lede">CausaOps investigates Kubernetes incidents on an 8&nbsp;GB laptop GPU: it lists resources, reads logs, probes services, then names the faulty object and the root cause. Below, one real investigation from the held-out exam replays as it was recorded. Every number on this page links to the file it came from.</p>
+      <p class="headline-line" id="headline-line" aria-live="polite">loading results…</p>
+    </section>
+
+    <section class="replay" id="replay" aria-label="Recorded investigation replay">
+      <div class="replay-head">
+        <div class="case-meta" id="case-meta"></div>
+        <div class="controls" role="group" aria-label="Replay controls">
+          <button type="button" class="ctl" id="ctl-restart" aria-label="Restart replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="ctl ctl-main" id="ctl-play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-play"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="i-pause"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
+          <button type="button" class="ctl" id="ctl-step" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5v13l9-6.5zM17 5h2v14h-2z" fill="currentColor"/></svg></button>
+          <span class="step-count" id="step-count" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="pair">
+        <ol class="trace" id="trace" aria-label="Agent steps"></ol>
+        <aside class="ledger" aria-label="Evidence ledger">
+          <h2 class="ledger-title">Evidence ledger</h2>
+          <ol class="ledger-rows" id="ledger"></ol>
+          <div class="verdict" id="verdict" hidden></div>
+        </aside>
+      </div>
+      <p class="replay-note">Recorded output, clipped for length. The question is the alert the agent received; it never sees the answer key.</p>
+    </section>
+
+    <section class="section" id="claims" aria-labelledby="claims-title">
+      <h2 id="claims-title">Claims, each with its source</h2>
+      <p class="section-lede">The exam was 150 held-out cases, run once under rules written before the run (amendment A9). The "before" run is the original spike configuration on the same cases.</p>
+      <div class="table-wrap"><table class="claims" id="claims-table">
+        <thead><tr><th scope="col">Claim</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <div class="how-grid">
+        <figure class="pipeline" aria-labelledby="pipe-cap">
+          <ol class="pipe">
+            <li><b>Incident snapshot</b><span>a recorded Cloud-OpsBench fault: alert, pod states, logs, metrics</span></li>
+            <li><b>Read-only tools</b><span>12 tools: list, describe, logs, connectivity, dependencies. Nothing can change the cluster</span></li>
+            <li><b>Gemma 4 E4B, 4-bit</b><span>llama.cpp on 8&nbsp;GB VRAM; every action forced through a per-tool grammar</span></li>
+            <li><b>Harness</b><span>context compaction, forced answer at step 15, deterministic decoding</span></li>
+            <li><b>Verifier</b><span>checks the evidence trail and marks each answer Confident or Not sure</span></li>
+          </ol>
+          <figcaption id="pipe-cap">One loop per incident, about 27 s median on the laptop.</figcaption>
+        </figure>
+        <div class="how-text">
+          <h3>What changed the score</h3>
+          <p>Each Phase 1 fix was removed one at a time on 150 development cases. The paired change shows how many cases flipped each way.</p>
+          <ol class="ablations" id="ablations"></ol>
+          <h3>Knowing when it is wrong</h3>
+          <p>The verifier's risk score was frozen and hashed before the exam. Answering only the cases it marks Confident trades coverage for accuracy:</p>
+          <figure class="coverage" aria-labelledby="cov-cap">
+            <svg id="coverage-chart" viewBox="0 0 520 240" role="img" aria-labelledby="cov-cap"></svg>
+            <figcaption id="cov-cap"></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="failed" aria-labelledby="failed-title">
+      <h2 id="failed-title">What failed, and what it taught</h2>
+      <ol class="failures">
+        <li><b>Admission faults: 0 of 13.</b> The agent never inspects namespace quotas or ReplicaSet events, so it blames the first service that looks broken. The main target for v2.</li>
+        <li><b>Hiding old tool outputs hurt.</b> Masking was meant to save context, but it hid clues the model needed. Removing it gained 8 cases with no loss in completion.</li>
+        <li><b>A 0.50 that was really 0.37.</b> The first 50 development cases were an easy draw and runs were not repeatable (prompt cache). Moving to 150 cases and deterministic decoding gave the honest baseline.</li>
+        <li><b>Nemotron 4B looped forever.</b> Valid actions, but it never concluded in 50 of 50 cases at temperature 0 with reasoning off.</li>
+        <li><b>A code fence broke a whole run.</b> Qwen3-8B wrapped every answer in a markdown fence the reference parser rejected. Constrained decoding removed the whole class of failure.</li>
+      </ol>
+      <p class="more"><a href="https://github.com/jasirjru/causaops/blob/main/LESSONS.md">All lessons, with dates</a></p>
+    </section>
+
+    <section class="section" id="cases" aria-labelledby="cases-title">
+      <h2 id="cases-title">All 150 exam cases</h2>
+      <p class="section-lede">Choose a case to load it into the replay above.</p>
+      <div class="filters" role="group" aria-label="Filter cases">
+        <button type="button" class="chip is-on" data-filter="all">All</button>
+        <button type="button" class="chip" data-filter="correct">Correct</button>
+        <button type="button" class="chip" data-filter="wrong">Wrong</button>
+        <button type="button" class="chip" data-filter="notsure">Not sure</button>
+        <label class="select"><span class="vh">Category</span><select id="cat-filter"><option value="">All categories</option></select></label>
+      </div>
+      <p class="case-count" id="case-count" aria-live="polite"></p>
+      <ul class="case-grid" id="case-grid"></ul>
+    </section>
+
+    <section class="section close" aria-labelledby="next-title">
+      <h2 id="next-title">Next</h2>
+      <ul class="next">
+        <li><b>v2: fine-tuning.</b> 3,939 expert steps from training cases are ready for QLoRA on Gemma 4 E4B.</li>
+        <li><b>v2: the admission blind spot.</b> Teach the agent to check quotas and controller events.</li>
+        <li><b>Later: live clusters.</b> v1 replays recorded snapshots; a read-only kubectl adapter is the path to real use.</li>
+      </ul>
+      <div class="links">
+        <a class="btn" href="https://github.com/jasirjru/causaops">Code, data and protocol</a>
+        <a class="btn btn-quiet" href="https://jasirjru-portfolio.vercel.app">Portfolio</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Built by jasirjru. Benchmark: <a href="https://github.com/LLM4Ops/Cloud-OpsBench">Cloud-OpsBench</a> (MIT). Data on this page is exported from <code>runs/</code> by <code>scripts/export_site_data.py</code>.</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
