@@ -1,0 +1,6 @@
+{
+  "run_id": "summary-only",
+  "model": "qwen3-8b",
+  "arm": "R1",
+  "n_cases": 0
+}

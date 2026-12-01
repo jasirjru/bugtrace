@@ -1,0 +1,7 @@
+{
+  "run_id": "demo-run",
+  "model": "gemma-4-e4b",
+  "arm": "P1",
+  "n_cases": 3,
+  "finished_at": "2026-12-01T03:33:10"
+}

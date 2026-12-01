@@ -1,0 +1,49 @@
+# CausaOps product shell (sketch).
+#
+#   docker compose up --build        -> viewer at http://localhost:8000
+#
+# Today only `api` runs: it serves saved runs read-only from ./runs.
+# `llm` is the llama.cpp server the live agent will call once POST /investigate
+# is wired; it stays commented out until then.
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      CAUSAOPS_RUNS_DIR: /data/runs
+      # LLM_BASE_URL: http://llm:8080/v1   # used once /investigate is wired
+    volumes:
+      # Saved runs, read-only. Traces are gitignored, so a fresh clone shows
+      # scores but no step-by-step traces until runs are copied in.
+      - ./runs:/data/runs:ro
+    # depends_on: [llm]
+
+  # llm:
+  #   # llama.cpp's OpenAI-compatible server, CUDA build. Same flags as
+  #   # scripts/run_a7_baseline.sh so the container matches the eval runs.
+  #   image: ghcr.io/ggml-org/llama.cpp:server-cuda
+  #   command: >
+  #     -m /models/gemma-4-E4B-it-Q4_0.gguf
+  #     -c 16384 -ngl 99 -np 1 --reasoning off
+  #     --host 0.0.0.0 --port 8080
+  #   volumes:
+  #     # models/ is gitignored and holds the GGUF files (about 2-5 GB each).
+  #     # Mount it read-only; the image never copies or downloads weights.
+  #     - ./models:/models:ro
+  #   ports:
+  #     - "8080:8080"
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #           - driver: nvidia
+  #             count: 1
+  #             capabilities: [gpu]
+  #   healthcheck:
+  #     test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+  #     interval: 10s
+  #     retries: 30

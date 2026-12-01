@@ -1,0 +1,77 @@
+[
+  {
+    "source": "boutique/startup/1",
+    "opaque_id": "aaaa11112222",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "ECR": 1.0,
+      "steps": 2.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/redis-cart",
+      "root_cause": "image_registry_dns_failure"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/redis-cart",
+      "root_cause": "image_registry_dns_failure"
+    },
+    "submitted": 1.0,
+    "wall_seconds": 12.5
+  },
+  {
+    "source": "trainticket/network/7",
+    "opaque_id": "bbbb33334444",
+    "difficulty_free_category": "network",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "ECR": 0.0,
+      "steps": 2.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-order-service",
+      "root_cause": "network_delay"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Network_Fault",
+      "fault_object": "app/ts-auth-service",
+      "root_cause": "network_delay"
+    },
+    "submitted": 1.0,
+    "wall_seconds": 9.0
+  },
+  {
+    "source": "boutique/admission/3",
+    "opaque_id": "cccc55556666",
+    "difficulty_free_category": "admission",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "ECR": 0.0,
+      "steps": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "namespace/boutique",
+      "root_cause": "unknown"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Admission_Fault",
+      "fault_object": "namespace/boutique",
+      "root_cause": "namespace_memory_quota_exceeded"
+    },
+    "submitted": 1.0,
+    "wall_seconds": 5.0
+  }
+]

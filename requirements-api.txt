@@ -1,0 +1,4 @@
+# Runtime dependencies of the read-only API and trace viewer (src/causaops_api).
+# Versions match what the local .venv was tested with on 1 Dec 2026.
+fastapi==0.165.0
+uvicorn==0.55.0
