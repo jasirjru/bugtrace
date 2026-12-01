@@ -1,0 +1,62 @@
+{
+  "run_id": "T150-F2",
+  "model": "gemma-4-e4b",
+  "arm": "P1",
+  "n_cases": 150,
+  "metrics": {
+    "CA": 0.593,
+    "FA": 0.54,
+    "JRA": 0.473,
+    "MC": 0.651,
+    "EOC": 0.556,
+    "ECR": 0.287,
+    "EE": 0.56,
+    "steps": 7.28,
+    "RAR": 0.053
+  },
+  "valid_action_rate": 1.0,
+  "submit_rate": 1.0,
+  "context_overflow_case_rate": 0.0,
+  "truncation_case_rate": 0.12,
+  "latency_s": {
+    "p50": 27,
+    "p95": 65
+  },
+  "ci95": {
+    "JRA": [
+      0.393,
+      0.553
+    ],
+    "CA": [
+      0.513,
+      0.673
+    ],
+    "ECR": [
+      0.22,
+      0.36
+    ],
+    "valid_action_rate": [
+      1.0,
+      1.0
+    ]
+  },
+  "by_system": {
+    "boutique": {
+      "CA": 0.612,
+      "JRA": 0.495,
+      "ECR": 0.398
+    },
+    "trainticket": {
+      "CA": 0.553,
+      "JRA": 0.426,
+      "ECR": 0.043
+    }
+  },
+  "memory": {
+    "peak_vram_mb": 3639,
+    "peak_server_rss_mb": 5512,
+    "peak_system_used_mb": 15233
+  },
+  "label_guard_violations": 0,
+  "eval_errors": {}
+}

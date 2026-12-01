@@ -1,0 +1,27 @@
+{
+  "run_id": "T150-F2",
+  "model": "gemma-4-e4b",
+  "arm": "P1",
+  "options": {
+    "mask": false,
+    "dedup": false,
+    "force_submit": true,
+    "schema": true,
+    "temperature": 0.0,
+    "seed": null,
+    "compact": true
+  },
+  "n_cases": 150,
+  "finished_at": "2026-12-01T22:54:36",
+  "label_guard_violations": [],
+  "memory": {
+    "peak_vram_mb": 3639,
+    "peak_server_rss_mb": 5512,
+    "peak_system_used_mb": 15233
+  },
+  "totals": {
+    "duplicates": 0,
+    "forced_steps": 11,
+    "truncations": 25
+  }
+}

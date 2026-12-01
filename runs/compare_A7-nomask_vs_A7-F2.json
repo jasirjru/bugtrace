@@ -1,0 +1,77 @@
+{
+  "baseline": "A7-nomask",
+  "candidate": "A7-F2",
+  "gate2": {
+    "n": 150,
+    "only_base": 1,
+    "only_cand": 2,
+    "jra_delta": 0.0067,
+    "mcnemar_p": 1.0,
+    "ecr_delta": 0.0,
+    "ecr_ci95": [
+      0.0,
+      0.0
+    ],
+    "pass_jra": false,
+    "pass_ecr": false,
+    "pass": false
+  },
+  "by_category": {
+    "admission": {
+      "n": 13,
+      "base": 1,
+      "cand": 1,
+      "net": 0
+    },
+    "infrastructure": {
+      "n": 9,
+      "base": 6,
+      "cand": 6,
+      "net": 0
+    },
+    "performance": {
+      "n": 17,
+      "base": 1,
+      "cand": 1,
+      "net": 0
+    },
+    "runtime": {
+      "n": 32,
+      "base": 16,
+      "cand": 15,
+      "net": -1
+    },
+    "scheduling": {
+      "n": 37,
+      "base": 21,
+      "cand": 23,
+      "net": 2
+    },
+    "service": {
+      "n": 21,
+      "base": 2,
+      "cand": 2,
+      "net": 0
+    },
+    "startup": {
+      "n": 21,
+      "base": 17,
+      "cand": 17,
+      "net": 0
+    }
+  },
+  "by_pair_seen": {
+    "seen": {
+      "n": 71,
+      "base": 24,
+      "cand": 25,
+      "net": 1
+    },
+    "unseen": {
+      "n": 79,
+      "base": 40,
+      "cand": 40,
+      "net": 0
+    }
+  }
+}

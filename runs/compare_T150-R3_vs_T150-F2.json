@@ -1,0 +1,71 @@
+{
+  "baseline": "T150-R3",
+  "candidate": "T150-F2",
+  "gate2": {
+    "n": 150,
+    "only_base": 9,
+    "only_cand": 19,
+    "jra_delta": 0.0667,
+    "mcnemar_p": 0.0872,
+    "ecr_delta": 0.0733,
+    "ecr_ci95": [
+      0.0133,
+      0.14
+    ],
+    "pass_jra": false,
+    "pass_ecr": false,
+    "pass": false
+  },
+  "by_category": {
+    "admission": {
+      "n": 13,
+      "base": 0,
+      "cand": 0,
+      "net": 0
+    },
+    "infrastructure": {
+      "n": 9,
+      "base": 5,
+      "cand": 2,
+      "net": -3
+    },
+    "performance": {
+      "n": 18,
+      "base": 1,
+      "cand": 2,
+      "net": 1
+    },
+    "runtime": {
+      "n": 32,
+      "base": 12,
+      "cand": 17,
+      "net": 5
+    },
+    "scheduling": {
+      "n": 38,
+      "base": 23,
+      "cand": 26,
+      "net": 3
+    },
+    "service": {
+      "n": 21,
+      "base": 4,
+      "cand": 7,
+      "net": 3
+    },
+    "startup": {
+      "n": 19,
+      "base": 16,
+      "cand": 17,
+      "net": 1
+    }
+  },
+  "by_pair_seen": {
+    "seen": {
+      "n": 150,
+      "base": 61,
+      "cand": 71,
+      "net": 10
+    }
+  }
+}

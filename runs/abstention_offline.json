@@ -1,0 +1,206 @@
+{
+  "A7-nomask": {
+    "n": 150,
+    "overall_accuracy": 0.427,
+    "aurc": 0.259,
+    "random_aurc": 0.573,
+    "selective_accuracy": {
+      "100%": {
+        "answered": 150,
+        "accuracy": 0.427
+      },
+      "90%": {
+        "answered": 135,
+        "accuracy": 0.474
+      },
+      "80%": {
+        "answered": 120,
+        "accuracy": 0.533
+      },
+      "70%": {
+        "answered": 105,
+        "accuracy": 0.6
+      },
+      "60%": {
+        "answered": 90,
+        "accuracy": 0.7
+      },
+      "50%": {
+        "answered": 75,
+        "accuracy": 0.76
+      }
+    },
+    "by_risk_score": {
+      "0": {
+        "right": 63,
+        "wrong": 27
+      },
+      "1": {
+        "right": 1,
+        "wrong": 40
+      },
+      "2": {
+        "right": 0,
+        "wrong": 12
+      },
+      "3": {
+        "right": 0,
+        "wrong": 7
+      }
+    }
+  },
+  "A7-B1": {
+    "n": 150,
+    "overall_accuracy": 0.373,
+    "aurc": 0.315,
+    "random_aurc": 0.627,
+    "selective_accuracy": {
+      "100%": {
+        "answered": 150,
+        "accuracy": 0.373
+      },
+      "90%": {
+        "answered": 135,
+        "accuracy": 0.415
+      },
+      "80%": {
+        "answered": 120,
+        "accuracy": 0.467
+      },
+      "70%": {
+        "answered": 105,
+        "accuracy": 0.524
+      },
+      "60%": {
+        "answered": 90,
+        "accuracy": 0.6
+      },
+      "50%": {
+        "answered": 75,
+        "accuracy": 0.667
+      }
+    },
+    "by_risk_score": {
+      "0": {
+        "right": 54,
+        "wrong": 27
+      },
+      "1": {
+        "right": 2,
+        "wrong": 38
+      },
+      "2": {
+        "right": 0,
+        "wrong": 16
+      },
+      "3": {
+        "right": 0,
+        "wrong": 12
+      },
+      "4": {
+        "right": 0,
+        "wrong": 1
+      }
+    }
+  },
+  "A7-F2": {
+    "n": 150,
+    "overall_accuracy": 0.433,
+    "aurc": 0.255,
+    "random_aurc": 0.567,
+    "selective_accuracy": {
+      "100%": {
+        "answered": 150,
+        "accuracy": 0.433
+      },
+      "90%": {
+        "answered": 135,
+        "accuracy": 0.481
+      },
+      "80%": {
+        "answered": 120,
+        "accuracy": 0.542
+      },
+      "70%": {
+        "answered": 105,
+        "accuracy": 0.61
+      },
+      "60%": {
+        "answered": 90,
+        "accuracy": 0.7
+      },
+      "50%": {
+        "answered": 75,
+        "accuracy": 0.76
+      }
+    },
+    "by_risk_score": {
+      "0": {
+        "right": 64,
+        "wrong": 31
+      },
+      "1": {
+        "right": 1,
+        "wrong": 31
+      },
+      "2": {
+        "right": 0,
+        "wrong": 18
+      },
+      "3": {
+        "right": 0,
+        "wrong": 5
+      }
+    }
+  },
+  "T150-F2": {
+    "n": 150,
+    "overall_accuracy": 0.473,
+    "aurc": 0.257,
+    "random_aurc": 0.527,
+    "selective_accuracy": {
+      "100%": {
+        "answered": 150,
+        "accuracy": 0.473
+      },
+      "90%": {
+        "answered": 135,
+        "accuracy": 0.526
+      },
+      "80%": {
+        "answered": 120,
+        "accuracy": 0.575
+      },
+      "70%": {
+        "answered": 105,
+        "accuracy": 0.657
+      },
+      "60%": {
+        "answered": 90,
+        "accuracy": 0.711
+      },
+      "50%": {
+        "answered": 75,
+        "accuracy": 0.787
+      }
+    },
+    "by_risk_score": {
+      "0": {
+        "right": 69,
+        "wrong": 35
+      },
+      "1": {
+        "right": 2,
+        "wrong": 32
+      },
+      "2": {
+        "right": 0,
+        "wrong": 10
+      },
+      "3": {
+        "right": 0,
+        "wrong": 2
+      }
+    }
+  }
+}

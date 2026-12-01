@@ -1,0 +1,13 @@
+{
+  "run_id": "T150-R3",
+  "model": "gemma-4-e4b",
+  "arm": "C",
+  "n_cases": 150,
+  "finished_at": "2026-12-01T23:50:15",
+  "label_guard_violations": [],
+  "memory": {
+    "peak_vram_mb": 3649,
+    "peak_server_rss_mb": 6963,
+    "peak_system_used_mb": 15468
+  }
+}
