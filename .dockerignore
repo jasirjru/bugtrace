@@ -1,0 +1,14 @@
+# Keep the build context small: the API image needs only src/causaops_api and requirements-api.txt.
+.git
+.venv
+models
+tools
+external
+downloads
+data
+runs
+notebooks
+tests
+**/__pycache__
+**/*.pyc
+.pytest_cache

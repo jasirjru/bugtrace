@@ -1,0 +1,9 @@
+{
+  "opaque_id": "aaaa11112222",
+  "system": "boutique",
+  "steps": 2,
+  "stop_reason": "submit",
+  "duplicates": 0,
+  "forced_steps": 0,
+  "truncations": 0
+}

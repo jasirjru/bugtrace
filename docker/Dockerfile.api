@@ -1,0 +1,25 @@
+# CausaOps API + trace viewer. Read-only over saved runs; no model inside this image.
+# Build from the repo root:  docker build -f docker/Dockerfile.api -t causaops-api .
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app/src \
+    CAUSAOPS_RUNS_DIR=/data/runs
+
+WORKDIR /app
+
+COPY requirements-api.txt .
+RUN pip install --no-cache-dir -r requirements-api.txt
+
+# Only the API package is needed; runs are mounted at /data/runs at run time.
+COPY src/causaops_api ./src/causaops_api
+
+RUN useradd --create-home --uid 10001 causaops
+USER causaops
+
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"
+
+CMD ["uvicorn", "causaops_api.app:app", "--host", "0.0.0.0", "--port", "8000"]

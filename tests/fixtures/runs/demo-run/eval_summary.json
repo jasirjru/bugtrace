@@ -1,0 +1,19 @@
+{
+  "run_id": "demo-run",
+  "model": "gemma-4-e4b",
+  "arm": "P1",
+  "n_cases": 3,
+  "metrics": {
+    "CA": 0.667,
+    "FA": 0.333,
+    "JRA": 0.333,
+    "ECR": 0.5,
+    "steps": 2.0
+  },
+  "valid_action_rate": 1.0,
+  "submit_rate": 1.0,
+  "latency_s": {
+    "p50": 10,
+    "p95": 20
+  }
+}

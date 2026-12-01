@@ -1,0 +1,29 @@
+{
+  "case_id": "bbbb33334444",
+  "system_name": "trainticket",
+  "question": "Trainticket is slow.",
+  "max_steps": 20,
+  "current_step": 1,
+  "finished": true,
+  "final_answer": "not json at all",
+  "stop_reason": "submit",
+  "metadata": {},
+  "steps": [
+    {
+      "step_id": 1,
+      "prompt": "SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT ",
+      "raw_model_output": "Thought: Check alerts.",
+      "thought": "Check alerts.",
+      "action_type": "tool",
+      "action_name": "GetAlerts",
+      "action_input": {},
+      "final_answer": null,
+      "observation": "No active metric anomalies.",
+      "error": null,
+      "model_latency": 1.5,
+      "tool_latency": 0.001,
+      "input_tokens": 4000,
+      "output_tokens": 80
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "case_id": "aaaa11112222",
+  "system_name": "boutique",
+  "question": "The Kubernetes environment in namespace `boutique` is experiencing a fault. Diagnose the root cause.",
+  "max_steps": 20,
+  "current_step": 2,
+  "finished": true,
+  "final_answer": "{\"key_evidence_summary\": \"Pod redis-cart is in ErrImagePull; events show 'no such host' for ghost-registry.example.net.\", \"top_3_predictions\": [{\"rank\": 1, \"fault_object\": \"app/redis-cart\", \"root_cause\": \"image_registry_dns_failure\"}]}",
+  "stop_reason": "submit",
+  "metadata": {
+    "namespace": "boutique"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "prompt": "SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT ",
+      "raw_model_output": "Thought: List pods first.",
+      "thought": "List pods first.",
+      "action_type": "tool",
+      "action_name": "GetResources",
+      "action_input": {
+        "resource_type": "pods",
+        "namespace": "boutique"
+      },
+      "final_answer": null,
+      "observation": "NAME  READY  STATUS\nredis-cart-7cf  0/1  ErrImagePull <script>alert(1)</script>",
+      "error": null,
+      "model_latency": 1.5,
+      "tool_latency": 0.001,
+      "input_tokens": 4000,
+      "output_tokens": 80
+    },
+    {
+      "step_id": 2,
+      "prompt": "SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT SYSTEM PROMPT ",
+      "raw_model_output": "Thought: Evidence is conclusive.",
+      "thought": "Evidence is conclusive.",
+      "action_type": "submit",
+      "action_name": "Submit",
+      "action_input": {
+        "key_evidence_summary": "Pod redis-cart is in ErrImagePull; events show 'no such host' for ghost-registry.example.net.",
+        "top_3_predictions": [
+          {
+            "rank": 1,
+            "fault_object": "app/redis-cart",
+            "root_cause": "image_registry_dns_failure"
+          }
+        ]
+      },
+      "final_answer": "{\"key_evidence_summary\": \"Pod redis-cart is in ErrImagePull; events show 'no such host' for ghost-registry.example.net.\", \"top_3_predictions\": [{\"rank\": 1, \"fault_object\": \"app/redis-cart\", \"root_cause\": \"image_registry_dns_failure\"}]}",
+      "observation": "{\"submitted\": true}",
+      "error": null,
+      "model_latency": 1.5,
+      "tool_latency": 0.001,
+      "input_tokens": 4000,
+      "output_tokens": 80
+    }
+  ]
+}
