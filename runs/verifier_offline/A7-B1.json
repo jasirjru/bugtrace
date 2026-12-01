@@ -1,0 +1,5316 @@
+{
+ "run": "A7-B1",
+ "rules": {
+  "_base": {
+   "cases": 150,
+   "wrong": 94,
+   "wrong_rate": 0.627
+  },
+  "port_invalid_failed_probe": {
+   "flagged": 6,
+   "wrong": 6,
+   "right": 0,
+   "precision_wrong": 1.0,
+   "recall_wrong": 0.064,
+   "category_expected_wrong": 4.8,
+   "wrong_with_object_right": 1,
+   "wrong_with_fault_type_right": 1,
+   "by_category": {
+    "admission": {
+     "wrong": 1
+    },
+    "service": {
+     "wrong": 4
+    },
+    "startup": {
+     "wrong": 1
+    }
+   }
+  },
+  "port_noncounting_failed_probe": {
+   "flagged": 32,
+   "wrong": 32,
+   "right": 0,
+   "precision_wrong": 1.0,
+   "recall_wrong": 0.34,
+   "category_expected_wrong": 28.8,
+   "wrong_with_object_right": 2,
+   "wrong_with_fault_type_right": 4,
+   "by_category": {
+    "admission": {
+     "wrong": 10
+    },
+    "infrastructure": {
+     "wrong": 1
+    },
+    "performance": {
+     "wrong": 3
+    },
+    "runtime": {
+     "wrong": 1
+    },
+    "service": {
+     "wrong": 16
+    },
+    "startup": {
+     "wrong": 1
+    }
+   }
+  },
+  "probe_on_rank1_object": {
+   "flagged": 27,
+   "wrong": 27,
+   "right": 0,
+   "precision_wrong": 1.0,
+   "recall_wrong": 0.287,
+   "category_expected_wrong": 24.1,
+   "wrong_with_object_right": 2,
+   "wrong_with_fault_type_right": 4,
+   "by_category": {
+    "admission": {
+     "wrong": 8
+    },
+    "infrastructure": {
+     "wrong": 1
+    },
+    "performance": {
+     "wrong": 3
+    },
+    "runtime": {
+     "wrong": 1
+    },
+    "service": {
+     "wrong": 13
+    },
+    "startup": {
+     "wrong": 1
+    }
+   }
+  },
+  "name_confusion": {
+   "flagged": 14,
+   "wrong": 13,
+   "right": 1,
+   "precision_wrong": 0.929,
+   "recall_wrong": 0.138,
+   "category_expected_wrong": 12.6,
+   "wrong_with_object_right": 2,
+   "wrong_with_fault_type_right": 0,
+   "by_category": {
+    "performance": {
+     "wrong": 7
+    },
+    "runtime": {
+     "wrong": 2
+    },
+    "service": {
+     "wrong": 4,
+     "right": 1
+    }
+   }
+  },
+  "out_of_taxonomy": {
+   "flagged": 1,
+   "wrong": 1,
+   "right": 0,
+   "precision_wrong": 1.0,
+   "recall_wrong": 0.011,
+   "category_expected_wrong": 1.0,
+   "wrong_with_object_right": 0,
+   "wrong_with_fault_type_right": 0,
+   "by_category": {
+    "admission": {
+     "wrong": 1
+    }
+   }
+  },
+  "out_of_split": {
+   "flagged": 30,
+   "wrong": 30,
+   "right": 0,
+   "precision_wrong": 1.0,
+   "recall_wrong": 0.319,
+   "category_expected_wrong": 24.8,
+   "wrong_with_object_right": 9,
+   "wrong_with_fault_type_right": 0,
+   "by_category": {
+    "admission": {
+     "wrong": 3
+    },
+    "infrastructure": {
+     "wrong": 1
+    },
+    "performance": {
+     "wrong": 8
+    },
+    "runtime": {
+     "wrong": 9
+    },
+    "service": {
+     "wrong": 9
+    }
+   }
+  },
+  "target_mismatch": {
+   "flagged": 10,
+   "wrong": 10,
+   "right": 0,
+   "precision_wrong": 1.0,
+   "recall_wrong": 0.106,
+   "category_expected_wrong": 5.4,
+   "wrong_with_object_right": 1,
+   "wrong_with_fault_type_right": 4,
+   "by_category": {
+    "performance": {
+     "wrong": 1
+    },
+    "scheduling": {
+     "wrong": 9
+    }
+   }
+  },
+  "unsupported_claim": {
+   "flagged": 1,
+   "wrong": 0,
+   "right": 1,
+   "precision_wrong": 0.0,
+   "recall_wrong": 0.0,
+   "category_expected_wrong": 0.6,
+   "wrong_with_object_right": 0,
+   "wrong_with_fault_type_right": 0,
+   "by_category": {
+    "infrastructure": {
+     "right": 1
+    }
+   }
+  },
+  "_union_core": {
+   "flagged": 60,
+   "wrong": 59,
+   "right": 1,
+   "precision_wrong": 0.983,
+   "recall_wrong": 0.628,
+   "category_expected_wrong": 48.5,
+   "wrong_with_object_right": 11,
+   "wrong_with_fault_type_right": 8,
+   "by_category": {
+    "admission": {
+     "wrong": 9
+    },
+    "infrastructure": {
+     "wrong": 1
+    },
+    "performance": {
+     "wrong": 13
+    },
+    "runtime": {
+     "wrong": 9
+    },
+    "scheduling": {
+     "wrong": 9
+    },
+    "service": {
+     "wrong": 17,
+     "right": 1
+    },
+    "startup": {
+     "wrong": 1
+    }
+   },
+   "abstain_coverage": 0.6,
+   "abstain_error_on_answered": 0.389
+  }
+ },
+ "claims": {
+  "by_kind": {
+   "tool": 1
+  },
+  "top": [
+   [
+    "tool:logs",
+    1
+   ]
+  ]
+ },
+ "cases": [
+  {
+   "opaque_id": "d8ab46e78d33",
+   "category": "admission",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "d8ab46e78d33",
+    "flags": {
+     "port_invalid_failed_probe": true,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 5,
+      "service": "productcatalogservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "invalid_port",
+      "known_ports": [
+       3550
+      ],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "service_port_mapping_mismatch",
+     "fault_object": "app/productcatalogservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "094ac6366e28",
+   "category": "admission",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "094ac6366e28",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 8,
+      "service": "adservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_busy_loop",
+     "fault_object": "app/adservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "37cc4e24f3f2",
+   "category": "admission",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "37cc4e24f3f2",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 6,
+      "service": "checkoutservice",
+      "port": 5050,
+      "succeeded": false,
+      "status": "valid",
+      "known_ports": [
+       5050
+      ],
+      "counts_as_evidence": true
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "incorrect_image_reference",
+     "fault_object": "app/checkoutservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "05b09a6eb71a",
+   "category": "admission",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "05b09a6eb71a",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 5,
+      "service": "adservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "liveness_probe_incorrect_timing",
+     "fault_object": "app/adservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "683b5ab48810",
+   "category": "infrastructure",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "683b5ab48810",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "containerd_unavailable",
+     "fault_object": "node/worker-02"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "c363d01ef12e",
+   "category": "infrastructure",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "c363d01ef12e",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "taint_toleration_mismatch",
+     "fault_object": "app/adservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "aed337c48e06",
+   "category": "infrastructure",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "aed337c48e06",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "node_selector_mismatch",
+     "fault_object": "app/checkoutservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "f1b03d6bf36c",
+   "category": "performance",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "f1b03d6bf36c",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": true,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 7,
+      "service": "shippingservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "target_mismatch",
+     "root_cause": "node_network_packet_loss",
+     "fault_object": "app/shippingservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "df549467cf41",
+   "category": "performance",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "df549467cf41",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "container_memory_limit_too_low",
+     "fault_object": "app/productcatalogservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "aa64b1ffeb00",
+   "category": "runtime",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "aa64b1ffeb00",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "readiness_probe_incorrect_port",
+     "fault_object": "app/currencyservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "c8db24593a1d",
+   "category": "runtime",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "c8db24593a1d",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "container_memory_limit_too_low",
+     "fault_object": "app/emailservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "7fa972f34bbc",
+   "category": "runtime",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "7fa972f34bbc",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_memory_leak",
+     "fault_object": "app/recommendationservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "08e9b5f88d8a",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "08e9b5f88d8a",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": true,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "target_mismatch",
+     "root_cause": "taint_toleration_mismatch",
+     "fault_object": "node/worker-01"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "901cc01ec105",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "901cc01ec105",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "node_selector_mismatch",
+     "fault_object": "app/cartservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "725d89d14804",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "725d89d14804",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": true,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "target_mismatch",
+     "root_cause": "node_selector_mismatch",
+     "fault_object": "node/worker-01"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "fc6089e3a622",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "fc6089e3a622",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "pvc_storage_class_mismatch",
+     "fault_object": "app/redis-cart"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "548873959ce7",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "548873959ce7",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "cpu_capacity_mismatch",
+     "fault_object": "app/recommendationservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "ee7c94323263",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "ee7c94323263",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "pvc_storage_class_mismatch",
+     "fault_object": "app/redis-cart"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "6843264a24f8",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "6843264a24f8",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "taint_toleration_mismatch",
+     "fault_object": "app/productcatalogservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "67fab2e6cb6b",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "67fab2e6cb6b",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "node_selector_mismatch",
+     "fault_object": "app/adservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "5f7d0b3f1c4f",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "5f7d0b3f1c4f",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "node_selector_mismatch",
+     "fault_object": "app/productcatalogservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "c312b763f667",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "c312b763f667",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "node_selector_mismatch",
+     "fault_object": "app/shippingservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "07b500f72f3d",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "07b500f72f3d",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "node_selector_mismatch",
+     "fault_object": "app/cartservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "22a1f8b0743f",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "22a1f8b0743f",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "pvc_storage_class_mismatch",
+     "fault_object": "app/redis-cart"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "b98600018490",
+   "category": "service",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "b98600018490",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 7,
+      "service": "productcatalogservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_artificial_delay",
+     "fault_object": "app/productcatalogservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "3eeb8a2cff99",
+   "category": "service",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "3eeb8a2cff99",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 2,
+      "service": "productcatalogservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "service_selector_mismatch",
+     "fault_object": "app/productcatalogservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "800df6ac271a",
+   "category": "service",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "800df6ac271a",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 6,
+      "service": "productcatalogservice",
+      "port": 80,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "service_selector_mismatch",
+     "fault_object": "app/productcatalogservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "cbb71239861e",
+   "category": "service",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "cbb71239861e",
+    "flags": {
+     "port_invalid_failed_probe": true,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 2,
+      "service": "productcatalogservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     },
+     {
+      "step_id": 9,
+      "service": "productcatalogservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "invalid_port",
+      "known_ports": [
+       3550
+      ],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "service_port_mapping_mismatch",
+     "fault_object": "app/recommendationservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "866c725bc087",
+   "category": "startup",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "866c725bc087",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "missing_image_pull_secret",
+     "fault_object": "app/paymentservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "979701eea786",
+   "category": "startup",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "979701eea786",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "missing_image_pull_secret",
+     "fault_object": "app/emailservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "ef558c6b198e",
+   "category": "startup",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "ef558c6b198e",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "missing_image_pull_secret",
+     "fault_object": "app/frontend"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "9f9415dd1ad1",
+   "category": "startup",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "9f9415dd1ad1",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "missing_image_pull_secret",
+     "fault_object": "app/shippingservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "f18f23172db5",
+   "category": "startup",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "f18f23172db5",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "missing_image_pull_secret",
+     "fault_object": "app/adservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "9d6b8b895c7c",
+   "category": "performance",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "9d6b8b895c7c",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": true,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [
+     {
+      "step_id": 2,
+      "action": "GetResources",
+      "given_name": "ts-order-service",
+      "resolved_pod": null
+     }
+    ],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_busy_loop",
+     "fault_object": "app/ts-order-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "9295cf3ccd3f",
+   "category": "performance",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "9295cf3ccd3f",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": true,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 10,
+      "service": "ts-order-service",
+      "port": 12031,
+      "succeeded": true,
+      "status": "valid",
+      "known_ports": [
+       12031
+      ],
+      "counts_as_evidence": true
+     }
+    ],
+    "name_confusions": [
+     {
+      "step_id": 3,
+      "action": "GetResources",
+      "given_name": "ts-order-service",
+      "resolved_pod": null
+     }
+    ],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_memory_leak",
+     "fault_object": "app/ts-order-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "612bd4b4e03b",
+   "category": "performance",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "612bd4b4e03b",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 8,
+      "service": "ts-gateway-service",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "service_selector_mismatch",
+     "fault_object": "app/ts-gateway-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "8592817d1c66",
+   "category": "performance",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "8592817d1c66",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_busy_loop",
+     "fault_object": "app/ts-assurance-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "ad7788efb0ae",
+   "category": "runtime",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "ad7788efb0ae",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "mysql_invalid_credentials",
+     "fault_object": "app/ts-assurance-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "d08df54e7d4a",
+   "category": "runtime",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "d08df54e7d4a",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 4,
+      "service": "tsdb-mysql-leader",
+      "port": 3306,
+      "succeeded": true,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "mysql_invalid_credentials",
+     "fault_object": "app/ts-payment-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "5c2e5cc33b2c",
+   "category": "runtime",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "5c2e5cc33b2c",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "mysql_invalid_credentials",
+     "fault_object": "app/ts-security-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "3ac05f1b4bc6",
+   "category": "runtime",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "3ac05f1b4bc6",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "mysql_invalid_credentials",
+     "fault_object": "app/ts-auth-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "ff4c1c920e29",
+   "category": "runtime",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "ff4c1c920e29",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": true,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [
+     {
+      "step_id": 2,
+      "action": "DescribeResource",
+      "given_name": "ts-station-service",
+      "resolved_pod": "ts-station-service-fd984464d-v5t29"
+     }
+    ],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_wrong_argument_order",
+     "fault_object": "app/ts-station-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "0e0fe60538dc",
+   "category": "runtime",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "0e0fe60538dc",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "service_env_var_address_mismatch",
+     "fault_object": "app/ts-travel-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "de8846bcbed9",
+   "category": "runtime",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "de8846bcbed9",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 5,
+      "service": "tsdb-mysql-leader",
+      "port": 3306,
+      "succeeded": true,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "mysql_invalid_credentials",
+     "fault_object": "app/ts-food-delivery-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "06d42d782b3a",
+   "category": "service",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "06d42d782b3a",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": true,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 4,
+      "service": "ts-auth-service",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [
+     {
+      "step_id": 8,
+      "action": "GetResources",
+      "given_name": "ts-auth-service",
+      "resolved_pod": "ts-auth-service-656fb96d87-2tqmh"
+     }
+    ],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "liveness_probe_incorrect_timing",
+     "fault_object": "app/ts-auth-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "9f37a4cd7652",
+   "category": "service",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "9f37a4cd7652",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 6,
+      "service": "tsdb-mysql-leader",
+      "port": 3306,
+      "succeeded": true,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_wrong_return",
+     "fault_object": "app/ts-inside-payment-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "ba735d7f96a8",
+   "category": "service",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "ba735d7f96a8",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": true,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 4,
+      "service": "tsdb-mysql-leader",
+      "port": 3306,
+      "succeeded": true,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [
+     {
+      "step_id": 5,
+      "action": "GetResources",
+      "given_name": "ts-price-service",
+      "resolved_pod": "ts-price-service-69f6579f8-xv9gc"
+     }
+    ],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "service_dns_resolution_failure",
+     "fault_object": "app/ts-price-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "23ec97850185",
+   "category": "startup",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "23ec97850185",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "missing_secret_binding",
+     "fault_object": "app/ts-order-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "8bac6f4e72c5",
+   "category": "startup",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "8bac6f4e72c5",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "missing_secret_binding",
+     "fault_object": "app/ts-delivery-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "8d475e175aa2",
+   "category": "startup",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "8d475e175aa2",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "missing_secret_binding",
+     "fault_object": "app/ts-contacts-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "3275d1cd9d47",
+   "category": "admission",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "3275d1cd9d47",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 3,
+      "service": "adservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "service_selector_mismatch",
+     "fault_object": "app/adservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "f7e0a784cb23",
+   "category": "admission",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "f7e0a784cb23",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 7,
+      "service": "productcatalogservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "deployment_zero_replicas",
+     "fault_object": "app/productcatalogservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "60aa13f619b1",
+   "category": "admission",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "60aa13f619b1",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "pvc_selector_mismatch",
+     "fault_object": "app/redis-cart"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "385dd06a5826",
+   "category": "admission",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "385dd06a5826",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 2,
+      "service": "productcatalogservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "service_selector_mismatch",
+     "fault_object": "app/productcatalogservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "bf79625b81bd",
+   "category": "admission",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "bf79625b81bd",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 3,
+      "service": "adservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "node_network_packet_loss",
+     "fault_object": "node/worker-02"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "243f8b374375",
+   "category": "admission",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "243f8b374375",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 3,
+      "service": "adservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_busy_loop",
+     "fault_object": "app/adservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "0c6c46189d68",
+   "category": "admission",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "0c6c46189d68",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 3,
+      "service": "adservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "service_selector_mismatch",
+     "fault_object": "app/adservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "a463d21b3a1e",
+   "category": "admission",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "a463d21b3a1e",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": true,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 3,
+      "service": "adservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     },
+     {
+      "step_id": 10,
+      "service": "adservice",
+      "port": 9555,
+      "succeeded": true,
+      "status": "valid",
+      "known_ports": [
+       9555
+      ],
+      "counts_as_evidence": true
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "out_of_taxonomy",
+     "root_cause": "No fault found",
+     "fault_object": "N/A"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "14afc09f357c",
+   "category": "admission",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "14afc09f357c",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 4,
+      "service": "frontend",
+      "port": 80,
+      "succeeded": true,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "service_dns_resolution_failure",
+     "fault_object": "app/recommendationservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "d1b21790b265",
+   "category": "infrastructure",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "d1b21790b265",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "containerd_unavailable",
+     "fault_object": "node/worker-02"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "a8479ee99811",
+   "category": "infrastructure",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "a8479ee99811",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 2,
+      "service": "productcatalogservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_artificial_delay",
+     "fault_object": "app/productcatalogservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "e90a43ec7182",
+   "category": "infrastructure",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "e90a43ec7182",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "containerd_unavailable",
+     "fault_object": "node/worker-01"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "44c0d1e834a1",
+   "category": "infrastructure",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "44c0d1e834a1",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "taint_toleration_mismatch",
+     "fault_object": "app/cartservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "43c4996bb861",
+   "category": "infrastructure",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "43c4996bb861",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": true
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "containerd_unavailable",
+     "fault_object": "node/worker-01"
+    },
+    "unsupported": [
+     {
+      "kind": "tool",
+      "text": "logs"
+     }
+    ]
+   }
+  },
+  {
+   "opaque_id": "4cc34ff17c19",
+   "category": "infrastructure",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "4cc34ff17c19",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "namespace_cpu_quota_exceeded",
+     "fault_object": "namespace/boutique"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "c577fae6f29f",
+   "category": "performance",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "c577fae6f29f",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_busy_loop",
+     "fault_object": "app/frontend"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "b69c028c5841",
+   "category": "performance",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "b69c028c5841",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 13,
+      "service": "checkoutservice",
+      "port": 5050,
+      "succeeded": true,
+      "status": "valid",
+      "known_ports": [
+       5050
+      ],
+      "counts_as_evidence": true
+     },
+     {
+      "step_id": 14,
+      "service": "productcatalogservice",
+      "port": 3550,
+      "succeeded": true,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_artificial_delay",
+     "fault_object": "app/checkoutservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "f2b7165e57d0",
+   "category": "performance",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "f2b7165e57d0",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "container_memory_limit_too_low",
+     "fault_object": "app/redis-cart"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "33e40fd0d143",
+   "category": "performance",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "33e40fd0d143",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "container_memory_limit_too_low",
+     "fault_object": "app/checkoutservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "63c3830afcd1",
+   "category": "runtime",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "63c3830afcd1",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "container_memory_limit_too_low",
+     "fault_object": "app/adservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "95eddb40d8e9",
+   "category": "runtime",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "95eddb40d8e9",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "liveness_probe_incorrect_port",
+     "fault_object": "app/shippingservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "27ef09a6f90b",
+   "category": "runtime",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "27ef09a6f90b",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "liveness_probe_incorrect_port",
+     "fault_object": "app/emailservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "bcec63cf78fe",
+   "category": "runtime",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "bcec63cf78fe",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "container_memory_limit_too_low",
+     "fault_object": "app/currencyservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "46c9951d2fc6",
+   "category": "runtime",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "46c9951d2fc6",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "container_memory_limit_too_low",
+     "fault_object": "app/frontend"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "c686e65c4f79",
+   "category": "runtime",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "c686e65c4f79",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "container_memory_limit_too_low",
+     "fault_object": "app/emailservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "be8ee7f4c044",
+   "category": "runtime",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "be8ee7f4c044",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "liveness_probe_incorrect_protocol",
+     "fault_object": "app/recommendationservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "ed3010231e0c",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "ed3010231e0c",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "cpu_capacity_mismatch",
+     "fault_object": "app/cartservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "d8a4662a97a4",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "d8a4662a97a4",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "node_selector_mismatch",
+     "fault_object": "app/paymentservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "e96e9995ee64",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "e96e9995ee64",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": true,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "target_mismatch",
+     "root_cause": "node_cordon_mismatch",
+     "fault_object": "node/master"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "5bd9e3dabb36",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "5bd9e3dabb36",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "node_selector_mismatch",
+     "fault_object": "app/paymentservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "5ec30d1aacd1",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "5ec30d1aacd1",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "node_selector_mismatch",
+     "fault_object": "app/emailservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "2c6bfca83c95",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "2c6bfca83c95",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": true,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "target_mismatch",
+     "root_cause": "node_cordon_mismatch",
+     "fault_object": "node/master"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "b8eb179f257f",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "b8eb179f257f",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "pvc_storage_class_mismatch",
+     "fault_object": "app/redis-cart"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "4a53f0a1df8d",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "4a53f0a1df8d",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "pvc_selector_mismatch",
+     "fault_object": "app/redis-cart"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "f6edd6990a74",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "f6edd6990a74",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "memory_capacity_mismatch",
+     "fault_object": "app/redis-cart"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "fcbcecbcad85",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "fcbcecbcad85",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "memory_capacity_mismatch",
+     "fault_object": "app/recommendationservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "2c5c25503738",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "2c5c25503738",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": true,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "target_mismatch",
+     "root_cause": "cpu_capacity_mismatch",
+     "fault_object": "node/worker-01"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "a4be8262ec17",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "a4be8262ec17",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "node_affinity_mismatch",
+     "fault_object": "app/shippingservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "9197705324a3",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "9197705324a3",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": true,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "target_mismatch",
+     "root_cause": "taint_toleration_mismatch",
+     "fault_object": "node/master"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "b8c663283107",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "b8c663283107",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": true,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "target_mismatch",
+     "root_cause": "node_cordon_mismatch",
+     "fault_object": "node/worker-01"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "58b8e9023c19",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "58b8e9023c19",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "pod_anti_affinity_conflict",
+     "fault_object": "app/frontend"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "aa8df7aeb7b0",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "aa8df7aeb7b0",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "node_selector_mismatch",
+     "fault_object": "app/adservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "3ca0d7a77af2",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "3ca0d7a77af2",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "cpu_capacity_mismatch",
+     "fault_object": "app/checkoutservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "fa90db5b2f60",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "fa90db5b2f60",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "node_selector_mismatch",
+     "fault_object": "app/paymentservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "f9b879318d26",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "f9b879318d26",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "node_selector_mismatch",
+     "fault_object": "app/redis-cart"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "ffeec236a00d",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "ffeec236a00d",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "cpu_capacity_mismatch",
+     "fault_object": "app/frontend"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "224a1413e640",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "224a1413e640",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": true,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "target_mismatch",
+     "root_cause": "cpu_capacity_mismatch",
+     "fault_object": "node/worker-01"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "18daa428439c",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "18daa428439c",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": true,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "target_mismatch",
+     "root_cause": "node_selector_mismatch",
+     "fault_object": "node/worker-01"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "a9b573110267",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "a9b573110267",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "node_affinity_mismatch",
+     "fault_object": "app/recommendationservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "0ba10fea25b0",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "0ba10fea25b0",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "pod_anti_affinity_conflict",
+     "fault_object": "app/paymentservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "1909d9a4a227",
+   "category": "scheduling",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "1909d9a4a227",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "pvc_selector_mismatch",
+     "fault_object": "app/redis-cart"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "5b5253ff5de3",
+   "category": "service",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "5b5253ff5de3",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 2,
+      "service": "frontend",
+      "port": 80,
+      "succeeded": true,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     },
+     {
+      "step_id": 3,
+      "service": "cartservice",
+      "port": 80,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     },
+     {
+      "step_id": 7,
+      "service": "redis-cart",
+      "port": 6379,
+      "succeeded": true,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_artificial_delay",
+     "fault_object": "app/cartservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "b6fad7e55c0e",
+   "category": "service",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "b6fad7e55c0e",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 6,
+      "service": "adservice",
+      "port": 3550,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "service_port_mapping_mismatch",
+     "fault_object": "app/adservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "7dfa97398872",
+   "category": "service",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "7dfa97398872",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 3,
+      "service": "adservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_artificial_delay",
+     "fault_object": "app/adservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "ab3b29649cb8",
+   "category": "service",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "ab3b29649cb8",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 2,
+      "service": "productcatalogservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_artificial_delay",
+     "fault_object": "app/productcatalogservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "9906e33bf395",
+   "category": "service",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "9906e33bf395",
+    "flags": {
+     "port_invalid_failed_probe": true,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 2,
+      "service": "productcatalogservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     },
+     {
+      "step_id": 11,
+      "service": "productcatalogservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "invalid_port",
+      "known_ports": [
+       3550
+      ],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "service_selector_mismatch",
+     "fault_object": "app/productcatalogservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "dcd7fcc31928",
+   "category": "service",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "dcd7fcc31928",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 6,
+      "service": "currencyservice",
+      "port": 7000,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "service_dns_resolution_failure",
+     "fault_object": "app/frontend"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "37a0a95db53f",
+   "category": "service",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "37a0a95db53f",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 2,
+      "service": "productcatalogservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "service_port_mapping_mismatch",
+     "fault_object": "app/productcatalogservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "8bf78ed8f00e",
+   "category": "service",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "8bf78ed8f00e",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 6,
+      "service": "productcatalogservice",
+      "port": 80,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "service_selector_mismatch",
+     "fault_object": "app/productcatalogservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "3a99f988bb28",
+   "category": "startup",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "3a99f988bb28",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "missing_image_pull_secret",
+     "fault_object": "app/adservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "4d22f01ec69e",
+   "category": "startup",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "4d22f01ec69e",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "missing_image_pull_secret",
+     "fault_object": "app/emailservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "7c6ec00f047c",
+   "category": "startup",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "7c6ec00f047c",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "missing_image_pull_secret",
+     "fault_object": "app/recommendationservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "ed53cb32864b",
+   "category": "startup",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "ed53cb32864b",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "missing_image_pull_secret",
+     "fault_object": "app/currencyservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "b540a87acf28",
+   "category": "startup",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "b540a87acf28",
+    "flags": {
+     "port_invalid_failed_probe": true,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 8,
+      "service": "adservice",
+      "port": 8080,
+      "succeeded": false,
+      "status": "invalid_port",
+      "known_ports": [
+       9555
+      ],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "image_registry_dns_failure",
+     "fault_object": "app/adservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "5b0b1f66ed02",
+   "category": "startup",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "5b0b1f66ed02",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "missing_image_pull_secret",
+     "fault_object": "app/productcatalogservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "08d644b2a48c",
+   "category": "startup",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "08d644b2a48c",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "incorrect_image_reference",
+     "fault_object": "app/recommendationservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "310b473b0695",
+   "category": "startup",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "310b473b0695",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "incorrect_image_reference",
+     "fault_object": "app/productcatalogservice"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "004581f0e1cf",
+   "category": "startup",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "004581f0e1cf",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "image_registry_dns_failure",
+     "fault_object": "app/redis-cart"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "9915f6e15dcf",
+   "category": "performance",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "9915f6e15dcf",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": true,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [
+     {
+      "step_id": 3,
+      "action": "GetResources",
+      "given_name": "ts-order-service",
+      "resolved_pod": null
+     }
+    ],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "pod_cpu_overload",
+     "fault_object": "app/ts-order-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "77814b177c3f",
+   "category": "performance",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "77814b177c3f",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_busy_loop",
+     "fault_object": "app/ts-order-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "72f0f5050525",
+   "category": "performance",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "72f0f5050525",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": true,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 9,
+      "service": "ts-auth-service",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [
+     {
+      "step_id": 11,
+      "action": "GetResources",
+      "given_name": "ts-auth-service",
+      "resolved_pod": null
+     }
+    ],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "service_selector_mismatch",
+     "fault_object": "app/ts-auth-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "a01a55b272f2",
+   "category": "performance",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "a01a55b272f2",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": true,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [
+     {
+      "step_id": 4,
+      "action": "DescribeResource",
+      "given_name": "ts-order-service",
+      "resolved_pod": null
+     },
+     {
+      "step_id": 5,
+      "action": "GetResources",
+      "given_name": "ts-order-service",
+      "resolved_pod": null
+     }
+    ],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "pod_cpu_overload",
+     "fault_object": "app/ts-order-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "06b7991b992c",
+   "category": "performance",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "06b7991b992c",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": true,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [
+     {
+      "step_id": 2,
+      "action": "GetResources",
+      "given_name": "ts-order-service",
+      "resolved_pod": null
+     }
+    ],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_busy_loop",
+     "fault_object": "app/ts-order-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "45289498c5f4",
+   "category": "performance",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "45289498c5f4",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": true,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 9,
+      "service": "tsdb-mysql-leader",
+      "port": 3306,
+      "succeeded": true,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [
+     {
+      "step_id": 4,
+      "action": "GetResources",
+      "given_name": "ts-food-service",
+      "resolved_pod": null
+     }
+    ],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_artificial_delay",
+     "fault_object": "app/ts-food-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "b7b071907de3",
+   "category": "performance",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "b7b071907de3",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "missing_secret_binding",
+     "fault_object": "app/ts-order-other-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "9dc9dbb2059a",
+   "category": "runtime",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "9dc9dbb2059a",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 4,
+      "service": "tsdb-mysql-leader",
+      "port": 3306,
+      "succeeded": true,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "mysql_invalid_credentials",
+     "fault_object": "app/ts-inside-payment-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "571b4220e054",
+   "category": "runtime",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "571b4220e054",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "mysql_invalid_credentials",
+     "fault_object": "app/ts-delivery-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "56c18e2f4999",
+   "category": "runtime",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "56c18e2f4999",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 3,
+      "service": "tsdb-mysql-leader",
+      "port": 3306,
+      "succeeded": true,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "mysql_invalid_port",
+     "fault_object": "app/ts-notification-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "36b935c18f25",
+   "category": "runtime",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "36b935c18f25",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 8,
+      "service": "ts-order-service",
+      "port": 12031,
+      "succeeded": true,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_wrong_return",
+     "fault_object": "app/ts-travel-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "9d6ea8e1d092",
+   "category": "runtime",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "9d6ea8e1d092",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 4,
+      "service": "ts-travel-service",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_wrong_return",
+     "fault_object": "app/ts-travel-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "150520ce7ef6",
+   "category": "runtime",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "150520ce7ef6",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": true,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [
+     {
+      "step_id": 5,
+      "action": "GetResources",
+      "given_name": "tsdb-mysql",
+      "resolved_pod": null
+     }
+    ],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_wrong_return",
+     "fault_object": "app/tsdb-mysql"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "365cbb134846",
+   "category": "runtime",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "365cbb134846",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 8,
+      "service": "tsdb-mysql-leader",
+      "port": 3306,
+      "succeeded": true,
+      "status": "valid",
+      "known_ports": [
+       3306
+      ],
+      "counts_as_evidence": true
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "mysql_invalid_credentials",
+     "fault_object": "app/ts-station-food-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "903d0977ef0c",
+   "category": "runtime",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "903d0977ef0c",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 4,
+      "service": "tsdb-mysql-leader",
+      "port": 3306,
+      "succeeded": true,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "mysql_invalid_credentials",
+     "fault_object": "app/ts-auth-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "ab3dc9dc106e",
+   "category": "runtime",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "ab3dc9dc106e",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 8,
+      "service": "tsdb-mysql-leader",
+      "port": 3306,
+      "succeeded": true,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_wrong_return",
+     "fault_object": "app/ts-assurance-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "230f7acfa452",
+   "category": "runtime",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "230f7acfa452",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "mysql_invalid_credentials",
+     "fault_object": "app/ts-order-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "98cb5ac4059d",
+   "category": "runtime",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "98cb5ac4059d",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 7,
+      "service": "tsdb-mysql-leader",
+      "port": 3306,
+      "succeeded": true,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_wrong_return",
+     "fault_object": "app/ts-inside-payment-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "ac63ff365a9b",
+   "category": "runtime",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "ac63ff365a9b",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 3,
+      "service": "ts-gateway-service",
+      "port": 18888,
+      "succeeded": true,
+      "status": "valid",
+      "known_ports": [
+       18888
+      ],
+      "counts_as_evidence": true
+     },
+     {
+      "step_id": 8,
+      "service": "tsdb-mysql-leader",
+      "port": 3306,
+      "succeeded": true,
+      "status": "valid",
+      "known_ports": [
+       3306
+      ],
+      "counts_as_evidence": true
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "readiness_probe_incorrect_protocol",
+     "fault_object": "app/ts-order-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "b69bd00da133",
+   "category": "runtime",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "b69bd00da133",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "mysql_invalid_credentials",
+     "fault_object": "app/ts-travel2-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "75297416de52",
+   "category": "runtime",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "75297416de52",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_artificial_delay",
+     "fault_object": "app/ts-payment-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "ca7ace07354d",
+   "category": "runtime",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "ca7ace07354d",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_wrong_return",
+     "fault_object": "app/ts-inside-payment-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "88cd694314cf",
+   "category": "service",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "88cd694314cf",
+    "flags": {
+     "port_invalid_failed_probe": true,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": true,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 6,
+      "service": "ts-order-service",
+      "port": 8080,
+      "succeeded": false,
+      "status": "invalid_port",
+      "known_ports": [
+       12031
+      ],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [
+     {
+      "step_id": 12,
+      "action": "GetResources",
+      "given_name": "ts-order-service",
+      "resolved_pod": "ts-order-service-dd54d5df9-fxnlm"
+     }
+    ],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_artificial_delay",
+     "fault_object": "app/ts-order-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "06ffb71678f1",
+   "category": "service",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "06ffb71678f1",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": true,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 6,
+      "service": "nacos",
+      "port": 8848,
+      "succeeded": true,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [
+     {
+      "step_id": 9,
+      "action": "GetResources",
+      "given_name": "tsdb-mysql",
+      "resolved_pod": null
+     }
+    ],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_missing_parameter",
+     "fault_object": "app/ts-seat-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "2e34e47705e2",
+   "category": "service",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "2e34e47705e2",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 5,
+      "service": "tsdb-mysql-leader",
+      "port": 3306,
+      "succeeded": true,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "service_dns_resolution_failure",
+     "fault_object": "app/ts-security-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "3279c01acc2e",
+   "category": "service",
+   "submitted": true,
+   "correct": false,
+   "object_right": true,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "3279c01acc2e",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 4,
+      "service": "nacos",
+      "port": 8848,
+      "succeeded": true,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_missing_parameter",
+     "fault_object": "app/ts-cancel-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "ba4659b796cc",
+   "category": "service",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "ba4659b796cc",
+    "flags": {
+     "port_invalid_failed_probe": true,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": true,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": true,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 5,
+      "service": "ts-auth-service",
+      "port": 8080,
+      "succeeded": false,
+      "status": "invalid_port",
+      "known_ports": [
+       12340
+      ],
+      "counts_as_evidence": false
+     },
+     {
+      "step_id": 13,
+      "service": "tsdb-mysql-leader",
+      "port": 3306,
+      "succeeded": true,
+      "status": "valid",
+      "known_ports": [
+       3306
+      ],
+      "counts_as_evidence": true
+     }
+    ],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "excluded_from_split",
+     "root_cause": "code_wrong_return",
+     "fault_object": "app/ts-auth-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "fd0ee6a5086d",
+   "category": "service",
+   "submitted": true,
+   "correct": false,
+   "object_right": false,
+   "fault_type_right": false,
+   "report": {
+    "case_id": "fd0ee6a5086d",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": true,
+     "probe_on_rank1_object": false,
+     "name_confusion": true,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [
+     {
+      "step_id": 5,
+      "service": "ts-payment-service",
+      "port": 8080,
+      "succeeded": false,
+      "status": "unverified",
+      "known_ports": [],
+      "counts_as_evidence": false
+     }
+    ],
+    "name_confusions": [
+     {
+      "step_id": 8,
+      "action": "DescribeResource",
+      "given_name": "ts-payment-service",
+      "resolved_pod": "ts-payment-service-666d596f87-xjpfz"
+     }
+    ],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "missing_secret_binding",
+     "fault_object": "app/ts-inside-payment-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "84569657f342",
+   "category": "startup",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "84569657f342",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "missing_secret_binding",
+     "fault_object": "app/ts-food-delivery-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "6f8f7a75da26",
+   "category": "startup",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "6f8f7a75da26",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "missing_secret_binding",
+     "fault_object": "app/ts-consign-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "527de8d8b5b2",
+   "category": "startup",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "527de8d8b5b2",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "missing_secret_binding",
+     "fault_object": "app/ts-station-food-service"
+    },
+    "unsupported": []
+   }
+  },
+  {
+   "opaque_id": "52138b3e9212",
+   "category": "startup",
+   "submitted": true,
+   "correct": true,
+   "object_right": true,
+   "fault_type_right": true,
+   "report": {
+    "case_id": "52138b3e9212",
+    "flags": {
+     "port_invalid_failed_probe": false,
+     "port_noncounting_failed_probe": false,
+     "probe_on_rank1_object": false,
+     "name_confusion": false,
+     "out_of_taxonomy": false,
+     "out_of_split": false,
+     "target_mismatch": false,
+     "unsupported_claim": false
+    },
+    "probes": [],
+    "name_confusions": [],
+    "taxonomy": {
+     "status": "ok",
+     "root_cause": "missing_secret_binding",
+     "fault_object": "app/ts-wait-order-service"
+    },
+    "unsupported": []
+   }
+  }
+ ]
+}
