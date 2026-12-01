@@ -1,0 +1,27 @@
+{
+  "run_id": "A7-nodedup",
+  "model": "gemma-4-e4b",
+  "arm": "P1",
+  "options": {
+    "mask": true,
+    "dedup": false,
+    "force_submit": true,
+    "schema": true,
+    "temperature": 0.0,
+    "seed": null,
+    "compact": true
+  },
+  "n_cases": 150,
+  "finished_at": "2026-12-01T18:35:23",
+  "label_guard_violations": [],
+  "memory": {
+    "peak_vram_mb": 3646,
+    "peak_server_rss_mb": 6387,
+    "peak_system_used_mb": 15239
+  },
+  "totals": {
+    "duplicates": 0,
+    "forced_steps": 19,
+    "truncations": 36
+  }
+}

@@ -1,0 +1,5102 @@
+[
+  {
+    "source": "boutique/admission/31",
+    "opaque_id": "d8ab46e78d33",
+    "difficulty_free_category": "admission",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 14.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "code_artificial_delay"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Admission_Fault",
+      "fault_object": "namespace/boutique",
+      "root_cause": "namespace_memory_quota_exceeded"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 14,
+    "wall_seconds": 51.96631599997636,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/admission/29",
+    "opaque_id": "094ac6366e28",
+    "difficulty_free_category": "admission",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.21428571428571427,
+      "steps": 15.0,
+      "RAR": 0.21428571428571427,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "incorrect_image_reference"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Admission_Fault",
+      "fault_object": "namespace/boutique",
+      "root_cause": "namespace_memory_quota_exceeded"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 57.10922719998052,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/admission/3",
+    "opaque_id": "37cc4e24f3f2",
+    "difficulty_free_category": "admission",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 14.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/adservice",
+      "root_cause": "code_wrong_return"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Admission_Fault",
+      "fault_object": "app/checkoutservice",
+      "root_cause": "missing_service_account"
+    },
+    "valid_action_rate": 0.9285714285714286,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 14,
+    "wall_seconds": 54.352181700000074,
+    "truncations": 1
+  },
+  {
+    "source": "boutique/admission/40",
+    "opaque_id": "05b09a6eb71a",
+    "difficulty_free_category": "admission",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.14285714285714285,
+      "steps": 15.0,
+      "RAR": 0.21428571428571427,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "incorrect_image_reference"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Admission_Fault",
+      "fault_object": "namespace/boutique",
+      "root_cause": "namespace_pod_quota_exceeded"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 59.85219269999652,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/infrastructure/6",
+    "opaque_id": "683b5ab48810",
+    "difficulty_free_category": "infrastructure",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.3333333333333333,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.3333333333333333,
+      "steps": 4.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "node/worker-02",
+      "root_cause": "containerd_unavailable"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Infrastructure_Fault",
+      "fault_object": "node/worker-02",
+      "root_cause": "containerd_unavailable"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 4,
+    "wall_seconds": 14.798913000005996,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/infrastructure/19",
+    "opaque_id": "c363d01ef12e",
+    "difficulty_free_category": "infrastructure",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.6666666666666666,
+      "ECR": 0.0,
+      "EE": 0.6,
+      "steps": 11.0,
+      "RAR": 0.4,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/adservice",
+      "root_cause": "cpu_capacity_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Infrastructure_Fault",
+      "fault_object": "node/master",
+      "root_cause": "kube_scheduler_unavailable"
+    },
+    "valid_action_rate": 0.9090909090909091,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 11,
+    "wall_seconds": 42.56789479998406,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/infrastructure/21",
+    "opaque_id": "aed337c48e06",
+    "difficulty_free_category": "infrastructure",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.6666666666666666,
+      "ECR": 0.0,
+      "EE": 0.42857142857142855,
+      "steps": 15.0,
+      "RAR": 0.42857142857142855,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/checkoutservice",
+      "root_cause": "memory_capacity_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Infrastructure_Fault",
+      "fault_object": "node/master",
+      "root_cause": "kube_scheduler_unavailable"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 60.03399450000143,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/performance/21",
+    "opaque_id": "f1b03d6bf36c",
+    "difficulty_free_category": "performance",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.3333333333333333,
+      "steps": 16.0,
+      "RAR": 0.13333333333333333,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "node/worker-01",
+      "root_cause": "node_network_packet_loss"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Performance_Fault",
+      "fault_object": "app/shippingservice",
+      "root_cause": "pod_network_delay"
+    },
+    "valid_action_rate": 0.9375,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 16,
+    "wall_seconds": 63.076522299990756,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/performance/8",
+    "opaque_id": "df549467cf41",
+    "difficulty_free_category": "performance",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.3076923076923077,
+      "steps": 14.0,
+      "RAR": 0.23076923076923078,
+      "invalid_actions": 2.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/frontend",
+      "root_cause": "code_artificial_delay"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Performance_Fault",
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "pod_cpu_overload"
+    },
+    "valid_action_rate": 0.8666666666666667,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 66.43041129998164,
+    "truncations": 1
+  },
+  {
+    "source": "boutique/runtime/41",
+    "opaque_id": "aa64b1ffeb00",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 0.5,
+      "steps": 11.0,
+      "RAR": 0.2,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/currencyservice",
+      "root_cause": "service_port_mapping_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/currencyservice",
+      "root_cause": "readiness_probe_incorrect_port"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 11,
+    "wall_seconds": 45.07379349999246,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/runtime/19",
+    "opaque_id": "c8db24593a1d",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 1.0,
+      "EOC": 0.6666666666666666,
+      "ECR": 1.0,
+      "EE": 0.75,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/emailservice",
+      "root_cause": "container_memory_limit_too_low"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/emailservice",
+      "root_cause": "liveness_probe_incorrect_timing"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 19.859496299992315,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/runtime/7",
+    "opaque_id": "7fa972f34bbc",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 0.5,
+      "steps": 7.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/recommendationservice",
+      "root_cause": "code_memory_leak"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/recommendationservice",
+      "root_cause": "liveness_probe_incorrect_protocol"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 7,
+    "wall_seconds": 28.134595500014257,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/105",
+    "opaque_id": "08e9b5f88d8a",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 1.0,
+      "steps": 4.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/cartservice",
+      "root_cause": "node_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/cartservice",
+      "root_cause": "node_selector_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 4,
+    "wall_seconds": 17.30204579999554,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/89",
+    "opaque_id": "901cc01ec105",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 1.0,
+      "steps": 4.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/cartservice",
+      "root_cause": "node_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/cartservice",
+      "root_cause": "node_selector_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 4,
+    "wall_seconds": 14.404645100003108,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/64",
+    "opaque_id": "725d89d14804",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 1.0,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/cartservice",
+      "root_cause": "node_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/cartservice",
+      "root_cause": "node_affinity_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 20.753521100006765,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/140",
+    "opaque_id": "fc6089e3a622",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.6666666666666666,
+      "ECR": 0.0,
+      "EE": 0.4,
+      "steps": 6.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/redis-cart",
+      "root_cause": "pvc_storage_class_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/redis-cart",
+      "root_cause": "pv_binding_occupied"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 6,
+    "wall_seconds": 21.476573299994925,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/33",
+    "opaque_id": "548873959ce7",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 1.0,
+      "steps": 4.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/recommendationservice",
+      "root_cause": "cpu_capacity_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/recommendationservice",
+      "root_cause": "cpu_capacity_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 4,
+    "wall_seconds": 14.782003200001782,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/138",
+    "opaque_id": "ee7c94323263",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.6666666666666666,
+      "ECR": 0.0,
+      "EE": 0.4,
+      "steps": 6.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/redis-cart",
+      "root_cause": "pvc_storage_class_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/redis-cart",
+      "root_cause": "pv_binding_occupied"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 6,
+    "wall_seconds": 22.572855200007325,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/146",
+    "opaque_id": "6843264a24f8",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.6666666666666666,
+      "ECR": 0.0,
+      "EE": 1.0,
+      "steps": 3.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "taint_toleration_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "taint_toleration_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 3,
+    "wall_seconds": 10.693004800006747,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/104",
+    "opaque_id": "67fab2e6cb6b",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 0.0,
+      "FA": 1.0,
+      "JRA": 0.0,
+      "MC": 1.0,
+      "EOC": 0.6666666666666666,
+      "ECR": 1.0,
+      "EE": 0.75,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "node/worker-01",
+      "root_cause": "node_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/adservice",
+      "root_cause": "node_selector_mismatch"
+    },
+    "valid_action_rate": 0.8,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 16.942708099988522,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/101",
+    "opaque_id": "5f7d0b3f1c4f",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 0.6666666666666666,
+      "ECR": 1.0,
+      "EE": 0.5,
+      "steps": 7.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "node_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "node_selector_mismatch"
+    },
+    "valid_action_rate": 0.8571428571428571,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 7,
+    "wall_seconds": 24.07163320001564,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/95",
+    "opaque_id": "c312b763f667",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 1.0,
+      "steps": 4.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/shippingservice",
+      "root_cause": "node_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/shippingservice",
+      "root_cause": "node_selector_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 4,
+    "wall_seconds": 15.020175799989374,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/96",
+    "opaque_id": "07b500f72f3d",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 1.0,
+      "steps": 4.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/cartservice",
+      "root_cause": "node_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/cartservice",
+      "root_cause": "node_selector_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 4,
+    "wall_seconds": 15.689341799996328,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/53",
+    "opaque_id": "22a1f8b0743f",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.75,
+      "EOC": 0.75,
+      "ECR": 0.0,
+      "EE": 1.0,
+      "steps": 4.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/redis-cart",
+      "root_cause": "pvc_storage_class_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/redis-cart",
+      "root_cause": "pvc_capacity_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 4,
+    "wall_seconds": 14.337554500001715,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/service/32",
+    "opaque_id": "b98600018490",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 0.0,
+      "FA": 1.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 15.0,
+      "RAR": 0.14285714285714285,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "service_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/cartservice",
+      "root_cause": "service_selector_mismatch"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 56.05857979998109,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/service/54",
+    "opaque_id": "3eeb8a2cff99",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.25,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.07142857142857142,
+      "steps": 15.0,
+      "RAR": 0.2857142857142857,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "service_port_mapping_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/shippingservice",
+      "root_cause": "service_selector_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 60.78090450001764,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/service/5",
+    "opaque_id": "800df6ac271a",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 15.0,
+      "RAR": 0.21428571428571427,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "code_artificial_delay"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/cartservice",
+      "root_cause": "service_env_var_address_mismatch"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 58.57422090001637,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/service/37",
+    "opaque_id": "cbb71239861e",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 0.0,
+      "FA": 1.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 15.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/frontend",
+      "root_cause": "service_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/redis-cart",
+      "root_cause": "service_selector_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 60.74868079999578,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/startup/47",
+    "opaque_id": "866c725bc087",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.6666666666666666,
+      "ECR": 0.0,
+      "EE": 1.0,
+      "steps": 3.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/paymentservice",
+      "root_cause": "missing_image_pull_secret"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/paymentservice",
+      "root_cause": "missing_image_pull_secret"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 3,
+    "wall_seconds": 11.750984999991488,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/startup/16",
+    "opaque_id": "979701eea786",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 0.6666666666666666,
+      "ECR": 1.0,
+      "EE": 0.5714285714285714,
+      "steps": 8.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/emailservice",
+      "root_cause": "incorrect_image_reference"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/emailservice",
+      "root_cause": "incorrect_image_reference"
+    },
+    "valid_action_rate": 0.875,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 8,
+    "wall_seconds": 28.945445499994094,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/startup/46",
+    "opaque_id": "ef558c6b198e",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 0.6666666666666666,
+      "ECR": 1.0,
+      "EE": 1.0,
+      "steps": 4.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/frontend",
+      "root_cause": "missing_image_pull_secret"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/frontend",
+      "root_cause": "missing_image_pull_secret"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 4,
+    "wall_seconds": 14.34308950000559,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/startup/50",
+    "opaque_id": "9f9415dd1ad1",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 1.0,
+      "steps": 4.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/shippingservice",
+      "root_cause": "missing_image_pull_secret"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/shippingservice",
+      "root_cause": "missing_image_pull_secret"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 4,
+    "wall_seconds": 15.249286600010237,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/startup/51",
+    "opaque_id": "f18f23172db5",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.3333333333333333,
+      "ECR": 0.0,
+      "EE": 0.5,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/adservice",
+      "root_cause": "missing_image_pull_secret"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/adservice",
+      "root_cause": "missing_image_pull_secret"
+    },
+    "valid_action_rate": 0.8,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 16.789522400009446,
+    "truncations": 0
+  },
+  {
+    "source": "trainticket/performance/7",
+    "opaque_id": "9d6b8b895c7c",
+    "difficulty_free_category": "performance",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.15384615384615385,
+      "steps": 14.0,
+      "RAR": 0.07692307692307693,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-ticket-office-service",
+      "root_cause": "code_wrong_return"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Performance_Fault",
+      "fault_object": "app/ts-payment-service",
+      "root_cause": "pod_network_delay"
+    },
+    "valid_action_rate": 0.9285714285714286,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 14,
+    "wall_seconds": 59.16747360001318,
+    "truncations": 0
+  },
+  {
+    "source": "trainticket/performance/23",
+    "opaque_id": "9295cf3ccd3f",
+    "difficulty_free_category": "performance",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.42857142857142855,
+      "steps": 15.0,
+      "RAR": 0.14285714285714285,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-order-service",
+      "root_cause": "code_artificial_delay"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Performance_Fault",
+      "fault_object": "app/ts-inside-payment-service",
+      "root_cause": "pod_network_delay"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 62.68257520001498,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/performance/39",
+    "opaque_id": "612bd4b4e03b",
+    "difficulty_free_category": "performance",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.2857142857142857,
+      "steps": 15.0,
+      "RAR": 0.14285714285714285,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-order-service",
+      "root_cause": "code_wrong_return"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Performance_Fault",
+      "fault_object": "app/ts-order-service",
+      "root_cause": "pod_network_delay"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 64.27854249998927,
+    "truncations": 0
+  },
+  {
+    "source": "trainticket/performance/26",
+    "opaque_id": "8592817d1c66",
+    "difficulty_free_category": "performance",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.2857142857142857,
+      "steps": 15.0,
+      "RAR": 0.2857142857142857,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-order-service",
+      "root_cause": "db_connection_exhaustion"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Performance_Fault",
+      "fault_object": "app/ts-preserve-service",
+      "root_cause": "pod_network_delay"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 59.232429700001376,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/33",
+    "opaque_id": "ad7788efb0ae",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 1.0,
+      "steps": 6.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-assurance-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-assurance-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 6,
+    "wall_seconds": 28.966334800003096,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/68",
+    "opaque_id": "d08df54e7d4a",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.8,
+      "EOC": 0.6,
+      "ECR": 0.0,
+      "EE": 0.7142857142857143,
+      "steps": 8.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-payment-service",
+      "root_cause": "mysql_invalid_port"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-payment-service",
+      "root_cause": "mysql_invalid_port"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 8,
+    "wall_seconds": 35.20174479999696,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/47",
+    "opaque_id": "5c2e5cc33b2c",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 0.6363636363636364,
+      "steps": 12.0,
+      "RAR": 0.18181818181818182,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-security-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-security-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 12,
+    "wall_seconds": 61.017549399985,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/34",
+    "opaque_id": "3ac05f1b4bc6",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.5,
+      "EOC": 0.25,
+      "ECR": 0.0,
+      "EE": 0.6666666666666666,
+      "steps": 4.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-auth-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-auth-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 4,
+    "wall_seconds": 22.718536100001074,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/5",
+    "opaque_id": "ff4c1c920e29",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.3333333333333333,
+      "EOC": 0.3333333333333333,
+      "ECR": 0.0,
+      "EE": 0.4,
+      "steps": 6.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-station-service",
+      "root_cause": "code_missing_parameter"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/tsdb-mysql",
+      "root_cause": "db_connection_exhaustion"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 6,
+    "wall_seconds": 27.77534269998432,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/54",
+    "opaque_id": "0e0fe60538dc",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.75,
+      "EOC": 0.75,
+      "ECR": 0.0,
+      "EE": 0.6666666666666666,
+      "steps": 7.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-travel-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-travel-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 7,
+    "wall_seconds": 33.251883500022814,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/38",
+    "opaque_id": "de8846bcbed9",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 0.75,
+      "ECR": 1.0,
+      "EE": 0.8,
+      "steps": 6.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-food-delivery-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-food-delivery-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 6,
+    "wall_seconds": 30.48680189999868,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/service/2",
+    "opaque_id": "06d42d782b3a",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 0.42857142857142855,
+      "steps": 15.0,
+      "RAR": 0.07142857142857142,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-payment-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/ts-gateway-service",
+      "root_cause": "gateway_misrouted"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 62.66138609999325,
+    "truncations": 0
+  },
+  {
+    "source": "trainticket/service/12",
+    "opaque_id": "9f37a4cd7652",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.3333333333333333,
+      "ECR": 0.0,
+      "EE": 0.21428571428571427,
+      "steps": 15.0,
+      "RAR": 0.14285714285714285,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-auth-service",
+      "root_cause": "service_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/ts-gateway-service",
+      "root_cause": "gateway_misrouted"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 69.98901580000529,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/service/30",
+    "opaque_id": "ba735d7f96a8",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.75,
+      "EOC": 0.25,
+      "ECR": 0.0,
+      "EE": 0.7272727272727273,
+      "steps": 12.0,
+      "RAR": 0.45454545454545453,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-price-service",
+      "root_cause": "service_dns_resolution_failure"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/ts-price-service",
+      "root_cause": "service_dns_resolution_failure"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 12,
+    "wall_seconds": 56.483863800007384,
+    "truncations": 0
+  },
+  {
+    "source": "trainticket/startup/11",
+    "opaque_id": "23ec97850185",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 1.0,
+      "steps": 3.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-order-service",
+      "root_cause": "missing_secret_binding"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/ts-order-service",
+      "root_cause": "missing_secret_binding"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 3,
+    "wall_seconds": 12.924253800010774,
+    "truncations": 0
+  },
+  {
+    "source": "trainticket/startup/6",
+    "opaque_id": "8bac6f4e72c5",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 1.0,
+      "steps": 3.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-delivery-service",
+      "root_cause": "missing_secret_binding"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/ts-delivery-service",
+      "root_cause": "missing_secret_binding"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 3,
+    "wall_seconds": 13.273336000012932,
+    "truncations": 0
+  },
+  {
+    "source": "trainticket/startup/5",
+    "opaque_id": "8d475e175aa2",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 1.0,
+      "steps": 3.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-contacts-service",
+      "root_cause": "missing_secret_binding"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/ts-contacts-service",
+      "root_cause": "missing_secret_binding"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 3,
+    "wall_seconds": 14.075333299988415,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/admission/12",
+    "opaque_id": "3275d1cd9d47",
+    "difficulty_free_category": "admission",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.25,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.14285714285714285,
+      "steps": 15.0,
+      "RAR": 0.35714285714285715,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/adservice",
+      "root_cause": "incorrect_image_reference"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Admission_Fault",
+      "fault_object": "namespace/boutique",
+      "root_cause": "namespace_cpu_quota_exceeded"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 54.07201839998015,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/admission/19",
+    "opaque_id": "f7e0a784cb23",
+    "difficulty_free_category": "admission",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.25,
+      "EOC": 0.25,
+      "ECR": 0.0,
+      "EE": 0.14285714285714285,
+      "steps": 15.0,
+      "RAR": 0.21428571428571427,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/frontend",
+      "root_cause": "code_missing_parameter"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Admission_Fault",
+      "fault_object": "namespace/boutique",
+      "root_cause": "namespace_cpu_quota_exceeded"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 58.24633720002021,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/admission/58",
+    "opaque_id": "60aa13f619b1",
+    "difficulty_free_category": "admission",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.5,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/redis-cart",
+      "root_cause": "pvc_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Admission_Fault",
+      "fault_object": "namespace/boutique",
+      "root_cause": "namespace_storage_quota_exceeded"
+    },
+    "valid_action_rate": 0.8,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 16.62374009998166,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/admission/18",
+    "opaque_id": "385dd06a5826",
+    "difficulty_free_category": "admission",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 10.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "code_artificial_delay"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Admission_Fault",
+      "fault_object": "namespace/boutique",
+      "root_cause": "namespace_cpu_quota_exceeded"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 10,
+    "wall_seconds": 36.5833399000112,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/admission/16",
+    "opaque_id": "bf79625b81bd",
+    "difficulty_free_category": "admission",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 15.0,
+      "RAR": 0.2857142857142857,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/adservice",
+      "root_cause": "service_port_mapping_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Admission_Fault",
+      "fault_object": "namespace/boutique",
+      "root_cause": "namespace_cpu_quota_exceeded"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 65.35013310000068,
+    "truncations": 1
+  },
+  {
+    "source": "boutique/admission/13",
+    "opaque_id": "243f8b374375",
+    "difficulty_free_category": "admission",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 15.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/adservice",
+      "root_cause": "service_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Admission_Fault",
+      "fault_object": "namespace/boutique",
+      "root_cause": "namespace_cpu_quota_exceeded"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 60.66112490001251,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/admission/6",
+    "opaque_id": "0c6c46189d68",
+    "difficulty_free_category": "admission",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 14.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "node/worker-01",
+      "root_cause": "node_network_packet_loss"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Admission_Fault",
+      "fault_object": "app/frontend",
+      "root_cause": "missing_service_account"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 14,
+    "wall_seconds": 61.13327940000454,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/admission/7",
+    "opaque_id": "a463d21b3a1e",
+    "difficulty_free_category": "admission",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 15.0,
+      "RAR": 0.14285714285714285,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/adservice",
+      "root_cause": "service_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Admission_Fault",
+      "fault_object": "app/paymentservice",
+      "root_cause": "missing_service_account"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 55.017580199986696,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/admission/52",
+    "opaque_id": "14afc09f357c",
+    "difficulty_free_category": "admission",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.3333333333333333,
+      "EOC": 0.3333333333333333,
+      "ECR": 0.0,
+      "EE": 0.3333333333333333,
+      "steps": 7.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/recommendationservice",
+      "root_cause": "service_dns_resolution_failure"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Admission_Fault",
+      "fault_object": "namespace/boutique",
+      "root_cause": "namespace_service_quota_exceeded"
+    },
+    "valid_action_rate": 0.8571428571428571,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 7,
+    "wall_seconds": 23.533996899990598,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/infrastructure/8",
+    "opaque_id": "d1b21790b265",
+    "difficulty_free_category": "infrastructure",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.3333333333333333,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.3333333333333333,
+      "steps": 4.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "node/worker-02",
+      "root_cause": "containerd_unavailable"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Infrastructure_Fault",
+      "fault_object": "node/worker-02",
+      "root_cause": "containerd_unavailable"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 4,
+    "wall_seconds": 16.880954699998256,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/infrastructure/15",
+    "opaque_id": "a8479ee99811",
+    "difficulty_free_category": "infrastructure",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.3333333333333333,
+      "EOC": 0.3333333333333333,
+      "ECR": 0.0,
+      "EE": 0.14285714285714285,
+      "steps": 15.0,
+      "RAR": 0.2857142857142857,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "code_wrong_return"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Infrastructure_Fault",
+      "fault_object": "node/worker-01",
+      "root_cause": "kube_proxy_unavailable"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 56.32401479998953,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/infrastructure/3",
+    "opaque_id": "e90a43ec7182",
+    "difficulty_free_category": "infrastructure",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.75,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "node/worker-01",
+      "root_cause": "containerd_unavailable"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Infrastructure_Fault",
+      "fault_object": "node/worker-01",
+      "root_cause": "containerd_unavailable"
+    },
+    "valid_action_rate": 0.8,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 16.859164000023156,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/infrastructure/20",
+    "opaque_id": "44c0d1e834a1",
+    "difficulty_free_category": "infrastructure",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.3333333333333333,
+      "ECR": 0.0,
+      "EE": 0.2857142857142857,
+      "steps": 15.0,
+      "RAR": 0.5,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/cartservice",
+      "root_cause": "cpu_capacity_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Infrastructure_Fault",
+      "fault_object": "node/master",
+      "root_cause": "kube_scheduler_unavailable"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 59.45792879999499,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/infrastructure/9",
+    "opaque_id": "43c4996bb861",
+    "difficulty_free_category": "infrastructure",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.75,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "node/worker-01",
+      "root_cause": "containerd_unavailable"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Infrastructure_Fault",
+      "fault_object": "node/worker-01",
+      "root_cause": "containerd_unavailable"
+    },
+    "valid_action_rate": 0.8,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 16.93464479999966,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/infrastructure/28",
+    "opaque_id": "4cc34ff17c19",
+    "difficulty_free_category": "infrastructure",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.6666666666666666,
+      "ECR": 0.0,
+      "EE": 0.5,
+      "steps": 13.0,
+      "RAR": 0.4166666666666667,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/redis-cart",
+      "root_cause": "taint_toleration_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Infrastructure_Fault",
+      "fault_object": "node/master",
+      "root_cause": "kube_scheduler_unavailable"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 13,
+    "wall_seconds": 58.51917980000144,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/performance/6",
+    "opaque_id": "c577fae6f29f",
+    "difficulty_free_category": "performance",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.23076923076923078,
+      "steps": 14.0,
+      "RAR": 0.07692307692307693,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "code_artificial_delay"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Performance_Fault",
+      "fault_object": "app/frontend",
+      "root_cause": "pod_cpu_overload"
+    },
+    "valid_action_rate": 0.9285714285714286,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 14,
+    "wall_seconds": 44.632589799992274,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/performance/14",
+    "opaque_id": "b69c028c5841",
+    "difficulty_free_category": "performance",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.21428571428571427,
+      "steps": 15.0,
+      "RAR": 0.07142857142857142,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "code_artificial_delay"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Performance_Fault",
+      "fault_object": "app/checkoutservice",
+      "root_cause": "pod_network_delay"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 45.60426449999795,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/performance/10",
+    "opaque_id": "f2b7165e57d0",
+    "difficulty_free_category": "performance",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.17647058823529413,
+      "steps": 18.0,
+      "RAR": 0.058823529411764705,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "code_artificial_delay"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Performance_Fault",
+      "fault_object": "app/redis-cart",
+      "root_cause": "pod_cpu_overload"
+    },
+    "valid_action_rate": 0.9444444444444444,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 18,
+    "wall_seconds": 61.365208100003656,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/performance/16",
+    "opaque_id": "33e40fd0d143",
+    "difficulty_free_category": "performance",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.14285714285714285,
+      "steps": 15.0,
+      "RAR": 0.07142857142857142,
+      "invalid_actions": 2.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "code_artificial_delay"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Performance_Fault",
+      "fault_object": "app/emailservice",
+      "root_cause": "pod_network_delay"
+    },
+    "valid_action_rate": 0.875,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 16,
+    "wall_seconds": 68.32323619999806,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/runtime/22",
+    "opaque_id": "63c3830afcd1",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 0.6,
+      "steps": 6.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/adservice",
+      "root_cause": "container_memory_limit_too_low"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/adservice",
+      "root_cause": "container_memory_limit_too_low"
+    },
+    "valid_action_rate": 0.8333333333333334,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 6,
+    "wall_seconds": 21.091703100013547,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/runtime/16",
+    "opaque_id": "95eddb40d8e9",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 0.6666666666666666,
+      "ECR": 1.0,
+      "EE": 0.6666666666666666,
+      "steps": 7.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/shippingservice",
+      "root_cause": "liveness_probe_incorrect_port"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/shippingservice",
+      "root_cause": "liveness_probe_incorrect_port"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 7,
+    "wall_seconds": 24.698914099979447,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/runtime/42",
+    "opaque_id": "27ef09a6f90b",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 1.0,
+      "steps": 4.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/emailservice",
+      "root_cause": "liveness_probe_incorrect_port"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/emailservice",
+      "root_cause": "readiness_probe_incorrect_port"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 4,
+    "wall_seconds": 16.257831900002202,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/runtime/18",
+    "opaque_id": "bcec63cf78fe",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 1.0,
+      "EOC": 0.6666666666666666,
+      "ECR": 1.0,
+      "EE": 0.5,
+      "steps": 7.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/currencyservice",
+      "root_cause": "container_memory_limit_too_low"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/currencyservice",
+      "root_cause": "liveness_probe_incorrect_timing"
+    },
+    "valid_action_rate": 0.8571428571428571,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 7,
+    "wall_seconds": 26.62960130002466,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/runtime/26",
+    "opaque_id": "46c9951d2fc6",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 0.6666666666666666,
+      "ECR": 1.0,
+      "EE": 0.6666666666666666,
+      "steps": 10.0,
+      "RAR": 0.1111111111111111,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/frontend",
+      "root_cause": "container_memory_limit_too_low"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/frontend",
+      "root_cause": "container_memory_limit_too_low"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 10,
+    "wall_seconds": 36.64306639999268,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/runtime/25",
+    "opaque_id": "c686e65c4f79",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.6666666666666666,
+      "ECR": 0.0,
+      "EE": 0.5,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/emailservice",
+      "root_cause": "container_memory_limit_too_low"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/emailservice",
+      "root_cause": "container_memory_limit_too_low"
+    },
+    "valid_action_rate": 0.8,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 17.320497500011697,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/runtime/37",
+    "opaque_id": "be8ee7f4c044",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 0.625,
+      "steps": 9.0,
+      "RAR": 0.25,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/recommendationservice",
+      "root_cause": "liveness_probe_incorrect_protocol"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/recommendationservice",
+      "root_cause": "readiness_probe_incorrect_protocol"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 9,
+    "wall_seconds": 34.455284300027415,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/17",
+    "opaque_id": "ed3010231e0c",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 0.6666666666666666,
+      "ECR": 1.0,
+      "EE": 0.75,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/cartservice",
+      "root_cause": "cpu_capacity_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/cartservice",
+      "root_cause": "cpu_capacity_mismatch"
+    },
+    "valid_action_rate": 0.8,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 16.692928100004792,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/91",
+    "opaque_id": "d8a4662a97a4",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 0.75,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/paymentservice",
+      "root_cause": "node_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/paymentservice",
+      "root_cause": "node_selector_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 18.73427950000041,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/60",
+    "opaque_id": "e96e9995ee64",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.75,
+      "EOC": 0.75,
+      "ECR": 0.0,
+      "EE": 0.4444444444444444,
+      "steps": 10.0,
+      "RAR": 0.1111111111111111,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/frontend",
+      "root_cause": "taint_toleration_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/frontend",
+      "root_cause": "node_affinity_mismatch"
+    },
+    "valid_action_rate": 0.9,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 10,
+    "wall_seconds": 40.458729999983916,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/100",
+    "opaque_id": "5bd9e3dabb36",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.6666666666666666,
+      "ECR": 0.0,
+      "EE": 0.5,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/paymentservice",
+      "root_cause": "node_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/paymentservice",
+      "root_cause": "node_selector_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 16.75275420001708,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/75",
+    "opaque_id": "5ec30d1aacd1",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 0.6,
+      "steps": 11.0,
+      "RAR": 0.3,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/emailservice",
+      "root_cause": "node_affinity_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/emailservice",
+      "root_cause": "node_affinity_mismatch"
+    },
+    "valid_action_rate": 0.9090909090909091,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 11,
+    "wall_seconds": 43.39475370000582,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/5",
+    "opaque_id": "2c6bfca83c95",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.3333333333333333,
+      "ECR": 0.0,
+      "EE": 0.2857142857142857,
+      "steps": 8.0,
+      "RAR": 0.2857142857142857,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/paymentservice",
+      "root_cause": "taint_toleration_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/paymentservice",
+      "root_cause": "node_cordon_mismatch"
+    },
+    "valid_action_rate": 0.875,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 8,
+    "wall_seconds": 26.35684079999919,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/133",
+    "opaque_id": "b8eb179f257f",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.75,
+      "EOC": 0.75,
+      "ECR": 0.0,
+      "EE": 0.8,
+      "steps": 6.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/redis-cart",
+      "root_cause": "pvc_storage_class_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/redis-cart",
+      "root_cause": "pvc_selector_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 6,
+    "wall_seconds": 21.229794899991248,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/134",
+    "opaque_id": "4a53f0a1df8d",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 0.7142857142857143,
+      "steps": 8.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/redis-cart",
+      "root_cause": "pvc_storage_class_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/redis-cart",
+      "root_cause": "pvc_storage_class_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 8,
+    "wall_seconds": 31.02530619999743,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/42",
+    "opaque_id": "f6edd6990a74",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 0.0,
+      "FA": 1.0,
+      "JRA": 0.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 0.8333333333333334,
+      "steps": 7.0,
+      "RAR": 0.16666666666666666,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "node/worker-01",
+      "root_cause": "memory_capacity_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/redis-cart",
+      "root_cause": "memory_capacity_mismatch"
+    },
+    "valid_action_rate": 0.8571428571428571,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 7,
+    "wall_seconds": 26.214536799991038,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/50",
+    "opaque_id": "fcbcecbcad85",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 0.75,
+      "steps": 9.0,
+      "RAR": 0.375,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/recommendationservice",
+      "root_cause": "memory_capacity_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/recommendationservice",
+      "root_cause": "memory_capacity_mismatch"
+    },
+    "valid_action_rate": 0.8888888888888888,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 9,
+    "wall_seconds": 32.168245699984254,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/29",
+    "opaque_id": "2c5c25503738",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 0.0,
+      "FA": 1.0,
+      "JRA": 0.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 1.0,
+      "steps": 4.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "node/worker-01",
+      "root_cause": "cpu_capacity_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/currencyservice",
+      "root_cause": "cpu_capacity_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 4,
+    "wall_seconds": 15.079223500011722,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/71",
+    "opaque_id": "a4be8262ec17",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 1.0,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/shippingservice",
+      "root_cause": "node_affinity_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/shippingservice",
+      "root_cause": "node_affinity_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 20.779673199984245,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/8",
+    "opaque_id": "9197705324a3",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 0.0,
+      "FA": 1.0,
+      "JRA": 0.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 0.6666666666666666,
+      "steps": 7.0,
+      "RAR": 0.16666666666666666,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "node/master",
+      "root_cause": "node_cordon_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/shippingservice",
+      "root_cause": "node_cordon_mismatch"
+    },
+    "valid_action_rate": 0.8571428571428571,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 7,
+    "wall_seconds": 23.92070370001602,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/66",
+    "opaque_id": "b8c663283107",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 1.0,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/emailservice",
+      "root_cause": "node_affinity_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/emailservice",
+      "root_cause": "node_affinity_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 20.63356479999493,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/115",
+    "opaque_id": "58b8e9023c19",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.5,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/frontend",
+      "root_cause": "pod_anti_affinity_conflict"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/frontend",
+      "root_cause": "pod_anti_affinity_conflict"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 18.96843209999497,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/56",
+    "opaque_id": "aa8df7aeb7b0",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 0.7142857142857143,
+      "steps": 8.0,
+      "RAR": 0.14285714285714285,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/adservice",
+      "root_cause": "node_affinity_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/adservice",
+      "root_cause": "node_affinity_mismatch"
+    },
+    "valid_action_rate": 0.875,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 8,
+    "wall_seconds": 28.69535409999662,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/28",
+    "opaque_id": "3ca0d7a77af2",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 0.0,
+      "FA": 1.0,
+      "JRA": 0.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 0.75,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "node/worker-01",
+      "root_cause": "cpu_capacity_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/checkoutservice",
+      "root_cause": "cpu_capacity_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 20.512879000016255,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/152",
+    "opaque_id": "fa90db5b2f60",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 1.0,
+      "EOC": 0.6666666666666666,
+      "ECR": 1.0,
+      "EE": 0.75,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/paymentservice",
+      "root_cause": "node_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/paymentservice",
+      "root_cause": "taint_toleration_mismatch"
+    },
+    "valid_action_rate": 0.8,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 19.195291499985615,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/86",
+    "opaque_id": "f9b879318d26",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 1.0,
+      "steps": 4.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/redis-cart",
+      "root_cause": "node_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/redis-cart",
+      "root_cause": "node_selector_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 4,
+    "wall_seconds": 14.36007470000186,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/20",
+    "opaque_id": "ffeec236a00d",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 0.6666666666666666,
+      "ECR": 1.0,
+      "EE": 0.75,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/frontend",
+      "root_cause": "cpu_capacity_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/frontend",
+      "root_cause": "cpu_capacity_mismatch"
+    },
+    "valid_action_rate": 0.8,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 16.402575299987802,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/24",
+    "opaque_id": "224a1413e640",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 0.0,
+      "FA": 1.0,
+      "JRA": 0.0,
+      "MC": 1.0,
+      "EOC": 0.6666666666666666,
+      "ECR": 1.0,
+      "EE": 0.75,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "node/worker-01",
+      "root_cause": "cpu_capacity_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/redis-cart",
+      "root_cause": "cpu_capacity_mismatch"
+    },
+    "valid_action_rate": 0.8,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 16.542618799983757,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/88",
+    "opaque_id": "18daa428439c",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.6666666666666666,
+      "ECR": 0.0,
+      "EE": 1.0,
+      "steps": 3.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/adservice",
+      "root_cause": "node_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/adservice",
+      "root_cause": "node_selector_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 3,
+    "wall_seconds": 11.614157700008946,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/62",
+    "opaque_id": "a9b573110267",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 1.0,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/recommendationservice",
+      "root_cause": "node_affinity_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/recommendationservice",
+      "root_cause": "node_affinity_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 19.75055739999516,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/116",
+    "opaque_id": "0ba10fea25b0",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.3333333333333333,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.25,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/paymentservice",
+      "root_cause": "pod_anti_affinity_conflict"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/paymentservice",
+      "root_cause": "pod_anti_affinity_conflict"
+    },
+    "valid_action_rate": 0.8,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 16.94984780001687,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/scheduling/54",
+    "opaque_id": "1909d9a4a227",
+    "difficulty_free_category": "scheduling",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 0.8333333333333334,
+      "steps": 7.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/redis-cart",
+      "root_cause": "pvc_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Scheduling_Fault",
+      "fault_object": "app/redis-cart",
+      "root_cause": "pvc_capacity_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 7,
+    "wall_seconds": 27.338074200000847,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/service/38",
+    "opaque_id": "5b5253ff5de3",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 0.0,
+      "FA": 1.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 15.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/cartservice",
+      "root_cause": "service_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/shippingservice",
+      "root_cause": "service_selector_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 56.14566600002581,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/service/20",
+    "opaque_id": "b6fad7e55c0e",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 1.0,
+      "EOC": 0.75,
+      "ECR": 1.0,
+      "EE": 0.3333333333333333,
+      "steps": 16.0,
+      "RAR": 0.06666666666666667,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "code_artificial_delay"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "service_port_mapping_mismatch"
+    },
+    "valid_action_rate": 0.9375,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 16,
+    "wall_seconds": 59.46700439997949,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/service/22",
+    "opaque_id": "7dfa97398872",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 15.0,
+      "RAR": 0.21428571428571427,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/adservice",
+      "root_cause": "code_wrong_return"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/redis-cart",
+      "root_cause": "service_port_mapping_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 59.98236199998064,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/service/46",
+    "opaque_id": "ab3b29649cb8",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 13.0,
+      "RAR": 0.08333333333333333,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "code_artificial_delay"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/redis-cart",
+      "root_cause": "service_selector_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 13,
+    "wall_seconds": 51.44909770000959,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/service/51",
+    "opaque_id": "9906e33bf395",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 10.0,
+      "RAR": 0.2222222222222222,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "service_port_mapping_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/paymentservice",
+      "root_cause": "service_selector_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 10,
+    "wall_seconds": 35.99763379999786,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/service/26",
+    "opaque_id": "dcd7fcc31928",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 14.0,
+      "RAR": 0.15384615384615385,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "code_artificial_delay"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/currencyservice",
+      "root_cause": "service_protocol_mismatch"
+    },
+    "valid_action_rate": 0.9285714285714286,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 14,
+    "wall_seconds": 56.40333910001209,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/service/52",
+    "opaque_id": "37a0a95db53f",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 0.0,
+      "FA": 1.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 15.0,
+      "RAR": 0.5,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "service_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/recommendationservice",
+      "root_cause": "service_selector_mismatch"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 62.35199439999997,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/service/40",
+    "opaque_id": "8bf78ed8f00e",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.25,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.07142857142857142,
+      "steps": 15.0,
+      "RAR": 0.21428571428571427,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "liveness_probe_incorrect_timing"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/cartservice",
+      "root_cause": "service_selector_mismatch"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 55.73379549998208,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/startup/35",
+    "opaque_id": "3a99f988bb28",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.3333333333333333,
+      "ECR": 0.0,
+      "EE": 0.5,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/adservice",
+      "root_cause": "missing_image_pull_secret"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/adservice",
+      "root_cause": "incorrect_image_reference"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 16.88703969999915,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/startup/22",
+    "opaque_id": "4d22f01ec69e",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.3333333333333333,
+      "ECR": 0.0,
+      "EE": 0.4,
+      "steps": 6.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/emailservice",
+      "root_cause": "missing_image_pull_secret"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/emailservice",
+      "root_cause": "incorrect_image_reference"
+    },
+    "valid_action_rate": 0.8333333333333334,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 6,
+    "wall_seconds": 19.78612959999009,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/startup/48",
+    "opaque_id": "7c6ec00f047c",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.6666666666666666,
+      "ECR": 0.0,
+      "EE": 1.0,
+      "steps": 3.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/recommendationservice",
+      "root_cause": "missing_image_pull_secret"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/recommendationservice",
+      "root_cause": "missing_image_pull_secret"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 3,
+    "wall_seconds": 11.027937499980908,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/startup/54",
+    "opaque_id": "ed53cb32864b",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.3333333333333333,
+      "ECR": 0.0,
+      "EE": 0.5,
+      "steps": 9.0,
+      "RAR": 0.125,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/currencyservice",
+      "root_cause": "missing_image_pull_secret"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/currencyservice",
+      "root_cause": "missing_image_pull_secret"
+    },
+    "valid_action_rate": 0.8888888888888888,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 9,
+    "wall_seconds": 29.85747220000485,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/startup/14",
+    "opaque_id": "b540a87acf28",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.3333333333333333,
+      "ECR": 0.0,
+      "EE": 0.375,
+      "steps": 9.0,
+      "RAR": 0.25,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/adservice",
+      "root_cause": "image_registry_dns_failure"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/adservice",
+      "root_cause": "incorrect_image_reference"
+    },
+    "valid_action_rate": 0.8888888888888888,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 9,
+    "wall_seconds": 28.12392360001104,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/startup/57",
+    "opaque_id": "5b0b1f66ed02",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.6666666666666666,
+      "ECR": 0.0,
+      "EE": 1.0,
+      "steps": 4.0,
+      "RAR": 0.3333333333333333,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "missing_image_pull_secret"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "missing_image_pull_secret"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 4,
+    "wall_seconds": 14.538167400023667,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/startup/26",
+    "opaque_id": "08d644b2a48c",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 1.0,
+      "steps": 4.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/recommendationservice",
+      "root_cause": "incorrect_image_reference"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/recommendationservice",
+      "root_cause": "incorrect_image_reference"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 4,
+    "wall_seconds": 15.462106599996332,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/startup/39",
+    "opaque_id": "310b473b0695",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 1.0,
+      "EOC": 0.6666666666666666,
+      "ECR": 1.0,
+      "EE": 1.0,
+      "steps": 4.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "incorrect_image_reference"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/productcatalogservice",
+      "root_cause": "incorrect_image_reference"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 4,
+    "wall_seconds": 15.345958699996118,
+    "truncations": 0
+  },
+  {
+    "source": "boutique/startup/6",
+    "opaque_id": "004581f0e1cf",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.6666666666666666,
+      "EOC": 0.6666666666666666,
+      "ECR": 0.0,
+      "EE": 0.5,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/redis-cart",
+      "root_cause": "image_registry_dns_failure"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/redis-cart",
+      "root_cause": "image_registry_dns_failure"
+    },
+    "valid_action_rate": 0.8,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 16.61631749998196,
+    "truncations": 0
+  },
+  {
+    "source": "trainticket/performance/21",
+    "opaque_id": "9915f6e15dcf",
+    "difficulty_free_category": "performance",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.6428571428571429,
+      "steps": 15.0,
+      "RAR": 0.5,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-order-service",
+      "root_cause": "code_artificial_delay"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Performance_Fault",
+      "fault_object": "app/ts-food-service",
+      "root_cause": "pod_network_delay"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 64.69254350001574,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/performance/15",
+    "opaque_id": "77814b177c3f",
+    "difficulty_free_category": "performance",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.3333333333333333,
+      "steps": 13.0,
+      "RAR": 0.0,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-auth-service",
+      "root_cause": "service_port_mapping_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Performance_Fault",
+      "fault_object": "app/ts-travel-service",
+      "root_cause": "pod_network_delay"
+    },
+    "valid_action_rate": 0.9230769230769231,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 13,
+    "wall_seconds": 50.50074750001659,
+    "truncations": 0
+  },
+  {
+    "source": "trainticket/performance/4",
+    "opaque_id": "72f0f5050525",
+    "difficulty_free_category": "performance",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.14285714285714285,
+      "steps": 15.0,
+      "RAR": 0.21428571428571427,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-order-service",
+      "root_cause": "service_dns_resolution_failure"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Performance_Fault",
+      "fault_object": "app/ts-gateway-service",
+      "root_cause": "pod_network_delay"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 59.52476299999398,
+    "truncations": 0
+  },
+  {
+    "source": "trainticket/performance/29",
+    "opaque_id": "a01a55b272f2",
+    "difficulty_free_category": "performance",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.14285714285714285,
+      "steps": 15.0,
+      "RAR": 0.07142857142857142,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-order-service",
+      "root_cause": "code_missing_parameter"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Performance_Fault",
+      "fault_object": "app/ts-seat-service",
+      "root_cause": "pod_network_delay"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 62.199351899995236,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/performance/41",
+    "opaque_id": "06b7991b992c",
+    "difficulty_free_category": "performance",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.21428571428571427,
+      "steps": 15.0,
+      "RAR": 0.07142857142857142,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-order-service",
+      "root_cause": "missing_secret_binding"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Performance_Fault",
+      "fault_object": "app/ts-preserve-service",
+      "root_cause": "pod_network_delay"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 64.14269209999475,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/performance/3",
+    "opaque_id": "45289498c5f4",
+    "difficulty_free_category": "performance",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.42857142857142855,
+      "steps": 15.0,
+      "RAR": 0.21428571428571427,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-order-service",
+      "root_cause": "code_artificial_delay"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Performance_Fault",
+      "fault_object": "app/ts-food-service",
+      "root_cause": "pod_network_delay"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 57.457693699980155,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/performance/25",
+    "opaque_id": "b7b071907de3",
+    "difficulty_free_category": "performance",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 0.18181818181818182,
+      "steps": 12.0,
+      "RAR": 0.2727272727272727,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-order-service",
+      "root_cause": "liveness_probe_incorrect_port"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Performance_Fault",
+      "fault_object": "app/ts-payment-service",
+      "root_cause": "pod_network_delay"
+    },
+    "valid_action_rate": 0.9166666666666666,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 12,
+    "wall_seconds": 51.907272599986754,
+    "truncations": 0
+  },
+  {
+    "source": "trainticket/runtime/64",
+    "opaque_id": "9dc9dbb2059a",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.4,
+      "EOC": 0.2,
+      "ECR": 0.0,
+      "EE": 0.5555555555555556,
+      "steps": 10.0,
+      "RAR": 0.2222222222222222,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-inside-payment-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-inside-payment-service",
+      "root_cause": "mysql_invalid_port"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 10,
+    "wall_seconds": 43.98814319999656,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/37",
+    "opaque_id": "571b4220e054",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.75,
+      "EOC": 0.25,
+      "ECR": 0.0,
+      "EE": 0.5555555555555556,
+      "steps": 10.0,
+      "RAR": 0.3333333333333333,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-delivery-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-delivery-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "valid_action_rate": 0.9,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 10,
+    "wall_seconds": 45.63811679999344,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/65",
+    "opaque_id": "56c18e2f4999",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.8,
+      "EOC": 0.6,
+      "ECR": 0.0,
+      "EE": 0.8571428571428571,
+      "steps": 15.0,
+      "RAR": 0.5714285714285714,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-notification-service",
+      "root_cause": "mysql_invalid_port"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-notification-service",
+      "root_cause": "mysql_invalid_port"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 75.67763590000686,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/23",
+    "opaque_id": "36b935c18f25",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.06666666666666667,
+      "steps": 16.0,
+      "RAR": 0.06666666666666667,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-user-service",
+      "root_cause": "service_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-payment-service",
+      "root_cause": "deployment_zero_replicas"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 16,
+    "wall_seconds": 68.97439429999213,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/30",
+    "opaque_id": "9d6ea8e1d092",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 16.0,
+      "RAR": 0.13333333333333333,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-order-service",
+      "root_cause": "code_wrong_return"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-train-service",
+      "root_cause": "deployment_zero_replicas"
+    },
+    "valid_action_rate": 0.9375,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 16,
+    "wall_seconds": 69.03987689997302,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/71",
+    "opaque_id": "150520ce7ef6",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.8,
+      "EOC": 0.6,
+      "ECR": 0.0,
+      "EE": 0.7857142857142857,
+      "steps": 15.0,
+      "RAR": 0.2857142857142857,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-security-service",
+      "root_cause": "missing_secret_binding"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-security-service",
+      "root_cause": "mysql_invalid_port"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 69.6716631000163,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/48",
+    "opaque_id": "365cbb134846",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.75,
+      "EOC": 0.75,
+      "ECR": 0.0,
+      "EE": 1.0,
+      "steps": 5.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-station-food-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-station-food-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 5,
+    "wall_seconds": 25.174939499993343,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/58",
+    "opaque_id": "903d0977ef0c",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.6,
+      "EOC": 0.2,
+      "ECR": 0.0,
+      "EE": 0.7142857142857143,
+      "steps": 15.0,
+      "RAR": 0.35714285714285715,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-auth-service",
+      "root_cause": "service_port_mapping_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-auth-service",
+      "root_cause": "mysql_invalid_port"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 64.87646129998029,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/16",
+    "opaque_id": "ab3dc9dc106e",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 15.0,
+      "RAR": 0.21428571428571427,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-auth-service",
+      "root_cause": "service_port_mapping_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-assurance-service",
+      "root_cause": "deployment_zero_replicas"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 61.99442699999781,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/43",
+    "opaque_id": "230f7acfa452",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 1.0,
+      "steps": 3.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-order-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-order-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 3,
+    "wall_seconds": 13.884085700003197,
+    "truncations": 0
+  },
+  {
+    "source": "trainticket/runtime/25",
+    "opaque_id": "98cb5ac4059d",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 14.0,
+      "RAR": 0.23076923076923078,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-order-service",
+      "root_cause": "code_artificial_delay"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-price-service",
+      "root_cause": "deployment_zero_replicas"
+    },
+    "valid_action_rate": 0.9285714285714286,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 14,
+    "wall_seconds": 62.01370390001102,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/26",
+    "opaque_id": "ac63ff365a9b",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.0,
+      "EOC": 0.0,
+      "ECR": 0.0,
+      "EE": 0.0,
+      "steps": 15.0,
+      "RAR": 0.2857142857142857,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-order-service",
+      "root_cause": "liveness_probe_incorrect_timing"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-route-service",
+      "root_cause": "deployment_zero_replicas"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 66.22977979999268,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/53",
+    "opaque_id": "b69bd00da133",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.75,
+      "EOC": 0.75,
+      "ECR": 0.0,
+      "EE": 0.6,
+      "steps": 6.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-travel2-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-travel2-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 6,
+    "wall_seconds": 31.98577950001345,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/87",
+    "opaque_id": "75297416de52",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 0.8,
+      "steps": 6.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-payment-service",
+      "root_cause": "code_wrong_return"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-payment-service",
+      "root_cause": "service_sidecar_port_conflict"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 6,
+    "wall_seconds": 28.438650800002506,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/runtime/85",
+    "opaque_id": "ca7ace07354d",
+    "difficulty_free_category": "runtime",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 1.0,
+      "EOC": 1.0,
+      "ECR": 1.0,
+      "EE": 0.5,
+      "steps": 13.0,
+      "RAR": 0.16666666666666666,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-inside-payment-service",
+      "root_cause": "code_wrong_return"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Runtime_Fault",
+      "fault_object": "app/ts-inside-payment-service",
+      "root_cause": "service_sidecar_port_conflict"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 13,
+    "wall_seconds": 68.33512039997731,
+    "truncations": 2
+  },
+  {
+    "source": "trainticket/service/9",
+    "opaque_id": "88cd694314cf",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.3333333333333333,
+      "EOC": 0.3333333333333333,
+      "ECR": 0.0,
+      "EE": 0.15384615384615385,
+      "steps": 14.0,
+      "RAR": 0.07692307692307693,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-gateway-service",
+      "root_cause": "service_selector_mismatch"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/ts-gateway-service",
+      "root_cause": "gateway_misrouted"
+    },
+    "valid_action_rate": 0.9333333333333333,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 89.16026840000995,
+    "truncations": 2
+  },
+  {
+    "source": "trainticket/service/32",
+    "opaque_id": "06ffb71678f1",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.25,
+      "ECR": 0.0,
+      "EE": 0.36363636363636365,
+      "steps": 12.0,
+      "RAR": 0.2727272727272727,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-seat-service",
+      "root_cause": "code_missing_parameter"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/ts-seat-service",
+      "root_cause": "service_dns_resolution_failure"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 12,
+    "wall_seconds": 57.490097600006266,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/service/33",
+    "opaque_id": "2e34e47705e2",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.5,
+      "EOC": 0.25,
+      "ECR": 0.0,
+      "EE": 0.5714285714285714,
+      "steps": 8.0,
+      "RAR": 0.14285714285714285,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-security-service",
+      "root_cause": "mysql_invalid_credentials"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/ts-security-service",
+      "root_cause": "service_dns_resolution_failure"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 8,
+    "wall_seconds": 39.61367620000965,
+    "truncations": 1
+  },
+  {
+    "source": "trainticket/service/22",
+    "opaque_id": "3279c01acc2e",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 1.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.75,
+      "EOC": 0.25,
+      "ECR": 0.0,
+      "EE": 0.8571428571428571,
+      "steps": 8.0,
+      "RAR": 0.42857142857142855,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-cancel-service",
+      "root_cause": "code_missing_parameter"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/ts-cancel-service",
+      "root_cause": "service_dns_resolution_failure"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 8,
+    "wall_seconds": 36.15846119998605,
+    "truncations": 0
+  },
+  {
+    "source": "trainticket/service/10",
+    "opaque_id": "ba4659b796cc",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.3333333333333333,
+      "EOC": 0.3333333333333333,
+      "ECR": 0.0,
+      "EE": 0.21428571428571427,
+      "steps": 15.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "node/worker-01",
+      "root_cause": "node_network_packet_loss"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/ts-gateway-service",
+      "root_cause": "gateway_misrouted"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 15,
+    "wall_seconds": 72.85658890000195,
+    "truncations": 2
+  },
+  {
+    "source": "trainticket/service/13",
+    "opaque_id": "fd0ee6a5086d",
+    "difficulty_free_category": "service",
+    "eval": {
+      "CA": 0.0,
+      "FA": 0.0,
+      "JRA": 0.0,
+      "MC": 0.3333333333333333,
+      "EOC": 0.3333333333333333,
+      "ECR": 0.0,
+      "EE": 0.09090909090909091,
+      "steps": 12.0,
+      "RAR": 0.09090909090909091,
+      "invalid_actions": 1.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-payment-service",
+      "root_cause": "code_wrong_return"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Service_Routing_Fault",
+      "fault_object": "app/ts-gateway-service",
+      "root_cause": "gateway_misrouted"
+    },
+    "valid_action_rate": 0.9166666666666666,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 12,
+    "wall_seconds": 47.76308750000317,
+    "truncations": 0
+  },
+  {
+    "source": "trainticket/startup/7",
+    "opaque_id": "84569657f342",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 1.0,
+      "steps": 3.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-food-delivery-service",
+      "root_cause": "missing_secret_binding"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/ts-food-delivery-service",
+      "root_cause": "missing_secret_binding"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 3,
+    "wall_seconds": 15.30589219997637,
+    "truncations": 0
+  },
+  {
+    "source": "trainticket/startup/4",
+    "opaque_id": "6f8f7a75da26",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 1.0,
+      "steps": 3.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-consign-service",
+      "root_cause": "missing_secret_binding"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/ts-consign-service",
+      "root_cause": "missing_secret_binding"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 3,
+    "wall_seconds": 13.585525800008327,
+    "truncations": 0
+  },
+  {
+    "source": "trainticket/startup/15",
+    "opaque_id": "527de8d8b5b2",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 1.0,
+      "steps": 3.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-station-food-service",
+      "root_cause": "missing_secret_binding"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/ts-station-food-service",
+      "root_cause": "missing_secret_binding"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 3,
+    "wall_seconds": 13.592765900015365,
+    "truncations": 0
+  },
+  {
+    "source": "trainticket/startup/24",
+    "opaque_id": "52138b3e9212",
+    "difficulty_free_category": "startup",
+    "eval": {
+      "CA": 1.0,
+      "FA": 1.0,
+      "JRA": 1.0,
+      "MC": 0.5,
+      "EOC": 0.5,
+      "ECR": 0.0,
+      "EE": 1.0,
+      "steps": 3.0,
+      "RAR": 0.0,
+      "invalid_actions": 0.0
+    },
+    "eval_error": null,
+    "prediction": {
+      "rank": 1,
+      "fault_object": "app/ts-wait-order-service",
+      "root_cause": "missing_secret_binding"
+    },
+    "ground_truth": {
+      "fault_taxonomy": "Startup_Fault",
+      "fault_object": "app/ts-wait-order-service",
+      "root_cause": "missing_secret_binding"
+    },
+    "valid_action_rate": 1.0,
+    "submitted": 1.0,
+    "context_overflow_steps": 0,
+    "n_steps_total": 3,
+    "wall_seconds": 13.52047620000667,
+    "truncations": 0
+  }
+]

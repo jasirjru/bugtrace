@@ -1,0 +1,64 @@
+{
+  "run_id": "A7-noforce",
+  "model": "gemma-4-e4b",
+  "arm": "P1",
+  "n_cases": 150,
+  "metrics": {
+    "CA": 0.587,
+    "FA": 0.413,
+    "JRA": 0.367,
+    "MC": 0.632,
+    "EOC": 0.561,
+    "ECR": 0.34,
+    "EE": 0.538,
+    "steps": 9.053,
+    "RAR": 0.113
+  },
+  "valid_action_rate": 1.0,
+  "submit_rate": 0.973,
+  "context_overflow_case_rate": 0.0,
+  "truncation_case_rate": 0.22,
+  "latency_s": {
+    "p50": 31,
+    "p95": 93
+  },
+  "ci95": {
+    "JRA": [
+      0.293,
+      0.447
+    ],
+    "CA": [
+      0.507,
+      0.667
+    ],
+    "ECR": [
+      0.267,
+      0.413
+    ],
+    "valid_action_rate": [
+      1.0,
+      1.0
+    ]
+  },
+  "by_system": {
+    "boutique": {
+      "CA": 0.594,
+      "JRA": 0.366,
+      "ECR": 0.416
+    },
+    "trainticket": {
+      "CA": 0.571,
+      "JRA": 0.367,
+      "ECR": 0.184
+    }
+  },
+  "memory": {
+    "peak_vram_mb": 3721,
+    "peak_server_rss_mb": 7781,
+    "peak_system_used_mb": 15331
+  },
+  "label_guard_violations": 0,
+  "eval_errors": {
+    "unparsed_final_answer": 4
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "baseline": "A7-B1",
+  "candidate": "A7-nodedup",
+  "gate2": {
+    "n": 150,
+    "only_base": 2,
+    "only_cand": 4,
+    "jra_delta": 0.0133,
+    "mcnemar_p": 0.6875,
+    "ecr_delta": -0.0133,
+    "ecr_ci95": [
+      -0.04,
+      0.0133
+    ],
+    "pass_jra": false,
+    "pass_ecr": false,
+    "pass": false
+  },
+  "by_category": {
+    "admission": {
+      "n": 13,
+      "base": 0,
+      "cand": 0,
+      "net": 0
+    },
+    "infrastructure": {
+      "n": 9,
+      "base": 4,
+      "cand": 4,
+      "net": 0
+    },
+    "performance": {
+      "n": 17,
+      "base": 0,
+      "cand": 0,
+      "net": 0
+    },
+    "runtime": {
+      "n": 32,
+      "base": 14,
+      "cand": 15,
+      "net": 1
+    },
+    "scheduling": {
+      "n": 37,
+      "base": 19,
+      "cand": 19,
+      "net": 0
+    },
+    "service": {
+      "n": 21,
+      "base": 2,
+      "cand": 2,
+      "net": 0
+    },
+    "startup": {
+      "n": 21,
+      "base": 17,
+      "cand": 18,
+      "net": 1
+    }
+  },
+  "by_pair_seen": {
+    "seen": {
+      "n": 71,
+      "base": 19,
+      "cand": 20,
+      "net": 1
+    },
+    "unseen": {
+      "n": 79,
+      "base": 37,
+      "cand": 38,
+      "net": 1
+    }
+  },
+  "a4": {
+    "net_cases": 2,
+    "submit_delta": 0,
+    "decision": "drop"
+  }
+}
