@@ -46,3 +46,9 @@ Rule (amendment A4, pre-registered): a fix is dropped only if removing it **rais
 | **A7-F1** | off | off | **off** | on | A4 by the letter |
 
 Whichever the owner chooses becomes the deployed configuration and the Gate 2 baseline for SFT (A8). It is reported as measured even if it scores below A7-nomask, and it is not chosen by its score. Single-fix gains don't add up reliably, because each change alters every later step of a trajectory.
+
+## Owner decision (1 Dec 2026, 20:50 IST): keep the schema
+
+- The project owner chose to **keep the per-tool argument schema** for reliability (valid actions 1.000 vs 0.953 without it), overriding the letter of A4, whose +4 net gain was noise-sized (p = 0.42).
+- **Deployed configuration:** no masking, no loop guard, schema on, forced Submit on. That is **A7-F2**.
+- A7-F2's dev150 result, reported as measured, becomes the Gate 2 baseline for Phase 2 and for SFT (A8). A7-F1 (schema off) still completes, for the record only.

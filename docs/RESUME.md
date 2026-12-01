@@ -51,3 +51,11 @@ dev50 can't detect Gate 2's +0.04. Greedy runs aren't repeatable (prompt cache).
 
 - Models in `models/`, llama.cpp b12777 in `tools/llama.cpp/`, benchmark in `external/Cloud-OpsBench` at `ec1d4f38`, venv `.venv` (Python 3.12).
 - Laptop limits: RAM peaks at about 15.1 / 15.2 GB during runs, so close other apps.
+
+## 1 Dec 2026, evening (16:15–17:55 IST, owner asleep)
+
+- **Masking dropped** under the A4 rule: A7-nomask JRA 0.427 vs A7-B1 0.373 (net +8, p = 0.115), submits 1.00, 0 overflows. Details: `docs/11_a7_ablations.md`. A7-nodedup and A7-noschema still running.
+- **No-mask SFT set built** to match the new inference configuration: `data/sft/train_pool_golden_8192_nomask.jsonl` (3,939 examples, same targets, max 7,900 tokens). Zipped at `Desktop\causaops-sft\causaops-sft-nomask.zip` (2.13 MB). **Not uploaded**; needs the owner's OK.
+- **Kaggle:** private dataset `jasirjru/causaops-sft` (masked set) and private notebook `causaops-sft-smoke` exist. The smoke version (v2, GPU T4 x2) has been **queued since 16:18, with no GPU used**. A test interactive session showed queue **position 979**, so it's a capacity problem, not the account. That session was stopped, and v2 is left in the queue.
+- **Pending owner decisions:** (1) approve A8; (2) switch A8 to the no-mask set and the A7-nomask baseline (0.427); (3) upload the no-mask zip.
+- **20:50 owner decision: keep the schema.** Deployed config = **A7-F2** (no mask, no loop guard, schema + forced Submit on). Its dev150 score is the new Gate 2 baseline. Two side sessions share this folder: `phase-2-evidence-verifie` (offline verifier, `src/causaops_spike/verifier.py`) and `phase-6-product-shell-ap` (`src/causaops_api/`).
