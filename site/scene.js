@@ -1,7 +1,9 @@
-/* CausaOps 3D cross-section: a block of ground, a shop on top, a drill that descends layer by layer,
-   and a root system that lights up when the cause is found. One persistent renderer driven by the
-   "causaops:*" events from app.js. Pauses off-screen; renders still frames under reduced motion. */
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+/* CausaOps 3D: a copper root sculpture in Jruva night light. A silver strand is the path the agent took;
+   during the dig a gold bead travels down it one step at a time and the strand lights up behind it.
+   The core at the bottom flares gold when the answer was right, red when it was wrong.
+   Driven by "causaops:*" events from app.js. Pauses off-screen; still frames under reduced motion. */
+import * as THREE from "three";
+import { RoomEnvironment } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js";
 
 const canvas = document.getElementById("scene");
 const stage = canvas.closest(".stage");
@@ -15,200 +17,198 @@ try {
   throw err;
 }
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 1.0;
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-camera.position.set(6.2, 3.6, 9.4);
-camera.lookAt(0, -1.6, 0);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+camera.position.set(0, 0.2, 10.5);
 
-/* ---------- light ---------- */
-scene.add(new THREE.HemisphereLight(0xfff4e6, 0x1a1410, 1.15));
-const sun = new THREE.DirectionalLight(0xfff1dc, 1.6);
-sun.position.set(4, 8, 6);
-scene.add(sun);
-const tipLight = new THREE.PointLight(0xff8a3d, 0, 3.2, 1.6);
-scene.add(tipLight);
-const rootLight = new THREE.PointLight(0xff8a3d, 0, 5, 1.4);
-scene.add(rootLight);
+const GOLD = 0xffb347, RED = 0xff5a46;
+const copper = new THREE.MeshStandardMaterial({ color: 0xc27a45, metalness: 1, roughness: 0.27 });
+const silver = new THREE.MeshStandardMaterial({ color: 0xdedad3, metalness: 1, roughness: 0.16 });
+const group = new THREE.Group();
+scene.add(group);
 
-/* ---------- the block ---------- */
-const W = 3.0, D = 2.2, H = 4.4, SURFACE = 0.22;
-const STRATA = [0x7a5a3e, 0x8c6a45, 0x6d5644, 0x56504c, 0x44434a, 0x35353d, 0x2b2c33, 0x232429, 0x1d1e23, 0x18191d];
-const world = new THREE.Group();
-scene.add(world);
+/* ---------- geometry ---------- */
+let seed = 11;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const TOP = new THREE.Vector3(0, 2.05, 0), FORK = new THREE.Vector3(0, 0.15, 0);
+const trunk = new THREE.CatmullRomCurve3([TOP, new THREE.Vector3(0.04, 1.1, 0.03), FORK]);
+group.add(new THREE.Mesh(new THREE.TubeGeometry(trunk, 32, 0.17, 18), copper));
+const path = new THREE.CatmullRomCurve3([
+  FORK, new THREE.Vector3(0.12, -0.45, 0.12), new THREE.Vector3(0.42, -1.05, 0.26),
+  new THREE.Vector3(0.66, -1.6, 0.36), new THREE.Vector3(0.86, -2.15, 0.42),
+]);
+group.add(new THREE.Mesh(new THREE.TubeGeometry(path, 96, 0.095, 14), silver));
 
-const surfaceMat = new THREE.MeshStandardMaterial({ color: 0xb9a47f, roughness: 0.95 });
-const surface = new THREE.Mesh(new THREE.BoxGeometry(W, SURFACE, D), surfaceMat);
-surface.position.y = SURFACE / 2;
-world.add(surface);
+const PATH_SEGS = 120, PATH_RADIAL = 12;
+const litGeo = new THREE.TubeGeometry(path, PATH_SEGS, 0.108, PATH_RADIAL);
+/* the lit path is self-lit, so tone mapping cannot wash it out or blend it into the copper */
+const litMat = new THREE.MeshBasicMaterial({ color: 0xffa733, toneMapped: false });
+const lit = new THREE.Mesh(litGeo, litMat);
+litGeo.setDrawRange(0, 0);
+group.add(lit);
 
-/* the shop and its alarm */
-const shop = new THREE.Group();
-const body = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.55, 0.62), new THREE.MeshStandardMaterial({ color: 0xf3ede3, roughness: 0.7 }));
-body.position.y = SURFACE + 0.275;
-const roof = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.08, 0.74), new THREE.MeshStandardMaterial({ color: 0xb4501b, roughness: 0.6 }));
-roof.position.y = SURFACE + 0.59;
-const door = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.3, 0.02), new THREE.MeshStandardMaterial({ color: 0x2a221c }));
-door.position.set(0, SURFACE + 0.15, 0.32);
-const beaconMat = new THREE.MeshStandardMaterial({ color: 0xe5432f, emissive: 0xe5432f, emissiveIntensity: 1.6 });
-const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.07, 20, 16), beaconMat);
-beacon.position.y = SURFACE + 0.7;
-const beaconLight = new THREE.PointLight(0xe5432f, 2.2, 2.4, 1.5);
-beaconLight.position.copy(beacon.position);
-shop.add(body, roof, door, beacon, beaconLight);
-shop.position.set(-0.55, 0, -0.2);
-world.add(shop);
-
-let layerMeshes = [];
-let layerTops = [];
-const layerGroup = new THREE.Group();
-world.add(layerGroup);
-
-function buildLayers(layers) {
-  layerGroup.clear();
-  layerMeshes.forEach((m) => { m.geometry.dispose(); m.material.dispose(); });
-  layerMeshes = [];
-  layerTops = [];
-  const total = layers.reduce((a, l) => a + Math.max(0.6, l.secs), 0) || 1;
-  let y = 0;
-  layers.forEach((l, i) => {
-    const h = (Math.max(0.6, l.secs) / total) * H;
-    const color = l.slip ? 0x8a6a2a : STRATA[Math.min(i, STRATA.length - 1)];
-    const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.96, emissive: 0xff8a3d, emissiveIntensity: 0 });
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(W, h, D), mat);
-    mesh.position.y = y - h / 2;
-    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), new THREE.LineBasicMaterial({ color: 0xf3ede3, transparent: true, opacity: 0.08 }));
-    mesh.add(edge);
-    layerGroup.add(mesh);
-    layerMeshes.push(mesh);
-    layerTops.push({ top: y, bottom: y - h });
-    y -= h;
-  });
-}
-
-/* ---------- drill + roots ---------- */
-const drillMat = new THREE.MeshStandardMaterial({ color: 0xd9d2c6, metalness: 0.6, roughness: 0.35 });
-const drill = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 12), drillMat);
-const tip = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.22, 16), new THREE.MeshStandardMaterial({ color: 0xffc27a, emissive: 0xff8a3d, emissiveIntensity: 1.2 }));
-tip.rotation.x = Math.PI;
-/* the drill runs down the open front face so it stays visible */
-const DRILL_X = 0.55, DRILL_Z = D / 2 + 0.07, DRILL_TOP = 1.1;
-world.add(drill, tip);
-
-const roots = new THREE.Group();
-const rootMat = new THREE.MeshStandardMaterial({ color: 0x3a2a1f, emissive: 0xff8a3d, emissiveIntensity: 0, roughness: 0.8 });
-let seed = 7;
-const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-for (let k = 0; k < 9; k += 1) {
-  const pts = [new THREE.Vector3(0, 0, 0)];
-  let p = new THREE.Vector3(0, 0, 0);
-  for (let s = 0; s < 5; s += 1) {
-    p = p.clone().add(new THREE.Vector3((rand() - 0.5) * 0.9, -0.12 - rand() * 0.18, (rand() - 0.5) * 0.7));
+function branch(start, dir, len, radius, depth) {
+  const pts = [start.clone()];
+  let p = start.clone();
+  const d = dir.clone();
+  for (let i = 0; i < 6; i += 1) {
+    d.add(new THREE.Vector3((rnd() - 0.5) * 0.55, -0.14, (rnd() - 0.5) * 0.55)).normalize();
+    p = p.clone().addScaledVector(d, len / 6);
     pts.push(p);
   }
-  roots.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.022 + rand() * 0.02, 6), rootMat));
+  const curve = new THREE.CatmullRomCurve3(pts);
+  group.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 36, radius, 10), copper));
+  if (depth > 0) {
+    for (let k = 0; k < 2; k += 1) {
+      const a = rnd() * Math.PI * 2;
+      branch(curve.getPoint(0.45 + rnd() * 0.45), new THREE.Vector3(Math.cos(a), -0.7, Math.sin(a)).normalize(), len * 0.6, radius * 0.6, depth - 1);
+    }
+  }
 }
-world.add(roots);
+branch(FORK, new THREE.Vector3(-0.7, -1, -0.1).normalize(), 1.9, 0.1, 2);
+branch(FORK, new THREE.Vector3(0.1, -1, -0.8).normalize(), 1.6, 0.085, 2);
+branch(FORK, new THREE.Vector3(-0.2, -1, 0.8).normalize(), 1.4, 0.075, 1);
+branch(path.getPoint(0.5), new THREE.Vector3(0.9, -0.8, -0.3).normalize(), 1.1, 0.06, 1);
 
-/* dust motes in front of the cut face */
+/* soft additive halo used for the travelling bead and the cause */
+function haloTexture() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const g = c.getContext("2d");
+  const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grad.addColorStop(0, "rgba(255,214,140,0.95)");
+  grad.addColorStop(0.25, "rgba(255,170,70,0.45)");
+  grad.addColorStop(1, "rgba(255,140,40,0)");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+const HALO = haloTexture();
+const halo = (size) => {
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: HALO, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+  sp.scale.setScalar(size);
+  return sp;
+};
+const coreMat = new THREE.MeshStandardMaterial({ color: 0xffb54d, emissive: GOLD, emissiveIntensity: 0.8 });
+const core = new THREE.Mesh(new THREE.SphereGeometry(0.16, 32, 24), coreMat);
+core.position.copy(path.getPoint(1));
+group.add(core);
+const coreHalo = halo(1.1);
+coreHalo.position.copy(path.getPoint(1));
+group.add(coreHalo);
+const coreLight = new THREE.PointLight(GOLD, 1.5, 4.5, 1.6);
+coreLight.position.copy(core.position);
+group.add(coreLight);
+
+const bead = new THREE.Mesh(new THREE.SphereGeometry(0.12, 24, 18), new THREE.MeshBasicMaterial({ color: 0xfff0c8, toneMapped: false }));
+
+const beadHalo = halo(0.9);
+const beadLight = new THREE.PointLight(GOLD, 0, 3, 1.5);
+bead.add(beadLight, beadHalo);
+bead.visible = false;
+group.add(bead);
+
+/* soil layers as thin orbit rings, the Jruva poster's orbit lines */
+const ringMat = new THREE.LineBasicMaterial({ color: 0xc9925c, transparent: true, opacity: 0.32 });
+[2.05, 1.0, -0.1, -1.2].forEach((y, i) => {
+  const r = 2.35 - i * 0.1;
+  const pts = Array.from({ length: 129 }, (_, k) => {
+    const a = (k / 128) * Math.PI * 2;
+    return new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r * 0.92);
+  });
+  group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), ringMat));
+});
 const motes = new THREE.Points(
-  new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(Array.from({ length: 240 }, (_, i) =>
-    (i % 3 === 0 ? (rand() - 0.5) * 4 : i % 3 === 1 ? -rand() * H : 1.2 + rand() * 0.8)), 3)),
-  new THREE.PointsMaterial({ color: 0xffd9b0, size: 0.018, transparent: true, opacity: 0.45 }));
-world.add(motes);
+  new THREE.BufferGeometry().setFromPoints(Array.from({ length: 80 }, () =>
+    new THREE.Vector3((rnd() - 0.5) * 7, (rnd() - 0.5) * 6.5, (rnd() - 0.5) * 3))),
+  new THREE.PointsMaterial({ color: 0xe8b46a, size: 0.035, transparent: true, opacity: 0.6 }));
+group.add(motes);
+
+const key = new THREE.DirectionalLight(0xfff0dc, 1.3);
+key.position.set(3, 5, 6);
+scene.add(key);
 
 /* ---------- state from the page ---------- */
-const target = { surface: 0, dig: 0, active: -1, correct: true };
-const cur = { lift: 0, depth: 0, glow: 0 };
+const want = { steps: 6, index: -1, correct: true, inDig: false, atRoot: false, hook: 0 };
+const cur = { t: 0, glow: 0, spin: 0 };
 
 window.addEventListener("causaops:case", (e) => {
-  buildLayers(e.detail.layers);
-  target.correct = e.detail.correct;
-  const c = e.detail.correct ? 0xff8a3d : 0xff5a46;
-  rootMat.emissive.setHex(c);
-  rootLight.color.setHex(c);
+  want.steps = Math.max(1, e.detail.steps);
+  want.correct = e.detail.correct;
+  want.index = -1;
+  cur.t = 0;
   requestFrame();
 });
-window.addEventListener("causaops:layer", (e) => { target.active = e.detail.index; requestFrame(); });
-window.addEventListener("causaops:progress", (e) => { target.surface = e.detail.surface; target.dig = e.detail.dig; requestFrame(); });
+window.addEventListener("causaops:step", (e) => { want.index = e.detail.index; requestFrame(); });
+window.addEventListener("causaops:progress", (e) => { Object.assign(want, e.detail); requestFrame(); });
 
 /* ---------- layout ---------- */
+let narrow = false;
 function layout() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
-  const wide = w >= 900;
-  narrow = !wide;
-  camera.fov = wide ? 32 : 40;
   camera.updateProjectionMatrix();
-  world.position.x = wide ? Math.min(2.6, 1.5 + (w - 900) / 900) : 0;
-  world.scale.setScalar(wide ? 0.8 : 0.66);
+  narrow = w < 900;
+  const halfW = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect;
+  group.position.x = narrow ? 0 : Math.min(halfW * 0.5, 2.6);
+  group.position.y = narrow ? 1.25 : 0.3;
+  group.scale.setScalar(narrow ? Math.min(0.62, halfW / 3.6) : 1);
   requestFrame();
 }
 window.addEventListener("resize", layout);
 
 /* ---------- loop ---------- */
 let raf = 0;
-let narrow = false;
 let last = performance.now();
 function requestFrame() { if (!raf) raf = requestAnimationFrame(frame); }
 function frame(now) {
   raf = 0;
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  const k = reduceMotion ? 1 : 1 - Math.pow(0.0015, dt);
+  const k = reduceMotion ? 1 : 1 - Math.pow(0.002, dt);
 
-  const n = layerTops.length;
-  const activeIdx = Math.min(target.active, n - 1);
-  const depthTarget = activeIdx >= 0 ? (layerTops[activeIdx].top + layerTops[activeIdx].bottom) / 2 : 0.15;
-  const reachedRoot = target.dig > 0.86 && n > 0;
-  const goal = reachedRoot ? layerTops[n - 1].bottom - 0.05 : depthTarget;
-  cur.depth += (goal - cur.depth) * k;
-  /* lift the block so the drill tip stays near the vertical middle while digging */
-  const liftGoal = Math.min(H * 0.8, Math.max(0, -goal - 0.4)) * Math.min(1, target.dig * 3);
-  cur.lift += (liftGoal - cur.lift) * k;
-  cur.glow += ((reachedRoot ? 1 : 0) - cur.glow) * k;
+  const tGoal = want.atRoot ? 1 : want.inDig && want.index >= 0 ? ((want.index + 1) / (want.steps + 1)) : 0;
+  cur.t += (tGoal - cur.t) * k;
+  cur.glow += ((want.atRoot ? 1 : 0) - cur.glow) * k;
 
-  world.position.y = (cur.lift - 0.2 + (1 - Math.min(1, target.surface * 1.4)) * 0.9) * world.scale.y;
-  const len = DRILL_TOP - cur.depth;
-  drill.scale.y = Math.max(0.01, len);
-  drill.position.set(DRILL_X, DRILL_TOP - len / 2, DRILL_Z);
-  tip.position.set(DRILL_X, cur.depth - 0.11, DRILL_Z);
-  tipLight.position.set(DRILL_X, cur.depth, DRILL_Z + 0.45);
-  tipLight.intensity = target.dig > 0.02 ? 2.2 : 0;
-
-  layerMeshes.forEach((m, i) => {
-    const on = i === activeIdx ? 0.22 : i < activeIdx ? 0.04 : 0;
-    m.material.emissiveIntensity += (on - m.material.emissiveIntensity) * k;
-  });
-  const bottom = n ? layerTops[n - 1].bottom : -H;
-  roots.position.set(DRILL_X, bottom + 0.02, DRILL_Z);
-  rootMat.emissiveIntensity = 0.1 + cur.glow * 2.4;
-  rootLight.position.set(DRILL_X, bottom - 0.3, DRILL_Z + 0.9);
-  rootLight.intensity = cur.glow * 5;
-
-  const t = now / 1000;
-  if (!reduceMotion) {
-    beaconMat.emissiveIntensity = 1.2 + Math.sin(t * 5) * 0.8 * (1 - cur.glow);
-    beaconLight.intensity = 1.6 + Math.sin(t * 5) * 1.2 * (1 - cur.glow);
-    world.rotation.y = -0.28 + Math.sin(t * 0.18) * 0.06;
-    motes.rotation.y = t * 0.02;
+  /* spin freely on the hook; settle to face the path while digging */
+  if (want.inDig || reduceMotion) {
+    const target = Math.round(cur.spin / (Math.PI * 2)) * Math.PI * 2 + 0.35;
+    cur.spin += (target - cur.spin) * k;
   } else {
-    world.rotation.y = -0.28;
+    cur.spin += dt * 0.22;
   }
-  /* on phones the block sits behind the headline: keep it faint until the dig starts */
-  canvas.style.opacity = narrow ? String(0.16 + 0.84 * Math.min(1, target.surface * 1.6)) : "1";
+  group.rotation.y = cur.spin;
+
+  const drawn = Math.floor(PATH_SEGS * cur.t) * PATH_RADIAL * 6;
+  litGeo.setDrawRange(0, drawn);
+  bead.visible = want.inDig && cur.t > 0.005 && cur.t < 0.995;
+  bead.position.copy(path.getPointAt(Math.min(1, cur.t)));
+  beadLight.intensity = bead.visible ? 2.5 : 0;
+
+  const color = want.atRoot && !want.correct ? RED : GOLD;
+  coreMat.emissive.setHex(color);
+  coreLight.color.setHex(color);
+  litMat.color.setHex(!want.correct && cur.glow > 0.5 ? RED : 0xffa733);
+  coreHalo.material.color.setHex(color);
+  const pulse = reduceMotion ? 0 : Math.sin(now / 1000 * 2.2) * 0.25;
+  coreHalo.scale.setScalar(0.9 + cur.glow * 1.6 + pulse * 0.4);
+  coreMat.emissiveIntensity = 0.7 + pulse + cur.glow * 1.6;
+  coreLight.intensity = 1.4 + cur.glow * 7;
+
+  canvas.style.opacity = narrow && want.inDig ? "0.32" : "1";
   renderer.render(scene, camera);
 
-  const settling = Math.abs(goal - cur.depth) > 0.002 || Math.abs(liftGoal - cur.lift) > 0.002;
+  const settling = Math.abs(tGoal - cur.t) > 0.002 || Math.abs((want.atRoot ? 1 : 0) - cur.glow) > 0.01;
   const visible = !stage.classList.contains("is-off") && document.visibilityState === "visible";
   if (visible && (!reduceMotion || settling)) requestFrame();
 }
 document.addEventListener("visibilitychange", requestFrame);
 new MutationObserver(requestFrame).observe(stage, { attributes: true, attributeFilter: ["class"] });
-
-buildLayers([{ secs: 1 }, { secs: 1 }, { secs: 1 }, { secs: 1 }, { secs: 1 }]);
 layout();

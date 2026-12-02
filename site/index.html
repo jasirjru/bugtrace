@@ -3,94 +3,124 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CausaOps — digs to the root of an outage</title>
-  <meta name="description" content="When a website breaks, the alert shows the symptom, not the cause. CausaOps, a small AI that runs on a laptop, digs to the root and shows every step.">
-  <meta name="theme-color" content="#E8E1D3">
+  <title>CausaOps — finds why a website broke</title>
+  <meta name="description" content="When a website breaks, the alarm shows the symptom. CausaOps, a small AI running on one laptop, finds the cause and shows every step.">
+  <meta name="theme-color" content="#12100F">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317191E'/%3E%3Cpath d='M16 6v13' stroke='%23F3EEE6' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M16 19c-3 2-6 3-8 6M16 19c3 2 6 3 8 6M16 19v7' stroke='%23FF8A3D' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312100F'/%3E%3Cpath d='M16 5v12' stroke='%23E9A65A' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M16 17c-3 2-6 3-8 7M16 17c3 2 6 3 8 7M16 17v8' stroke='%23C9C4BC' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='26' r='2.4' fill='%23FFD38A'/%3E%3C/svg%3E">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="top">
     <a class="brand" href="#top" aria-label="CausaOps, back to top">
-      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.5"/><path class="r" d="M12 13.5c-2 1.6-4.4 2.4-6 5M12 13.5c2 1.6 4.4 2.4 6 5M12 13.5V21"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="trunk" d="M12 2.5v10"/><path class="roots" d="M12 12.5c-2.2 1.5-4.6 2.4-6.4 5.6M12 12.5c2.2 1.5 4.6 2.4 6.4 5.6M12 12.5v6.5"/><circle cx="12" cy="20.2" r="1.9"/></svg>
       CausaOps
     </a>
     <nav class="nav" aria-label="Sections">
-      <a href="#dig">The dig</a>
+      <a href="#dig">Watch it</a>
       <a href="#results">Results</a>
-      <a href="#cases">All cases</a>
-      <a href="#engineers">For engineers</a>
+      <a href="#cases">All 150</a>
+      <a href="#engineers">Engineers</a>
     </nav>
-    <a class="gh" href="https://github.com/jasirjru/causaops">Code</a>
+    <a class="code" href="https://github.com/jasirjru/causaops">Code</a>
   </header>
 
-  <div class="stage" aria-hidden="true">
-    <canvas id="scene"></canvas>
-  </div>
+  <div class="stage" aria-hidden="true"><canvas id="scene"></canvas></div>
 
   <main id="main">
-    <!-- Surface -->
-    <section class="surface" id="top" aria-labelledby="hook">
-      <div class="surface-copy">
-        <h1 id="hook">Every outage has a root. <span>CausaOps digs to it.</span></h1>
-        <p class="sub">When a website breaks, the alarm shows the symptom, not the cause. This small AI, running on one laptop, digs down until it finds the real cause, and shows every step.</p>
+    <!-- 1/6 the hook -->
+    <section class="slide hook" id="top" aria-labelledby="hook-title">
+      <span class="slide-n" aria-hidden="true">1/6</span>
+      <div class="hook-copy">
+        <h1 id="hook-title">
+          <span class="said">The alarm said:</span>
+          <span class="line">Payments keep restarting.</span>
+          <span class="said">CausaOps found why:</span>
+          <em class="line">The health check is timed too tightly.</em>
+        </h1>
         <div class="actions">
-          <a class="btn" href="#dig">Watch it dig</a>
-          <a class="btn btn-ghost" href="#cases">Dig any of 150 cases</a>
+          <a class="btn btn-gold" href="#dig">Watch it find the cause</a>
+          <a class="btn btn-line" href="#cases">Try any of 150</a>
         </div>
       </div>
-      <p class="alarm" id="alarm"><span class="beacon" aria-hidden="true"></span><span id="alarm-text">Alarm: the shop's payments keep restarting</span></p>
+      <figure class="slip hook-proof">
+        <p class="slip-k">6 checks · 25 seconds · one laptop, offline</p>
+        <blockquote class="slip-a">“Health check: gives up after 1 s, runs every 1 s. Restarted 3 times.”</blockquote>
+        <figcaption class="slip-m"><span class="mark ok">✓ right</span> matches the real cause</figcaption>
+      </figure>
     </section>
 
-    <!-- The dig -->
-    <section class="dig" id="dig" aria-label="One real investigation, step by step">
-      <div class="gauge" id="gauge" aria-hidden="true">
-        <span class="gauge-label">depth</span>
-        <span class="gauge-track"><span class="gauge-fill" id="gauge-fill"></span></span>
-        <span class="gauge-val" id="gauge-val">0 / 0</span>
-        <span class="gauge-time" id="gauge-time">0.0 s</span>
-      </div>
-      <ol class="layers" id="layers"></ol>
-      <div class="root" id="root" aria-live="polite"></div>
+    <!-- 2/6 the dig -->
+    <section class="slide dig" id="dig" aria-labelledby="dig-title">
+      <span class="slide-n" aria-hidden="true">2/6</span>
+      <header class="slide-head">
+        <h2 id="dig-title">Watch it <em>dig.</em></h2>
+        <p class="sub" id="dig-alarm">One real breakdown, step by step.</p>
+      </header>
+      <ol class="steps" id="steps"></ol>
+      <div class="found" id="found" aria-live="polite"></div>
+      <p class="counter" id="counter" aria-hidden="true"><span id="counter-step">0 / 0</span><span id="counter-time">0.0 s</span></p>
     </section>
 
-    <!-- Bedrock: results -->
-    <section class="bedrock" id="results" aria-labelledby="results-title">
-      <h2 id="results-title">Tested on 150 breakdowns it had never seen.</h2>
-      <ul class="facts" id="facts"></ul>
+    <!-- 3/6 the pattern -->
+    <section class="slide pattern" id="results" aria-labelledby="pattern-title">
+      <span class="slide-n" aria-hidden="true">3/6</span>
+      <header class="slide-head">
+        <h2 id="pattern-title">Not luck. <em>A pattern.</em></h2>
+        <p class="sub">Tested on 150 breakdowns it had never seen.</p>
+      </header>
+      <ul class="rows" id="pattern-rows"></ul>
+      <p class="foot" id="pattern-foot"></p>
     </section>
 
-    <!-- Core samples -->
-    <section class="cores" id="cases" aria-labelledby="cases-title">
-      <h2 id="cases-title">Dig any case.</h2>
-      <p class="cores-sub">Each sample is one real breakdown. Green: it found the root. Red: it didn't. Pick one and watch the dig.</p>
+    <!-- 4/6 the misses -->
+    <section class="slide misses" id="misses" aria-labelledby="miss-title">
+      <span class="slide-n" aria-hidden="true">4/6</span>
+      <header class="slide-head">
+        <h2 id="miss-title">It still misses. <em>Here is where.</em></h2>
+        <p class="sub" id="miss-sub"></p>
+      </header>
+      <div class="miss-grid" id="miss-grid"></div>
+    </section>
+
+    <!-- 5/6 every case -->
+    <section class="slide cases" id="cases" aria-labelledby="cases-title">
+      <span class="slide-n" aria-hidden="true">5/6</span>
+      <header class="slide-head">
+        <h2 id="cases-title">Pick any <em>breakdown.</em></h2>
+        <p class="sub">All 150 test cases. Tap one to watch that dig.</p>
+      </header>
       <div class="filters" role="group" aria-label="Show">
         <button type="button" class="chip is-on" data-filter="all">All</button>
-        <button type="button" class="chip" data-filter="correct">Found the root</button>
+        <button type="button" class="chip" data-filter="correct">Found it</button>
         <button type="button" class="chip" data-filter="wrong">Missed</button>
-        <button type="button" class="chip" data-filter="notsure">Said "not sure"</button>
+        <button type="button" class="chip" data-filter="notsure">Said “not sure”</button>
       </div>
       <p class="count" id="count" aria-live="polite"></p>
       <ul class="samples" id="samples"></ul>
     </section>
 
-    <!-- For engineers -->
-    <section class="engineers" id="engineers" aria-labelledby="eng-title">
-      <h2 id="eng-title">For engineers</h2>
+    <!-- 6/6 engineers -->
+    <section class="slide engineers" id="engineers" aria-labelledby="eng-title">
+      <span class="slide-n" aria-hidden="true">6/6</span>
+      <header class="slide-head">
+        <h2 id="eng-title">For <em>engineers.</em></h2>
+        <p class="sub">The method, the numbers with their intervals, and what failed.</p>
+      </header>
       <div class="panels" id="panels"></div>
     </section>
   </main>
 
-  <footer class="foot">
-    <p>Made by <a href="https://jasirjru-portfolio.vercel.app">jasirjru</a> · <a href="https://github.com/jasirjru/causaops">Code &amp; data</a> · Benchmark: <a href="https://github.com/LLM4Ops/Cloud-OpsBench">Cloud-OpsBench</a> (MIT)</p>
+  <footer class="foot-bar">
+    <p>Built by <a href="https://jasirjru-portfolio.vercel.app">jasirjru</a> · <a href="https://github.com/jasirjru/causaops">Code &amp; data</a> · Benchmark <a href="https://github.com/LLM4Ops/Cloud-OpsBench">Cloud-OpsBench</a> (MIT)</p>
   </footer>
 
-  <script src="app.js" defer></script>
-  <script type="module" src="scene.js"></script>
+  <script src="app.js?v=8" defer></script>
+  <script type="module" src="scene.js?v=8"></script>
 </body>
 </html>

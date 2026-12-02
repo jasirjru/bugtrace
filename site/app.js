@@ -1,5 +1,5 @@
-/* CausaOps site: story, results, core samples and engineer panels.
-   Data: site/data/*.json, exported from runs/ by scripts/export_site_data.py. The 3D cross-section
+/* CausaOps site: six slides (hook, dig, pattern, misses, cases, engineers).
+   Data: site/data/*.json, exported from runs/ by scripts/export_site_data.py. The 3D root
    lives in scene.js and listens for the "causaops:*" events dispatched here. */
 (() => {
   "use strict";
@@ -60,42 +60,34 @@
   const target = (args) => (args && (args.service_name || args.app_name || args.name || args.resource_type)) || "";
 
   /* ---------- the dig ---------- */
-  const state = { data: null, caseData: null, layerEls: [], active: -1 };
+  const state = { data: null, caseData: null, stepEls: [], active: -1 };
+  const toolSteps = (c) => (c?.steps || []).filter((s) => s.tool && s.tool !== "Submit");
 
-  function layerNode(step, idx, total, story, elapsed) {
+  function stepNode(step, idx, total, story, elapsed) {
     const [title, found] = story || [ACTION[step.tool] || step.tool, keyLine(step.error || step.obs)];
     const slip = Boolean(step.error) || /not found/i.test(step.obs || "");
-    const raw = el("details", { class: "raw" },
-      el("summary", { text: "Show what it actually saw" }),
-      el("pre", {}, el("span", { class: "call", text: `${step.tool} ${JSON.stringify(step.args || {})}` }), step.error || step.obs || ""));
     const tgt = target(step.args);
-    return el("li", { class: `layer${slip ? " is-slip" : ""}`, "data-i": idx },
-      el("div", { class: "layer-card" },
-        el("p", { class: "layer-depth" }, el("span", { text: `layer ${idx + 1} of ${total}` }), el("span", { text: `${elapsed.toFixed(1)} s in` })),
+    return el("li", { class: `step${slip ? " is-slip" : ""}`, "data-i": idx },
+      el("article", { class: "slip" },
+        el("p", { class: "slip-k", text: `step ${idx + 1} of ${total} · ${elapsed.toFixed(1)} s in` }),
         el("h3", { text: title }),
-        el("p", { class: "found" }, story ? rich(found) : [tgt ? el("b", { text: `${tgt}: ` }) : null, found]),
-        raw));
+        el("p", { class: "what" }, story ? rich(found) : [tgt ? el("b", { text: `${tgt}: ` }) : null, found]),
+        el("details", { class: "raw" },
+          el("summary", { text: "See what it actually saw" }),
+          el("pre", {}, el("span", { class: "call", text: `${step.tool} ${JSON.stringify(step.args || {})}` }), step.error || step.obs || ""))));
   }
 
-  function rootNode(c, story) {
-    const ok = c.correct;
+  function foundNode(c, story) {
     const said = story ? story.root : c.pred ? `${human(c.pred.fault_object)}: ${human(c.pred.root_cause)}` : "It ran out of steps without an answer.";
-    const icon = ok
-      ? el("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, svgEl("path", { d: "M5 12.5l4.5 4.5L19 7" }))
-      : el("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, svgEl("path", { d: "M6 6l12 12M18 6L6 18" }));
-    const sure = c.confidence === "confident" ? "It marked this answer “confident”." : "It marked this answer “not sure”.";
-    return el("div", { class: "root-card" },
-      el("span", { class: "tag", text: "the root it found" }),
+    const sure = c.confidence === "confident";
+    return el("article", { class: "slip" },
+      el("span", { class: "said", text: "Its answer:" }),
       el("h3", { text: said }),
-      el("span", { class: `verdict ${ok ? "ok" : "bad"}` }, icon, ok ? "Matches the real cause" : "Not the real cause"),
-      el("p", { class: "truth", text: `real answer: ${c.truth.fault_object} · ${c.truth.root_cause}` }),
-      el("p", { class: "sure", text: sure }),
-      el("button", { type: "button", class: "again", text: "Dig another case ↓" }));
-  }
-  function svgEl(tag, attrs) {
-    const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
-    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-    return n;
+      el("div", { class: "slip-m" },
+        el("span", { class: `mark ${c.correct ? "ok" : "bad"}`, text: c.correct ? "✓ right" : "✗ wrong" }),
+        el("span", { class: `mark ${sure ? "ok" : "unsure"}`, text: sure ? "said: sure" : "said: not sure" })),
+      el("p", { class: "truth", text: `real cause: ${c.truth.fault_object} · ${c.truth.root_cause}` }),
+      el("button", { type: "button", class: "again", text: "Pick another breakdown ↓" }));
   }
 
   async function loadCase(id) {
@@ -105,97 +97,125 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       c = await res.json();
     } catch (err) {
-      $("#layers").replaceChildren(el("li", { class: "layer" }, el("div", { class: "layer-card" }, `Could not load case ${id} (${err.message}).`)));
+      $("#steps").replaceChildren(el("li", { class: "step" }, el("article", { class: "slip" }, `Could not load case ${id} (${err.message}).`)));
       return;
     }
     state.caseData = c;
     const story = id === state.data.featured ? FEATURED_STORY : null;
-    const tools = c.steps.filter((s) => s.tool && s.tool !== "Submit");
+    const tools = toolSteps(c);
     let t = 0;
-    const nodes = tools.map((s, i) => { t += s.secs || 0; return layerNode(s, i, tools.length, story?.steps[s.i], t); });
-    $("#layers").replaceChildren(...nodes);
-    $("#root").replaceChildren(rootNode(c, story));
-    $("#root .again").addEventListener("click", () => $("#cases").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }));
-    $("#alarm-text").textContent = story ? story.alarm : `Alarm: ${String(c.question || "").match(/'([^']+)'/)?.[1] || "something is wrong"}`;
-    state.layerEls = nodes;
-    state.active = -1;
-    observeLayers();
-    emit("case", { layers: tools.map((s) => ({ secs: s.secs || 1, slip: /not found/i.test(s.obs || "") || Boolean(s.error) })), correct: c.correct });
+    const nodes = tools.map((s, i) => { t += s.secs || 0; return stepNode(s, i, tools.length, story?.steps[s.i], t); });
+    $("#steps").replaceChildren(...nodes);
+    $("#found").replaceChildren(foundNode(c, story));
+    $("#found .again").addEventListener("click", () => $("#cases").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }));
+    const alarm = story ? story.alarm : `Alarm: ${String(c.question || "").match(/'([^']+)'/)?.[1] || "something is wrong"}`;
+    $("#dig-alarm").textContent = `${alarm}. ${tools.length} steps, ${Math.round(t)} seconds.`;
+    state.stepEls = nodes;
+    observeSteps();
+    emit("case", { steps: tools.length, correct: c.correct });
     document.querySelectorAll(".sample").forEach((b) => b.setAttribute("aria-current", b.dataset.id === id ? "true" : "false"));
     setActive(-1);
   }
 
-  let layerObserver;
-  function observeLayers() {
-    layerObserver?.disconnect();
-    layerObserver = new IntersectionObserver((entries) => {
+  let stepObserver;
+  function observeSteps() {
+    stepObserver?.disconnect();
+    stepObserver = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) setActive(Number(e.target.dataset.i));
-    }, { rootMargin: "-48% 0px -48% 0px" });
-    state.layerEls.forEach((n) => layerObserver.observe(n));
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    state.stepEls.forEach((n) => stepObserver.observe(n));
   }
   function setActive(i) {
     state.active = i;
-    const total = state.layerEls.length;
-    state.layerEls.forEach((n, k) => n.classList.toggle("is-active", k === i));
+    const total = state.stepEls.length;
+    state.stepEls.forEach((n, k) => { n.classList.toggle("is-active", k === i); n.classList.toggle("is-past", k < i); });
     const shown = Math.max(0, i + 1);
-    const secs = (state.caseData?.steps || []).filter((s) => s.tool && s.tool !== "Submit").slice(0, shown).reduce((a, s) => a + (s.secs || 0), 0);
-    $("#gauge-val").textContent = `${shown} / ${total}`;
-    $("#gauge-time").textContent = `${secs.toFixed(1)} s`;
-    const frac = total ? shown / total : 0;
-    const fill = $("#gauge-fill");
-    fill.style.setProperty("--frac", String(frac));
-    emit("layer", { index: i });
+    const secs = toolSteps(state.caseData).slice(0, shown).reduce((a, s) => a + (s.secs || 0), 0);
+    $("#counter-step").textContent = `step ${shown} / ${total}`;
+    $("#counter-time").textContent = `${secs.toFixed(1)} s`;
+    emit("step", { index: i, total });
   }
 
-  /* ---------- scroll: header, gauge, stage ---------- */
+  /* ---------- scroll: header, counter, stage ---------- */
   function initScroll() {
-    const top = $(".top"), gauge = $("#gauge"), dig = $("#dig"), surface = $(".surface"), stage = $(".stage");
+    const top = $(".top"), counter = $("#counter"), dig = $("#dig"), hook = $(".hook"), stage = $(".stage"), found = $("#found");
     let ticking = false;
     const update = () => {
       ticking = false;
       const vh = window.innerHeight;
-      const y = window.scrollY;
-      top.classList.toggle("is-under", y > surface.offsetHeight * 0.75);
+      top.classList.toggle("is-under", window.scrollY > 40);
       const r = dig.getBoundingClientRect();
-      const progress = Math.min(1.2, Math.max(0, (vh * 0.5 - r.top) / Math.max(1, r.height)));
-      gauge.classList.toggle("is-on", r.top < vh * 0.5 && r.bottom > vh * 0.5);
-      stage.classList.toggle("is-off", r.bottom < vh * 0.6);
-      emit("progress", { surface: Math.min(1, y / Math.max(1, surface.offsetHeight)), dig: progress });
+      const f = found.getBoundingClientRect();
+      counter.classList.toggle("is-on", r.top < vh * 0.4 && f.top > vh * 0.55);
+      stage.classList.toggle("is-off", r.bottom < vh * 0.55);
+      const hookProgress = Math.min(1, Math.max(0, window.scrollY / Math.max(1, hook.offsetHeight)));
+      emit("progress", { hook: hookProgress, inDig: r.top < vh * 0.6, atRoot: f.top < vh * 0.7 });
     };
     window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     window.addEventListener("resize", update);
     update();
   }
 
-  /* ---------- results ---------- */
+  /* ---------- 3/6 pattern ---------- */
   const run = (d, id) => d.progression.find((p) => p.run === id);
-  function renderFacts(d) {
+  function renderPattern(d) {
     const after = run(d, "T150-F2"), before = run(d, "T150-R3");
     const g = d.final_paired.gate2;
-    const ab = d.abstention;
-    const risky = Object.entries(ab.by_risk_score || {}).filter(([k]) => Number(k) >= 1);
-    const wrongWhenUnsure = risky.reduce((a, [, v]) => a + v.wrong, 0);
-    const allUnsure = risky.reduce((a, [, v]) => a + v.wrong + v.right, 0);
-    const sure = (ab.by_risk_score || {})["0"] || { right: 0, wrong: 0 };
-    const sureTotal = sure.right + sure.wrong;
+    const byRisk = d.abstention.by_risk_score || {};
+    const sure = byRisk["0"] || { right: 0, wrong: 0 };
+    const sureN = sure.right + sure.wrong;
+    const unsure = Object.entries(byRisk).filter(([k]) => Number(k) >= 1)
+      .reduce((a, [, v]) => ({ right: a.right + v.right, wrong: a.wrong + v.wrong }), { right: 0, wrong: 0 });
+    const unsureN = unsure.right + unsure.wrong;
     const src = (path, label) => el("a", { href: REPO + path, text: label });
-    const facts = [
-      [pct0(after.jra), "",
-        `of breakdowns it had never seen were diagnosed exactly right: the right part and the right cause. Up from ${pct0(before.jra)} before the engineering work.`,
-        [`95% CI ${f3(after.jra_ci[0])}–${f3(after.jra_ci[1])} · +${g.only_cand - g.only_base} cases, p = ${g.mcnemar_p.toFixed(3)} · `, src("runs/compare_T150-R3_vs_T150-F2.json", "source")]],
-      [pct0(sure.right / Math.max(1, sureTotal)), "ok",
-        `right when it says it's sure (${sure.right} of ${sureTotal}). When it isn't sure, it says so: those answers were wrong ${wrongWhenUnsure} times out of ${allUnsure}.`,
-        ["confidence score frozen before the test · ", src("runs/abstention_offline.json", "source")]],
-      [`${(after.vram_mb / 1024).toFixed(1)} GB`, "",
-        "of graphics memory. It runs free and offline on one laptop, so private logs never leave the machine.",
-        [`about ${after.p50_s} s per investigation · `, src("runs/T150-F2/eval_summary.json", "source")]],
+    const rows = [
+      ["finds the exact broken part and the cause", `up from ${pct0(before.jra)} before the fixes`, pct0(after.jra), ""],
+      ["when it says “I'm sure”", `right ${sure.right} times out of ${sureN}`, pct0(sure.right / Math.max(1, sureN)), ""],
+      ["when it says “not sure”", `wrong ${unsure.wrong} times out of ${unsureN}, so the warning is honest`, `${unsure.wrong}/${unsureN}`, "pen"],
+      ["runs on one laptop, free and offline", `about ${Math.round(after.p50_s)} s per breakdown, nothing leaves the machine`, `${(after.vram_mb / 1024).toFixed(1)} GB`, "pen"],
     ];
-    $("#facts").replaceChildren(...facts.map(([num, cls, text, small]) => el("li", { class: "fact" },
-      el("span", { class: `fact-num ${cls}`, text: num }),
-      el("p", { class: "fact-text" }, text, el("small", {}, small)))));
+    $("#pattern-rows").replaceChildren(...rows.map(([k, a, num, cls]) => el("li", { class: "slip row" },
+      el("div", {}, el("p", { class: "slip-k", text: k }), el("p", { class: "slip-a", text: a })),
+      el("span", { class: `grade ${cls}`, text: num }))));
+    $("#pattern-foot").replaceChildren(
+      `Cloud-OpsBench, 150 held-out cases, used once. 47% has a 95% interval of ${pct0(after.jra_ci[0])} to ${pct0(after.jra_ci[1])}; the gain is +${g.only_cand - g.only_base} cases (p = ${g.mcnemar_p.toFixed(2)}, not yet conclusive). `,
+      src("docs/RESULTS.md", "All results"), " · ", src("runs/abstention_offline.json", "confidence data"));
   }
 
-  /* ---------- core samples ---------- */
+  /* ---------- 4/6 misses ---------- */
+  function renderMisses(d) {
+    const missed = d.cases.filter((c) => !c.correct);
+    const sureWrong = missed.filter((c) => c.confidence === "confident").length;
+    const admission = d.final_paired.by_category?.admission;
+    const flaggedWrong = missed.length - sureWrong;
+    $("#miss-sub").textContent = `It got ${missed.length} of 150 wrong. Three real misses, picked by a fixed rule: the first of each kind.`;
+    const withPred = missed.filter((c) => c.pred);
+    const adm = withPred.find((c) => c.category === "admission");
+    const confidentMiss = withPred.find((c) => c.category !== "admission" && c.confidence === "confident");
+    const flagged = withPred.find((c) => c.category !== "admission" && c.confidence !== "confident");
+    const card = (c, k, note) => {
+      const b = el("button", { type: "button", class: "again", text: "Watch this dig ↑" });
+      b.addEventListener("click", () => openCase(c.id));
+      return el("article", { class: "slip" },
+        el("p", { class: "slip-k", text: k }),
+        el("div", { class: "vs" },
+          el("p", {}, el("span", { text: "it said" }), el("s", { text: `${human(c.pred.fault_object)}: ${human(c.pred.root_cause)}` })),
+          el("p", {}, el("span", { text: "really" }), el("b", { text: `${human(c.truth.fault_object)}: ${human(c.truth.root_cause)}` }))),
+        el("p", { class: "slip-m", text: note }), b);
+    };
+    $("#miss-grid").replaceChildren(
+      adm ? card(adm, "its blind spot: permissions", `Quota and permission faults: ${admission?.cand ?? 0} of ${admission?.n ?? 13} solved. It never checks quotas.`) : "",
+      confidentMiss ? card(confidentMiss, "sure, and wrong", `It said it was sure. This happened ${sureWrong} times in 150.`) : "",
+      flagged ? card(flagged, "wrong, but it warned you", `It said “not sure”. ${flaggedWrong} of its misses came with that warning.`) : "");
+  }
+
+  /* ---------- 5/6 cases ---------- */
+  const CATEGORY_SHORT = { admission: "permissions", infrastructure: "infra" };
+  async function openCase(id) {
+    history.replaceState(null, "", `#case=${id}`);
+    await loadCase(id);
+    $("#dig").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }
   function initSamples(d) {
     const list = $("#samples");
     let filter = "all";
@@ -204,21 +224,16 @@
     const render = () => {
       const shown = d.cases.filter(pass);
       list.replaceChildren(...shown.map((c) => {
-        const steps = Math.max(1, c.steps || 6);
+        const sure = c.confidence === "confident";
         const btn = el("button", {
-          type: "button", class: "sample", "data-id": c.id,
-          "aria-label": `${c.correct ? "Found the root" : "Missed"}, ${c.confidence === "confident" ? "confident" : "not sure"}: ${c.category} fault, case ${c.id}`,
+          type: "button", class: `sample ${c.correct ? "ok" : "bad"}${sure ? "" : " unsure"}`, "data-id": c.id,
+          "aria-label": `${c.correct ? "Found it" : "Missed"}, ${sure ? "said sure" : "said not sure"}: ${c.category} fault, ${c.steps} steps`,
           "aria-current": state.caseData?.id === c.id ? "true" : "false",
-          style: `--h:${2.6 + steps * 0.32}rem;--band:${0.5}rem;--cap:${c.correct ? "var(--ok)" : "var(--bad)"};--tip:${c.confidence === "confident" ? "transparent" : "var(--warn)"}`,
-        });
-        btn.addEventListener("click", async () => {
-          history.replaceState(null, "", `#case=${c.id}`);
-          await loadCase(c.id);
-          $("#dig").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-        });
+        }, el("span", { class: "s-mark", text: c.correct ? "✓" : "✗" }), el("span", { class: "s-cat", text: `${CATEGORY_SHORT[c.category] || c.category} · ${c.steps} steps` }));
+        btn.addEventListener("click", () => openCase(c.id));
         return el("li", {}, btn);
       }));
-      $("#count").textContent = `${shown.length} cases · ${shown.filter((c) => c.correct).length} found the root`;
+      $("#count").textContent = `${shown.length} cases · ${shown.filter((c) => c.correct).length} found`;
     };
     document.querySelectorAll(".chip").forEach((chip) => chip.addEventListener("click", () => {
       filter = chip.dataset.filter;
@@ -227,13 +242,17 @@
     }));
     render();
     list.after(el("p", { class: "legend" },
-      el("span", {}, el("i", { style: "background:var(--ok)" }), "found the root"),
-      el("span", {}, el("i", { style: "background:var(--bad)" }), "missed"),
-      el("span", {}, el("i", { style: "background:var(--warn)" }), "said “not sure”"),
-      el("span", { text: "taller sample = more steps" })));
+      el("span", {}, el("b", { class: "g", text: "✓" }), " found the cause"),
+      el("span", {}, el("b", { class: "r", text: "✗" }), " missed"),
+      el("span", { text: "striped card = it said “not sure”" })));
   }
 
   /* ---------- engineer panels ---------- */
+  function svgEl(tag, attrs) {
+    const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    return n;
+  }
   function panel(title, ...body) {
     return el("details", { class: "panel" }, el("summary", { text: title }), el("div", { class: "panel-body" }, body));
   }
@@ -303,11 +322,12 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       d = await res.json();
     } catch (err) {
-      $("#facts").replaceChildren(el("li", { class: "fact" }, `Results could not load (${err.message}). They are in docs/RESULTS.md on GitHub.`));
+      $("#pattern-rows").replaceChildren(el("li", { class: "slip" }, `Results could not load (${err.message}). They are in docs/RESULTS.md on GitHub.`));
       return;
     }
     state.data = d;
-    renderFacts(d);
+    renderPattern(d);
+    renderMisses(d);
     initSamples(d);
     renderPanels(d);
     const fromHash = new URLSearchParams(location.hash.slice(1)).get("case");
