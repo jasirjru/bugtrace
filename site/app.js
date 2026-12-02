@@ -176,13 +176,15 @@
     const risky = Object.entries(ab.by_risk_score || {}).filter(([k]) => Number(k) >= 1);
     const wrongWhenUnsure = risky.reduce((a, [, v]) => a + v.wrong, 0);
     const allUnsure = risky.reduce((a, [, v]) => a + v.wrong + v.right, 0);
+    const sure = (ab.by_risk_score || {})["0"] || { right: 0, wrong: 0 };
+    const sureTotal = sure.right + sure.wrong;
     const src = (path, label) => el("a", { href: REPO + path, text: label });
     const facts = [
       [pct0(after.jra), "",
         `of breakdowns it had never seen were diagnosed exactly right: the right part and the right cause. Up from ${pct0(before.jra)} before the engineering work.`,
         [`95% CI ${f3(after.jra_ci[0])}–${f3(after.jra_ci[1])} · +${g.only_cand - g.only_base} cases, p = ${g.mcnemar_p.toFixed(3)} · `, src("runs/compare_T150-R3_vs_T150-F2.json", "source")]],
-      [pct0(ab.selective_accuracy["60%"].accuracy), "ok",
-        `right when it says it's sure. When it isn't sure, it says so: those answers were wrong ${wrongWhenUnsure} times out of ${allUnsure}.`,
+      [pct0(sure.right / Math.max(1, sureTotal)), "ok",
+        `right when it says it's sure (${sure.right} of ${sureTotal}). When it isn't sure, it says so: those answers were wrong ${wrongWhenUnsure} times out of ${allUnsure}.`,
         ["confidence score frozen before the test · ", src("runs/abstention_offline.json", "source")]],
       [`${(after.vram_mb / 1024).toFixed(1)} GB`, "",
         "of graphics memory. It runs free and offline on one laptop, so private logs never leave the machine.",
