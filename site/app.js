@@ -1,10 +1,10 @@
-/* CausaOps site: hero ring map, how it works, one real case step by step, results, honest misses,
+/* BugTrace site: hero ring map, how it works, one real case step by step, results, honest misses,
    all 150 cases, engineer panels. Data: site/data/*.json, exported from runs/ by
    scripts/export_site_data.py. The ring map is drawn by orbit.js (window.CausaOrbit). */
 (() => {
   "use strict";
 
-  const REPO = "https://github.com/jasirjru/causaops/blob/main/";
+  const REPO = "https://github.com/jasirjru/bugtrace/blob/main/";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s) => document.querySelector(s);
   const el = (tag, attrs = {}, ...kids) => {

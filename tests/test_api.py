@@ -223,5 +223,5 @@ def test_viewer_page_is_served(client):
 
     assert resp.status_code == 200
     assert resp.headers["content-type"].startswith("text/html")
-    assert "CausaOps" in resp.text
+    assert "BugTrace" in resp.text
     assert 'name="viewport"' in resp.text

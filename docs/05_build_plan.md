@@ -1,4 +1,4 @@
-# CausaOps — build plan to S-tier (7 weeks, gated)
+# BugTrace — build plan to S-tier (7 weeks, gated)
 
 **Written:** 27 Nov 2026. It builds on the measured spike results (`docs/03_design.md`) and the failure taxonomy (`docs/04_error_analysis.md`).
 **Rule of the plan:** every phase ends at a gate. If a gate fails, apply its stated redirect; the next phase doesn't start. That's what separates this from the projects that were planned to death.

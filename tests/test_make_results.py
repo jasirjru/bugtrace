@@ -173,7 +173,7 @@ def test_reference_section_adds_our_scored_runs_per_system(project: Path):
     text = "\n".join(make_results.reference_section(project))
     # Assert
     assert "| Big-Model | 0.66 | 0.44 | 0.81 | 0.61 | 0.31 | 0.12 |" in text
-    assert ("| **CausaOps A7-B1** (ours, Gemma 4 E4B Q4_0, custom split) "
+    assert ("| **BugTrace A7-B1** (ours, Gemma 4 E4B Q4_0, custom split) "
             "| 0.38 | 0.25 | 0.50 | 0.40 | 0.20 | 0.10 |") in text
     assert "exclude code-defect cases" in text
 
@@ -208,7 +208,7 @@ def test_main_writes_results_and_keeps_the_rest_of_the_readme(project: Path):
     results = (project / "docs" / "RESULTS.md").read_text(encoding="utf-8")
     readme = (project / "README.md").read_text(encoding="utf-8")
     assert code == 0
-    assert results.startswith("# CausaOps results") and "## (e) Published reference" in results
+    assert results.startswith("# BugTrace results") and "## (e) Published reference" in results
     assert "old" not in readme and "## API\nkept" in readme
     assert "**Final exam (test150, run once): pending.**" in readme
     assert "answering only the 4 of 6 cases" in readme

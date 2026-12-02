@@ -1,10 +1,10 @@
-# CausaOps
+# BugTrace
 
 **A 4-billion-parameter model on an 8 GB laptop GPU can find the root cause of a real share of Kubernetes faults, and most of what we learned came from measuring that honestly rather than from clever prompting.**
 
-CausaOps is a local AI agent for Kubernetes incident root-cause analysis. It runs Gemma 4 E4B (4-bit, through llama.cpp) on a laptop, investigates each incident with read-only tools (list resources, read logs, check connectivity and so on), then names the faulty object and the root cause. It is scored on the public [Cloud-OpsBench](https://github.com/LLM4Ops/Cloud-OpsBench) benchmark with a protocol that was written down before the runs (`docs/02_eval_protocol.md`).
+BugTrace is a local AI agent for Kubernetes incident root-cause analysis. It runs Gemma 4 E4B (4-bit, through llama.cpp) on a laptop, investigates each incident with read-only tools (list resources, read logs, check connectivity and so on), then names the faulty object and the root cause. It is scored on the public [Cloud-OpsBench](https://github.com/LLM4Ops/Cloud-OpsBench) benchmark with a protocol that was written down before the runs (`docs/02_eval_protocol.md`).
 
-**See it work:** [jasirjru.github.io/causaops](https://jasirjru.github.io/causaops/) walks through one real investigation step by step, shows the results and the misses, and lets you open any of the 150 test cases.
+**See it work:** [jasirjru.github.io/bugtrace](https://jasirjru.github.io/bugtrace/) walks through one real investigation step by step, shows the results and the misses, and lets you open any of the 150 test cases.
 
 ## Results
 

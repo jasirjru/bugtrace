@@ -1,4 +1,4 @@
-# CausaOps — one-page design (post-spike)
+# BugTrace — one-page design (post-spike)
 
 **Date:** 27 Nov 2026 · **Status:** gate verdict **PROCEED, confirmed.** The harness sanity check R5C (Qwen3-8B + grammar) scored JRA 0.14 (95% CI 0.06–0.24), inside the pre-registered 0.05–0.35 range and consistent with the published 0.19/0.22 · **Evidence:** `runs/gate_report.json`, `docs/04_error_analysis.md`
 

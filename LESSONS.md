@@ -1,6 +1,6 @@
 # Lessons: what failed and why
 
-Short write-ups of the things that went wrong while building CausaOps, what caused them, and what changed as a result. Each one points to the doc or file with the evidence. Results tables live in [`docs/RESULTS.md`](docs/RESULTS.md).
+Short write-ups of the things that went wrong while building BugTrace, what caused them, and what changed as a result. Each one points to the doc or file with the evidence. Results tables live in [`docs/RESULTS.md`](docs/RESULTS.md).
 
 Tags: **[Certain]** means measured, with a file to check. **[Likely]** means a strong inference that was not tested directly.
 

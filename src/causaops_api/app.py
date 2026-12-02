@@ -1,4 +1,4 @@
-"""FastAPI app: browse saved CausaOps runs and traces, plus the trace viewer page.
+"""FastAPI app: browse saved BugTrace runs and traces, plus the trace viewer page.
 
 Run locally (from the repo root):
     uvicorn --app-dir src causaops_api.app:app --port 8000
@@ -112,8 +112,8 @@ def create_app(runs_dir: Path | None = None, bench_dir: Path | None = None) -> F
     scorer = ConfidenceScorer((bench_dir or default_bench_dir()).resolve())
     store = RunStore((runs_dir or default_runs_dir()).resolve(), scorer)
     app = FastAPI(
-        title="CausaOps",
-        description="Read-only browser for CausaOps root-cause-analysis runs.",
+        title="BugTrace",
+        description="Read-only browser for BugTrace root-cause-analysis runs.",
         version="0.1.0",
     )
 

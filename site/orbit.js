@@ -1,4 +1,4 @@
-/* CausaOps ring map: the shop's real services on rings around the front door. As the investigation is read,
+/* BugTrace ring map: the shop's real services on rings around the front door. As the investigation is read,
    a sand path grows to each service the AI actually inspected; at the end the true cause is marked
    (and a wrong guess is marked in red). Plain SVG, no libraries. Exposes window.CausaOrbit. */
 (() => {

@@ -5,13 +5,13 @@ primary_target: "site/index.html"
 related_targets: []
 ---
 
-Scope: public project site for CausaOps (site/index.html). Visitor mode: persuade. Audience: everyone (recruiters, non-technical visitors), with AI/ML engineers getting depth one click away. Success: a first-time visitor can say what CausaOps does within 5 seconds.
+Scope: public project site for BugTrace (site/index.html). Visitor mode: persuade. Audience: everyone (recruiters, non-technical visitors), with AI/ML engineers getting depth one click away. Success: a first-time visitor can say what BugTrace does within 5 seconds.
 
 ## Direction contract
 
 Seed: 846fe778 (direction roll, assigned candidate 7 "Dig to the root"; owner delegated: "go for the best way"). Replaces the earlier evidence-ledger contract (seed cba2d7c8).
 
-THESIS: Every outage has a root, buried under symptoms. CausaOps digs to it, layer by layer, and shows each layer.
+THESIS: Every outage has a root, buried under symptoms. BugTrace digs to it, layer by layer, and shows each layer.
 
 FIRST VIEWPORT: Surface daylight band. A 3D cut-away block of ground with a tiny shop on top and a red alert beacon; a one-line hook plus one plain sub-line; the primary action "Watch it dig" and a secondary "Dig any case". The strata are visible below the surface, unexplored.
 
