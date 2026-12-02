@@ -3,124 +3,143 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CausaOps — finds why a website broke</title>
-  <meta name="description" content="When a website breaks, the alarm shows the symptom. CausaOps, a small AI running on one laptop, finds the cause and shows every step.">
-  <meta name="theme-color" content="#12100F">
+  <title>CausaOps — finds why your website broke</title>
+  <meta name="description" content="When a website breaks, the alarm shows the symptom. CausaOps, a small AI that runs on one laptop, checks the system step by step, names the real cause and shows its work.">
+  <meta name="theme-color" content="#0E241A">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312100F'/%3E%3Cpath d='M16 5v12' stroke='%23E9A65A' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M16 17c-3 2-6 3-8 7M16 17c3 2 6 3 8 7M16 17v8' stroke='%23C9C4BC' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='26' r='2.4' fill='%23FFD38A'/%3E%3C/svg%3E">
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E241A'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23D9C3A0' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='none' stroke='%23D9C3A0' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='6' r='2.2' fill='%23D9C3A0'/%3E%3C/svg%3E">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="top">
-    <a class="brand" href="#top" aria-label="CausaOps, back to top">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="trunk" d="M12 2.5v10"/><path class="roots" d="M12 12.5c-2.2 1.5-4.6 2.4-6.4 5.6M12 12.5c2.2 1.5 4.6 2.4 6.4 5.6M12 12.5v6.5"/><circle cx="12" cy="20.2" r="1.9"/></svg>
-      CausaOps
-    </a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#dig">Watch it</a>
-      <a href="#results">Results</a>
-      <a href="#cases">All 150</a>
-      <a href="#engineers">Engineers</a>
-    </nav>
-    <a class="code" href="https://github.com/jasirjru/causaops">Code</a>
+    <div class="wrap top-in">
+      <a class="brand" href="#top" aria-label="CausaOps, back to top">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle class="b-dot" cx="12" cy="3" r="1.6"/></svg>
+        CausaOps
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#how">How it works</a>
+        <a href="#watch">Watch it</a>
+        <a href="#results">Results</a>
+        <a href="#cases">All 150 cases</a>
+        <a href="#engineers">For engineers</a>
+      </nav>
+      <a class="pill pill-sand" href="https://github.com/jasirjru/causaops">View code</a>
+    </div>
   </header>
 
-  <div class="stage" aria-hidden="true"><canvas id="scene"></canvas></div>
-
   <main id="main">
-    <!-- 1/6 the hook -->
-    <section class="slide hook" id="top" aria-labelledby="hook-title">
-      <span class="slide-n" aria-hidden="true">1/6</span>
-      <div class="hook-copy">
-        <h1 id="hook-title">
-          <span class="said">The alarm said:</span>
-          <span class="line">Payments keep restarting.</span>
-          <span class="said">CausaOps found why:</span>
-          <em class="line">The health check is timed too tightly.</em>
-        </h1>
+    <!-- hero -->
+    <section class="wrap hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Finds why your <span>website broke.</span></h1>
+        <p class="lede">When something breaks, the alarm shows the symptom. This small AI checks the system step by step, names the real cause, and shows its work.</p>
         <div class="actions">
-          <a class="btn btn-gold" href="#dig">Watch it find the cause</a>
-          <a class="btn btn-line" href="#cases">Try any of 150</a>
+          <a class="pill pill-sand" href="#watch">Watch a real case <span aria-hidden="true">→</span></a>
+          <a class="pill pill-line" href="#cases">See all 150 results</a>
         </div>
+        <p class="note"><b>FREE · OFFLINE</b> Runs on one laptop. Nothing leaves the machine.</p>
       </div>
-      <figure class="slip hook-proof">
-        <p class="slip-k">6 checks · 25 seconds · one laptop, offline</p>
-        <blockquote class="slip-a">“Health check: gives up after 1 s, runs every 1 s. Restarted 3 times.”</blockquote>
-        <figcaption class="slip-m"><span class="mark ok">✓ right</span> matches the real cause</figcaption>
+      <figure class="orbit hero-orbit" id="hero-orbit">
+        <figcaption class="sr">The shop's services on rings. The path the AI took leads to payments, the real cause.</figcaption>
       </figure>
     </section>
 
-    <!-- 2/6 the dig -->
-    <section class="slide dig" id="dig" aria-labelledby="dig-title">
-      <span class="slide-n" aria-hidden="true">2/6</span>
-      <header class="slide-head">
-        <h2 id="dig-title">Watch it <em>dig.</em></h2>
-        <p class="sub" id="dig-alarm">One real breakdown, step by step.</p>
-      </header>
-      <ol class="steps" id="steps"></ol>
-      <div class="found" id="found" aria-live="polite"></div>
-      <p class="counter" id="counter" aria-hidden="true"><span id="counter-step">0 / 0</span><span id="counter-time">0.0 s</span></p>
+    <!-- how it works -->
+    <section class="wrap" id="how" aria-labelledby="how-title">
+      <h2 class="sr" id="how-title">How it works</h2>
+      <div class="card features">
+        <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></div><h3>Reads the alarm</h3><p>Starts from what broke: “payments keep restarting”.</p></div>
+        <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></div><h3>Checks each part</h3><p>Reads logs and settings, one step at a time.</p></div>
+        <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Names the cause</h3><p>“The health check is timed too tightly.”</p></div>
+        <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Says when unsure</h3><p>Flags the answers it doubts, so you know.</p></div>
+      </div>
+      <div class="card proof">
+        <div><h2 class="proof-title">Tested on 150 breakdowns it had never seen.</h2><p>Every number comes from a recorded run you can open.</p></div>
+        <div class="stats" id="stats"></div>
+      </div>
     </section>
 
-    <!-- 3/6 the pattern -->
-    <section class="slide pattern" id="results" aria-labelledby="pattern-title">
-      <span class="slide-n" aria-hidden="true">3/6</span>
-      <header class="slide-head">
-        <h2 id="pattern-title">Not luck. <em>A pattern.</em></h2>
-        <p class="sub">Tested on 150 breakdowns it had never seen.</p>
+    <!-- watch it work -->
+    <section class="wrap watch" id="watch" aria-labelledby="watch-title">
+      <header class="sec-head">
+        <p class="kicker">One real case</p>
+        <h2 id="watch-title">Watch it find the cause.</h2>
+        <p class="sec-sub" id="watch-sub">Scroll through each step it took.</p>
       </header>
-      <ul class="rows" id="pattern-rows"></ul>
-      <p class="foot" id="pattern-foot"></p>
+      <div class="watch-grid">
+        <div class="watch-steps">
+          <ol class="steps" id="steps"></ol>
+          <div class="found" id="found" aria-live="polite"></div>
+        </div>
+        <figure class="orbit watch-orbit" id="watch-orbit" aria-live="off"></figure>
+      </div>
     </section>
 
-    <!-- 4/6 the misses -->
-    <section class="slide misses" id="misses" aria-labelledby="miss-title">
-      <span class="slide-n" aria-hidden="true">4/6</span>
-      <header class="slide-head">
-        <h2 id="miss-title">It still misses. <em>Here is where.</em></h2>
-        <p class="sub" id="miss-sub"></p>
+    <!-- results -->
+    <section class="wrap" id="results" aria-labelledby="results-title">
+      <header class="sec-head">
+        <p class="kicker">Results</p>
+        <h2 id="results-title">Not luck. A pattern.</h2>
+        <p class="sec-sub">Measured once, on test cases kept aside the whole time.</p>
+      </header>
+      <div class="result-grid" id="result-grid"></div>
+      <p class="foot" id="results-foot"></p>
+    </section>
+
+    <!-- misses -->
+    <section class="wrap" id="misses" aria-labelledby="miss-title">
+      <header class="sec-head">
+        <p class="kicker">Honest limits</p>
+        <h2 id="miss-title">Where it still gets it wrong.</h2>
+        <p class="sec-sub" id="miss-sub"></p>
       </header>
       <div class="miss-grid" id="miss-grid"></div>
     </section>
 
-    <!-- 5/6 every case -->
-    <section class="slide cases" id="cases" aria-labelledby="cases-title">
-      <span class="slide-n" aria-hidden="true">5/6</span>
-      <header class="slide-head">
-        <h2 id="cases-title">Pick any <em>breakdown.</em></h2>
-        <p class="sub">All 150 test cases. Tap one to watch that dig.</p>
+    <!-- all cases -->
+    <section class="wrap" id="cases" aria-labelledby="cases-title">
+      <header class="sec-head">
+        <p class="kicker">All 150 cases</p>
+        <h2 id="cases-title">Pick any breakdown.</h2>
+        <p class="sec-sub">One dot per case. Tap a dot to watch that investigation.</p>
       </header>
-      <div class="filters" role="group" aria-label="Show">
-        <button type="button" class="chip is-on" data-filter="all">All</button>
-        <button type="button" class="chip" data-filter="correct">Found it</button>
-        <button type="button" class="chip" data-filter="wrong">Missed</button>
-        <button type="button" class="chip" data-filter="notsure">Said “not sure”</button>
+      <div class="card board-card">
+        <div class="filters" role="group" aria-label="Show">
+          <button type="button" class="chip is-on" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="correct">Found it</button>
+          <button type="button" class="chip" data-filter="wrong">Missed</button>
+          <button type="button" class="chip" data-filter="notsure">Said “not sure”</button>
+          <p class="count" id="count" aria-live="polite"></p>
+        </div>
+        <div class="board" id="board"></div>
+        <p class="board-key"><span><i class="dot ok"></i> found the cause</span><span><i class="dot bad"></i> missed</span><span><i class="dot ok unsure"></i> dashed edge: it said “not sure”</span></p>
+        <p class="board-tip" id="board-tip" aria-live="polite">Hover or tap a dot to see the case.</p>
       </div>
-      <p class="count" id="count" aria-live="polite"></p>
-      <ul class="samples" id="samples"></ul>
     </section>
 
-    <!-- 6/6 engineers -->
-    <section class="slide engineers" id="engineers" aria-labelledby="eng-title">
-      <span class="slide-n" aria-hidden="true">6/6</span>
-      <header class="slide-head">
-        <h2 id="eng-title">For <em>engineers.</em></h2>
-        <p class="sub">The method, the numbers with their intervals, and what failed.</p>
+    <!-- engineers -->
+    <section class="wrap" id="engineers" aria-labelledby="eng-title">
+      <header class="sec-head">
+        <p class="kicker">For engineers</p>
+        <h2 id="eng-title">The method and the full numbers.</h2>
       </header>
       <div class="panels" id="panels"></div>
     </section>
   </main>
 
-  <footer class="foot-bar">
+  <footer class="wrap foot-bar">
+    <span class="brand small"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle class="b-dot" cx="12" cy="3" r="1.6"/></svg>CausaOps</span>
     <p>Built by <a href="https://jasirjru-portfolio.vercel.app">jasirjru</a> · <a href="https://github.com/jasirjru/causaops">Code &amp; data</a> · Benchmark <a href="https://github.com/LLM4Ops/Cloud-OpsBench">Cloud-OpsBench</a> (MIT)</p>
   </footer>
 
-  <script src="app.js?v=8" defer></script>
-  <script type="module" src="scene.js?v=8"></script>
+  <p class="counter" id="counter" aria-hidden="true"><span id="counter-step">step 0 / 0</span><span id="counter-time">0.0 s</span></p>
+
+  <script src="orbit.js?v=22" defer></script>
+  <script src="app.js?v=22" defer></script>
 </body>
 </html>

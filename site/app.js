@@ -1,6 +1,6 @@
-/* CausaOps site: six slides (hook, dig, pattern, misses, cases, engineers).
-   Data: site/data/*.json, exported from runs/ by scripts/export_site_data.py. The 3D root
-   lives in scene.js and listens for the "causaops:*" events dispatched here. */
+/* CausaOps site: hero ring map, how it works, one real case step by step, results, honest misses,
+   all 150 cases, engineer panels. Data: site/data/*.json, exported from runs/ by
+   scripts/export_site_data.py. The ring map is drawn by orbit.js (window.CausaOrbit). */
 (() => {
   "use strict";
 
@@ -24,7 +24,7 @@
     part.startsWith("**") ? el("b", { text: part.slice(2, -2) }) : part);
   const pct0 = (x) => `${Math.round(x * 100)}%`;
   const f3 = (x) => Number(x).toFixed(3);
-  const emit = (name, detail) => window.dispatchEvent(new CustomEvent(`causaops:${name}`, { detail }));
+  const orbit = () => window.CausaOrbit;
 
   /* ---------- plain language ---------- */
   const ACTION = {
@@ -35,14 +35,14 @@
     CheckNodeServiceStatus: "Checked the server software", ListCodeFiles: "Listed its code files",
     GetSourceCode: "Read its code",
   };
-  /* Featured case, narrated from its recorded output (raw output stays one tap away on every layer). */
+  /* Featured case, narrated from its recorded output (raw output stays one tap away on every step). */
   const FEATURED_STORY = {
     alarm: "Alarm: something in the shop keeps restarting",
     steps: {
       1: ["Listed every part of the shop", "**Payments has restarted 3 times.** Everything else looks healthy."],
       2: ["Read the payment service's error log", "**Empty.** The app isn't throwing errors, so something else is killing it."],
       3: ["Read its settings", "It has **two automatic health checks**. Worth a closer look."],
-      4: ["Tried to inspect the pod", "Used an old name and got **“not found”**. A real slip; it corrects itself next."],
+      4: ["Tried to inspect the pod", "Used an old name and got **“not found”**."],
       5: ["Found the current payment pod", "Looked up the right name this time."],
       6: ["Inspected the pod up close", "The health check **gives up after 1 second, every second**. Each failure restarts the pod."],
     },
@@ -58,10 +58,14 @@
   };
   const human = (s) => String(s || "").replace(/^app\//, "").replace(/_/g, " ");
   const target = (args) => (args && (args.service_name || args.app_name || args.name || args.resource_type)) || "";
-
-  /* ---------- the dig ---------- */
-  const state = { data: null, caseData: null, stepEls: [], active: -1 };
   const toolSteps = (c) => (c?.steps || []).filter((s) => s.tool && s.tool !== "Submit");
+  const mapCase = (c, featured) => ({
+    system: c.system, targets: toolSteps(c).map((s) => s.args || {}), truth: c.truth.fault_object,
+    pred: c.pred?.fault_object || null, correct: c.correct, alarm: featured ? "paymentservice" : null,
+  });
+
+  /* ---------- one real case, step by step ---------- */
+  const state = { data: null, caseData: null, map: null, stepEls: [], active: -1, atRoot: false };
 
   function stepNode(step, idx, total, story, elapsed) {
     const [title, found] = story || [ACTION[step.tool] || step.tool, keyLine(step.error || step.obs)];
@@ -81,21 +85,29 @@
     const said = story ? story.root : c.pred ? `${human(c.pred.fault_object)}: ${human(c.pred.root_cause)}` : "It ran out of steps without an answer.";
     const sure = c.confidence === "confident";
     return el("article", { class: "slip" },
-      el("span", { class: "said", text: "Its answer:" }),
+      el("p", { class: "said", text: "Its answer" }),
       el("h3", { text: said }),
-      el("div", { class: "slip-m" },
-        el("span", { class: `mark ${c.correct ? "ok" : "bad"}`, text: c.correct ? "✓ right" : "✗ wrong" }),
-        el("span", { class: `mark ${sure ? "ok" : "unsure"}`, text: sure ? "said: sure" : "said: not sure" })),
+      el("div", { class: "tags" },
+        el("span", { class: `tag ${c.correct ? "ok" : "bad"}`, text: c.correct ? "✓ matches the real cause" : "✗ not the real cause" }),
+        el("span", { class: `tag ${sure ? "ok" : "unsure"}`, text: sure ? "it said: sure" : "it said: not sure" })),
       el("p", { class: "truth", text: `real cause: ${c.truth.fault_object} · ${c.truth.root_cause}` }),
       el("button", { type: "button", class: "again", text: "Pick another breakdown ↓" }));
+  }
+
+  function drawWatch() {
+    if (state.map && orbit()) orbit().render($("#watch-orbit"), state.map, { upto: state.active, final: state.atRoot });
+  }
+
+  async function fetchCase(id) {
+    const res = await fetch(`data/cases/${id}.json`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
   }
 
   async function loadCase(id) {
     let c;
     try {
-      const res = await fetch(`data/cases/${id}.json`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      c = await res.json();
+      c = await fetchCase(id);
     } catch (err) {
       $("#steps").replaceChildren(el("li", { class: "step" }, el("article", { class: "slip" }, `Could not load case ${id} (${err.message}).`)));
       return;
@@ -109,11 +121,12 @@
     $("#found").replaceChildren(foundNode(c, story));
     $("#found .again").addEventListener("click", () => $("#cases").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }));
     const alarm = story ? story.alarm : `Alarm: ${String(c.question || "").match(/'([^']+)'/)?.[1] || "something is wrong"}`;
-    $("#dig-alarm").textContent = `${alarm}. ${tools.length} steps, ${Math.round(t)} seconds.`;
+    $("#watch-sub").textContent = `${alarm}. It took ${tools.length} steps and ${Math.round(t)} seconds. Scroll through them.`;
     state.stepEls = nodes;
+    state.map = mapCase(c, Boolean(story));
+    state.atRoot = false;
     observeSteps();
-    emit("case", { steps: tools.length, correct: c.correct });
-    document.querySelectorAll(".sample").forEach((b) => b.setAttribute("aria-current", b.dataset.id === id ? "true" : "false"));
+    document.querySelectorAll(".dot").forEach((b) => b.setAttribute("aria-current", b.dataset.id === id ? "true" : "false"));
     setActive(-1);
   }
 
@@ -133,118 +146,156 @@
     const secs = toolSteps(state.caseData).slice(0, shown).reduce((a, s) => a + (s.secs || 0), 0);
     $("#counter-step").textContent = `step ${shown} / ${total}`;
     $("#counter-time").textContent = `${secs.toFixed(1)} s`;
-    emit("step", { index: i, total });
+    drawWatch();
+  }
+  function observeAnswer() {
+    new IntersectionObserver((entries) => {
+      const hit = entries.some((e) => e.isIntersecting);
+      if (hit !== state.atRoot) { state.atRoot = hit; drawWatch(); }
+    }, { rootMargin: "-25% 0px -25% 0px" }).observe($("#found"));
   }
 
-  /* ---------- scroll: header, counter, stage ---------- */
+  /* ---------- scroll: header and step counter ---------- */
   function initScroll() {
-    const top = $(".top"), counter = $("#counter"), dig = $("#dig"), hook = $(".hook"), stage = $(".stage"), found = $("#found");
+    const top = $(".top"), counter = $("#counter"), steps = $("#steps"), found = $("#found");
     let ticking = false;
     const update = () => {
       ticking = false;
       const vh = window.innerHeight;
-      top.classList.toggle("is-under", window.scrollY > 40);
-      const r = dig.getBoundingClientRect();
-      const f = found.getBoundingClientRect();
-      counter.classList.toggle("is-on", r.top < vh * 0.4 && f.top > vh * 0.55);
-      stage.classList.toggle("is-off", r.bottom < vh * 0.55);
-      const hookProgress = Math.min(1, Math.max(0, window.scrollY / Math.max(1, hook.offsetHeight)));
-      emit("progress", { hook: hookProgress, inDig: r.top < vh * 0.6, atRoot: f.top < vh * 0.7 });
+      top.classList.toggle("is-under", window.scrollY > 20);
+      const s = steps.getBoundingClientRect(), f = found.getBoundingClientRect();
+      counter.classList.toggle("is-on", s.top < vh * 0.5 && f.top > vh * 0.6);
     };
     window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     window.addEventListener("resize", update);
     update();
   }
 
-  /* ---------- 3/6 pattern ---------- */
+  /* ---------- numbers ---------- */
   const run = (d, id) => d.progression.find((p) => p.run === id);
-  function renderPattern(d) {
-    const after = run(d, "T150-F2"), before = run(d, "T150-R3");
-    const g = d.final_paired.gate2;
+  function confidenceSplit(d) {
     const byRisk = d.abstention.by_risk_score || {};
     const sure = byRisk["0"] || { right: 0, wrong: 0 };
-    const sureN = sure.right + sure.wrong;
     const unsure = Object.entries(byRisk).filter(([k]) => Number(k) >= 1)
       .reduce((a, [, v]) => ({ right: a.right + v.right, wrong: a.wrong + v.wrong }), { right: 0, wrong: 0 });
-    const unsureN = unsure.right + unsure.wrong;
+    return { sure, sureN: sure.right + sure.wrong, unsure, unsureN: unsure.right + unsure.wrong };
+  }
+
+  function renderStats(d) {
+    const after = run(d, "T150-F2"), before = run(d, "T150-R3");
+    const { sure, sureN } = confidenceSplit(d);
+    const stat = (num, unit, text) => el("div", { class: "stat" }, el("b", {}, num, el("small", { text: unit })), el("span", { text }));
+    $("#stats").replaceChildren(
+      stat(String(Math.round(after.jra * 100)), "%", `exact cause found (up from ${pct0(before.jra)})`),
+      stat(String(Math.round((sure.right / Math.max(1, sureN)) * 100)), "%", `right when it says it is sure (${sure.right} of ${sureN})`),
+      stat((after.vram_mb / 1024).toFixed(1), " GB", "memory, on one laptop, free"));
+  }
+
+  function bar(label, value, frac, cls) {
+    return el("div", { class: "bar-row" }, el("span", { text: label }),
+      el("span", { class: "track" }, el("span", { class: `fill ${cls || ""}`, style: `--w:${Math.max(0, Math.min(1, frac)) * 100}%` })),
+      el("b", { text: value }));
+  }
+
+  function renderResults(d) {
+    const after = run(d, "T150-F2"), before = run(d, "T150-R3"), g = d.final_paired.gate2;
+    const { sure, sureN, unsure, unsureN } = confidenceSplit(d);
+    const cats = [...new Set(d.cases.map((c) => c.category))].map((cat) => {
+      const rows = d.cases.filter((c) => c.category === cat);
+      return [cat, rows.filter((c) => c.correct).length, rows.length];
+    }).sort((a, b) => b[1] / b[2] - a[1] / a[2]);
+    const card = (title, sub, ...body) => el("article", { class: "card res" }, el("h3", { text: title }), el("p", { text: sub }), el("div", { class: "bars" }, body));
+    $("#result-grid").replaceChildren(
+      card("Finds the exact cause more often", "Right part and right cause, on 150 unseen breakdowns.",
+        bar("Before the fixes", pct0(before.jra), before.jra, "muted"), bar("After the fixes", pct0(after.jra), after.jra, "")),
+      card("Knows when it is unsure", "Its own confidence label, set before the test.",
+        bar("Said “sure”: right", pct0(sure.right / sureN), sure.right / sureN, "sand"),
+        bar("Said “not sure”: wrong", pct0(unsure.wrong / unsureN), unsure.wrong / unsureN, "bad")),
+      card("Strong and weak spots", "Share of cases solved, by type of fault.",
+        cats.map(([cat, found, n]) => bar(CATEGORY_NAME[cat] || cat, `${found}/${n}`, found / n, found / n < 0.25 ? "bad" : ""))),
+      card("Small and private", "Everything ran on one laptop graphics card.",
+        bar("Graphics memory", `${(after.vram_mb / 1024).toFixed(1)} GB`, after.vram_mb / 8192, "sand"),
+        bar("Typical case", `${Math.round(after.p50_s)} s`, after.p50_s / 60, "sand"),
+        bar("Slow cases (95th %)", `${Math.round(after.p95_s)} s`, after.p95_s / 60, "muted")));
     const src = (path, label) => el("a", { href: REPO + path, text: label });
-    const rows = [
-      ["finds the exact broken part and the cause", `up from ${pct0(before.jra)} before the fixes`, pct0(after.jra), ""],
-      ["when it says “I'm sure”", `right ${sure.right} times out of ${sureN}`, pct0(sure.right / Math.max(1, sureN)), ""],
-      ["when it says “not sure”", `wrong ${unsure.wrong} times out of ${unsureN}, so the warning is honest`, `${unsure.wrong}/${unsureN}`, "pen"],
-      ["runs on one laptop, free and offline", `about ${Math.round(after.p50_s)} s per breakdown, nothing leaves the machine`, `${(after.vram_mb / 1024).toFixed(1)} GB`, "pen"],
-    ];
-    $("#pattern-rows").replaceChildren(...rows.map(([k, a, num, cls]) => el("li", { class: "slip row" },
-      el("div", {}, el("p", { class: "slip-k", text: k }), el("p", { class: "slip-a", text: a })),
-      el("span", { class: `grade ${cls}`, text: num }))));
-    $("#pattern-foot").replaceChildren(
-      `Cloud-OpsBench, 150 held-out cases, used once. 47% has a 95% interval of ${pct0(after.jra_ci[0])} to ${pct0(after.jra_ci[1])}; the gain is +${g.only_cand - g.only_base} cases (p = ${g.mcnemar_p.toFixed(2)}, not yet conclusive). `,
+    $("#results-foot").replaceChildren(
+      `47% has a 95% range of ${pct0(after.jra_ci[0])} to ${pct0(after.jra_ci[1])}. The gain is +${g.only_cand - g.only_base} cases (p = ${g.mcnemar_p.toFixed(2)}), promising but not yet conclusive. Bars for memory and time are scaled to an 8 GB card and one minute. `,
       src("docs/RESULTS.md", "All results"), " · ", src("runs/abstention_offline.json", "confidence data"));
   }
 
-  /* ---------- 4/6 misses ---------- */
+  /* ---------- honest misses ---------- */
   function renderMisses(d) {
     const missed = d.cases.filter((c) => !c.correct);
     const sureWrong = missed.filter((c) => c.confidence === "confident").length;
     const admission = d.final_paired.by_category?.admission;
-    const flaggedWrong = missed.length - sureWrong;
     $("#miss-sub").textContent = `It got ${missed.length} of 150 wrong. Three real misses, picked by a fixed rule: the first of each kind.`;
     const withPred = missed.filter((c) => c.pred);
     const adm = withPred.find((c) => c.category === "admission");
     const confidentMiss = withPred.find((c) => c.category !== "admission" && c.confidence === "confident");
     const flagged = withPred.find((c) => c.category !== "admission" && c.confidence !== "confident");
     const card = (c, k, note) => {
-      const b = el("button", { type: "button", class: "again", text: "Watch this dig ↑" });
+      const b = el("button", { type: "button", class: "again", text: "Watch this case ↑" });
       b.addEventListener("click", () => openCase(c.id));
-      return el("article", { class: "slip" },
+      return el("article", { class: "card miss" },
         el("p", { class: "slip-k", text: k }),
         el("div", { class: "vs" },
           el("p", {}, el("span", { text: "it said" }), el("s", { text: `${human(c.pred.fault_object)}: ${human(c.pred.root_cause)}` })),
           el("p", {}, el("span", { text: "really" }), el("b", { text: `${human(c.truth.fault_object)}: ${human(c.truth.root_cause)}` }))),
-        el("p", { class: "slip-m", text: note }), b);
+        el("p", { class: "note-l", text: note }), b);
     };
     $("#miss-grid").replaceChildren(
-      adm ? card(adm, "its blind spot: permissions", `Quota and permission faults: ${admission?.cand ?? 0} of ${admission?.n ?? 13} solved. It never checks quotas.`) : "",
-      confidentMiss ? card(confidentMiss, "sure, and wrong", `It said it was sure. This happened ${sureWrong} times in 150.`) : "",
-      flagged ? card(flagged, "wrong, but it warned you", `It said “not sure”. ${flaggedWrong} of its misses came with that warning.`) : "");
+      adm ? card(adm, "Its blind spot: permissions", `Quota and permission faults: ${admission?.cand ?? 0} of ${admission?.n ?? 13} solved. It never checks quotas.`) : "",
+      confidentMiss ? card(confidentMiss, "Sure, and wrong", `It said it was sure. This happened ${sureWrong} times in 150.`) : "",
+      flagged ? card(flagged, "Wrong, but it warned you", `It said “not sure”. ${missed.length - sureWrong} of its misses came with that warning.`) : "");
   }
 
-  /* ---------- 5/6 cases ---------- */
-  const CATEGORY_SHORT = { admission: "permissions", infrastructure: "infra" };
+  /* ---------- all 150 cases ---------- */
+  const CATEGORY_NAME = { admission: "Admission", infrastructure: "Infrastructure", performance: "Performance",
+    runtime: "Runtime", scheduling: "Scheduling", service: "Service", startup: "Startup" };
+  const CATEGORY_HINT = { admission: "permissions & quotas", infrastructure: "servers & nodes" };
   async function openCase(id) {
     history.replaceState(null, "", `#case=${id}`);
     await loadCase(id);
-    $("#dig").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    $("#watch").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   }
-  function initSamples(d) {
-    const list = $("#samples");
+  function initBoard(d) {
+    const board = $("#board"), tip = $("#board-tip");
     let filter = "all";
     const pass = (c) => filter === "all" || (filter === "correct" && c.correct) || (filter === "wrong" && !c.correct)
       || (filter === "notsure" && c.confidence !== "confident");
-    const render = () => {
-      const shown = d.cases.filter(pass);
-      list.replaceChildren(...shown.map((c) => {
-        const sure = c.confidence === "confident";
-        const btn = el("button", {
-          type: "button", class: `sample ${c.correct ? "ok" : "bad"}${sure ? "" : " unsure"}`, "data-id": c.id,
-          "aria-label": `${c.correct ? "Found it" : "Missed"}, ${sure ? "said sure" : "said not sure"}: ${c.category} fault, ${c.steps} steps`,
-          "aria-current": state.caseData?.id === c.id ? "true" : "false",
-        }, el("span", { class: "s-mark", text: c.correct ? "✓" : "✗" }), el("span", { class: "s-cat", text: `${CATEGORY_SHORT[c.category] || c.category} · ${c.steps} steps` }));
-        btn.addEventListener("click", () => openCase(c.id));
-        return el("li", {}, btn);
-      }));
-      $("#count").textContent = `${shown.length} cases · ${shown.filter((c) => c.correct).length} found`;
+    const describe = (c) => `${CATEGORY_NAME[c.category] || c.category} · ${c.steps} steps · ${c.correct ? "found the cause" : "missed"} · said ${c.confidence === "confident" ? "sure" : "not sure"}`;
+    const groups = [...new Set(d.cases.map((c) => c.category))];
+    board.replaceChildren(...groups.map((cat) => {
+      const rows = d.cases.filter((c) => c.category === cat);
+      const found = rows.filter((c) => c.correct).length;
+      return el("div", { class: "b-row" },
+        el("p", { class: "b-name" }, CATEGORY_NAME[cat] || cat, CATEGORY_HINT[cat] ? el("small", { text: CATEGORY_HINT[cat] }) : null),
+        el("p", { class: "b-score" }, el("b", { text: String(found) }), ` / ${rows.length}`),
+        el("ul", { class: "b-dots" }, rows.map((c) => {
+          const sure = c.confidence === "confident";
+          const btn = el("button", {
+            type: "button", class: `dot ${c.correct ? "ok" : "bad"}${sure ? "" : " unsure"}`, "data-id": c.id,
+            "aria-label": describe(c), "aria-current": state.caseData?.id === c.id ? "true" : "false",
+          });
+          const show = () => { tip.textContent = `${describe(c)}. Tap to watch it.`; };
+          btn.addEventListener("mouseenter", show);
+          btn.addEventListener("focus", show);
+          btn.addEventListener("click", () => openCase(c.id));
+          return el("li", {}, btn);
+        })));
+    }));
+    const apply = () => {
+      const shown = new Set(d.cases.filter(pass).map((c) => c.id));
+      board.querySelectorAll(".dot").forEach((b) => b.classList.toggle("is-dim", !shown.has(b.dataset.id)));
+      const n = d.cases.filter(pass);
+      $("#count").textContent = `${n.length} cases · ${n.filter((c) => c.correct).length} found`;
     };
     document.querySelectorAll(".chip").forEach((chip) => chip.addEventListener("click", () => {
       filter = chip.dataset.filter;
       document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("is-on", c === chip));
-      render();
+      apply();
     }));
-    render();
-    list.after(el("p", { class: "legend" },
-      el("span", {}, el("b", { class: "g", text: "✓" }), " found the cause"),
-      el("span", {}, el("b", { class: "r", text: "✗" }), " missed"),
-      el("span", { text: "striped card = it said “not sure”" })));
+    apply();
   }
 
   /* ---------- engineer panels ---------- */
@@ -302,7 +353,7 @@
           const a = d.ablations[id]?.gate2;
           return a ? row(`Without: ${name}`, `${a.only_cand - a.only_base >= 0 ? "+" : ""}${a.only_cand - a.only_base}`, `p = ${a.mcnemar_p.toFixed(2)} · ${verdict}`) : null;
         }))),
-      panel("When it's sure", el("p", {}, "Accuracy when answering only its most confident cases (held-out test):"), curve(d.abstention)),
+      panel("Accuracy when it answers only its surest cases", el("p", {}, "Held-out test; the confidence score was frozen before the test ran."), curve(d.abstention)),
       panel("What failed",
         el("ul", { class: "rows" },
           row("Admission faults (quotas, permissions)", `${admission?.cand ?? 0} / ${admission?.n ?? 13}`, "never checks quotas or controller events"),
@@ -315,6 +366,15 @@
   }
 
   /* ---------- boot ---------- */
+  async function renderHero(d) {
+    try {
+      const c = await fetchCase(d.featured);
+      orbit().render($("#hero-orbit"), mapCase(c, true), { upto: toolSteps(c).length - 1, final: true });
+    } catch (err) {
+      $("#hero-orbit").replaceChildren(el("p", { class: "sec-sub", text: `The map could not load (${err.message}).` }));
+    }
+  }
+
   async function boot() {
     let d;
     try {
@@ -322,16 +382,19 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       d = await res.json();
     } catch (err) {
-      $("#pattern-rows").replaceChildren(el("li", { class: "slip" }, `Results could not load (${err.message}). They are in docs/RESULTS.md on GitHub.`));
+      $("#stats").replaceChildren(el("p", { text: `Results could not load (${err.message}). They are in docs/RESULTS.md on GitHub.` }));
       return;
     }
     state.data = d;
-    renderPattern(d);
+    renderStats(d);
+    renderResults(d);
     renderMisses(d);
-    initSamples(d);
+    initBoard(d);
     renderPanels(d);
+    renderHero(d);
     const fromHash = new URLSearchParams(location.hash.slice(1)).get("case");
     await loadCase(d.cases.some((c) => c.id === fromHash) ? fromHash : d.featured);
+    observeAnswer();
     initScroll();
   }
   boot();
