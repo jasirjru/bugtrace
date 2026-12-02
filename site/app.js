@@ -143,8 +143,7 @@
     $("#gauge-time").textContent = `${secs.toFixed(1)} s`;
     const frac = total ? shown / total : 0;
     const fill = $("#gauge-fill");
-    if (window.matchMedia("(max-width: 899px)").matches) { fill.style.width = `${frac * 100}%`; fill.style.height = ""; }
-    else { fill.style.height = `${frac * 100}%`; fill.style.width = ""; }
+    fill.style.setProperty("--frac", String(frac));
     emit("layer", { index: i });
   }
 
